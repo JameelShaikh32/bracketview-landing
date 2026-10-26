@@ -30,13 +30,16 @@ const DemoJSONTree = ({
 }: DemoJSONTreeProps) => {
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set(["$"]));
   const [selectedPath, setSelectedPath] = useState("$");
+  const [expandedFor, setExpandedFor] = useState({ autoExpand, data });
+
+  if (expandedFor.autoExpand !== autoExpand || expandedFor.data !== data) {
+    setExpandedFor({ autoExpand, data });
+    setExpanded(new Set(["$"]));
+  }
 
   useEffect(() => {
-    if (!autoExpand) {
-      setExpanded(new Set(["$"]));
-      return;
-    }
-    setExpanded(new Set(["$"]));
+    if (!autoExpand) return;
+
     const timer = window.setTimeout(() => {
       setExpanded((prev) => {
         const next = new Set(prev);

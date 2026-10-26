@@ -35,7 +35,7 @@ const PrivacyVisual = () => {
             parse → tree → search
             <br />
             <span className="text-black/40 dark:text-foreground/40">
-              // stays on this device
+              {"// stays on this device"}
             </span>
           </div>
         </div>

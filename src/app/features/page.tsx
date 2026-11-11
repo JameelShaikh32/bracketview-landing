@@ -43,7 +43,7 @@ export default function FeaturesPage() {
     return (
         <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
             <JsonLd data={schemas} />
-            <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-6xl">
                 <PageHeader
                     badge="Features"
                     title="Everything in one JSON workspace"
@@ -58,7 +58,7 @@ export default function FeaturesPage() {
                 <div className="mt-6 text-center">
                     <Link
                         href="/downloads"
-                        className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                        className="inline-flex min-h-11 items-center text-sm font-medium link"
                     >
                         Download the desktop app
                     </Link>
@@ -81,11 +81,11 @@ export default function FeaturesPage() {
                                 <Reveal className="mb-8 max-w-3xl">
                                     <h2
                                         id={categoryId}
-                                        className="text-2xl font-bold text-black sm:text-3xl dark:text-foreground"
+                                        className="text-2xl font-semibold text-foreground sm:text-3xl"
                                     >
                                         {category.title}
                                     </h2>
-                                    <p className="mt-3 text-sm leading-relaxed text-black/70 sm:text-base dark:text-foreground/70">
+                                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                                         {category.description}
                                     </p>
                                 </Reveal>

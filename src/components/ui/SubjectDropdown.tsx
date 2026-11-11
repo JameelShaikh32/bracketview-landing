@@ -103,11 +103,11 @@ const SubjectDropdown = ({ value, onChange }: SubjectDropdownProps) => {
                     );
                 }}
                 onKeyDown={handleKeyDown}
-                className={`flex w-full items-center justify-between rounded-xl border bg-gray px-4 py-3 text-left text-sm outline-none transition-colors dark:bg-background ${
+                className={`flex w-full items-center justify-between rounded-xl border border-line bg-surface px-4 py-3 text-left text-sm outline-none transition-colors ${
                     open
-                        ? "border-accent ring-2 ring-accent/20 dark:border-accent-dark dark:ring-accent-dark/20"
-                        : "border-black/10 dark:border-foreground/15"
-                } ${value ? "text-black dark:text-foreground" : "text-black/50 dark:text-foreground/50"}`}
+                        ? "border-foreground/40 ring-2 ring-foreground/10"
+                        : "border-line"
+                } ${value ? "text-foreground" : "text-muted-foreground"}`}
             >
                 <span>{displayValue}</span>
                 <ChevronDown
@@ -122,7 +122,7 @@ const SubjectDropdown = ({ value, onChange }: SubjectDropdownProps) => {
                     id={listboxId}
                     role="listbox"
                     aria-labelledby="contact-subject"
-                    className="absolute z-20 mt-2 max-h-64 w-full overflow-auto rounded-2xl border border-black/10 bg-gray py-1 shadow-lg dark:border-foreground/15 dark:bg-background"
+                    className="absolute z-20 mt-2 max-h-64 w-full overflow-auto rounded-2xl border border-line bg-subtle py-1 shadow-lg"
                 >
                     {contactSubjects.map((subject, index) => {
                         const isSelected = value === subject;
@@ -137,8 +137,8 @@ const SubjectDropdown = ({ value, onChange }: SubjectDropdownProps) => {
                                 onClick={() => selectOption(subject)}
                                 className={`cursor-pointer px-4 py-2.5 text-sm transition-colors ${
                                     isHighlighted || isSelected
-                                        ? "bg-black/10 text-black dark:bg-foreground/10 dark:text-foreground"
-                                        : "text-black/80 dark:text-foreground/80"
+                                        ? "bg-subtle text-foreground"
+                                        : "text-foreground"
                                 }`}
                             >
                                 {subject}

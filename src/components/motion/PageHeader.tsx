@@ -30,21 +30,21 @@ const PageHeader = ({ badge, title, description, cta }: PageHeaderProps) => {
     >
       <motion.span
         variants={itemVariant}
-        className="rounded-full border border-black px-5 py-1.5 text-sm font-medium text-black dark:border-foreground dark:text-foreground"
+        className="eyebrow"
       >
         {badge}
       </motion.span>
 
       <motion.h1
         variants={itemVariant}
-        className="mt-8 text-3xl font-bold leading-normal tracking-tight text-black sm:text-4xl md:text-[2.75rem] dark:text-foreground"
+        className="mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-foreground sm:text-5xl md:text-6xl"
       >
         {title}
       </motion.h1>
 
       <motion.p
         variants={itemVariant}
-        className="mt-6 max-w-2xl text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/70"
+        className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
       >
         {description}
       </motion.p>
@@ -55,7 +55,7 @@ const PageHeader = ({ badge, title, description, cta }: PageHeaderProps) => {
             href={cta.href}
             target={cta.external ? "_blank" : undefined}
             rel={cta.external ? "noopener noreferrer" : undefined}
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-accent-dark"
+            className="mt-8 press inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
           >
             {cta.label}
             <ArrowUpRight size={18} aria-hidden />

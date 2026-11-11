@@ -61,28 +61,28 @@ const ExitIntentModal = () => {
       onClick={dismiss}
     >
       <div
-        className="relative w-full max-w-md rounded-4xl bg-white p-6 shadow-xl sm:p-8 dark:bg-muted"
+        className="relative w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl sm:p-8"
         onClick={(event) => event.stopPropagation()}
       >
         <button
           type="button"
           onClick={dismiss}
-          className="absolute right-4 top-4 rounded-lg p-1 text-black/60 transition-colors hover:bg-black/5 hover:text-black dark:text-foreground/60 dark:hover:bg-foreground/10 dark:hover:text-foreground"
+          className="absolute right-4 top-4 rounded-lg p-1 text-muted-foreground transition-colors hover:bg-subtle hover:text-foreground"
           aria-label="Close"
         >
           <X size={18} />
         </button>
 
-        <p className="text-xs font-medium uppercase tracking-wider text-accent-dark dark:text-accent">
+        <p className="text-xs font-medium text-muted-foreground">
           Before you go
         </p>
         <h2
           id="exit-intent-title"
-          className="mt-2 text-xl font-bold text-black sm:text-2xl dark:text-foreground"
+          className="mt-2 text-xl font-semibold text-foreground sm:text-2xl"
         >
           Try the playground with a sample API error
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-black/70 dark:text-foreground/70">
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           Open BracketView with a realistic malformed payload — repair,
           validate, and explore the tree without signing up.
         </p>
@@ -93,7 +93,7 @@ const ExitIntentModal = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={dismiss}
-            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-accent-dark"
+            className="press inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/85 transition-colors"
           >
             Open Playground
             <ArrowUpRight size={16} aria-hidden />
@@ -103,7 +103,7 @@ const ExitIntentModal = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={dismiss}
-            className="inline-flex h-11 flex-1 items-center justify-center rounded-xl border-2 border-black/10 px-4 text-sm font-medium text-black transition-colors hover:bg-black/5 dark:border-foreground/15 dark:text-foreground dark:hover:bg-foreground/10"
+            className="press inline-flex h-11 flex-1 items-center justify-center rounded-full border border-line px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground/30"
           >
             Open the workspace
           </Link>

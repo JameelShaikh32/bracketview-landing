@@ -8,25 +8,21 @@ const ComparisonTable = () => {
     <section
       id="comparison"
       aria-label="BracketView compared to JSONLint, JSON Editor Online, and JSONCrack"
-      className="relative w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8"
+      className="relative w-full px-4 sm:px-6 lg:px-8 py-16 md:py-24"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <Reveal>
           <div className="mb-10 text-center">
-            <span className="inline-block rounded-full border border-black px-5 py-1.5 text-sm font-medium dark:border-foreground">
-              Comparison
-            </span>
-            <h2 className="mx-auto mt-6 max-w-4xl text-3xl font-bold leading-snug sm:text-4xl md:text-[2.75rem]">
-              How BracketView compares to JSONLint, JSON Editor Online, and JSONCrack
+            <span className="inline-block eyebrow">Comparison</span>
+            <h2 className="mx-auto mt-5 max-w-5xl text-3xl font-semibold sm:text-4xl md:text-5xl leading-[1.2] tracking-[-0.03em]">
+              How BracketView compares to JSONLint, JSON Editor Online, and
+              JSONCrack
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-black/70 sm:text-base dark:text-foreground/70">
-              Incumbents win on a single job: lint, classic tree edit, or a graph map.
-              BracketView is a free online JSON viewer that keeps those jobs next to
-              query, diff, schema, and an ad-free workspace.{" "}
-              <Link
-                href="/learn/best-json-viewer"
-                className="font-medium text-accent-dark underline-offset-4 hover:underline dark:text-accent"
-              >
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
+              Incumbents win on a single job: lint, classic tree edit, or a
+              graph map. BracketView is a free online JSON viewer that keeps
+              those jobs next to query, diff, schema, and an ad-free workspace.{" "}
+              <Link href="/learn/best-json-viewer" className="font-medium link">
                 See the full roundup
               </Link>
               .
@@ -35,7 +31,7 @@ const ComparisonTable = () => {
         </Reveal>
 
         <Reveal>
-          <div className="rounded-4xl bg-white p-4 sm:p-8 dark:bg-muted">
+          <div className="p-4 sm:p-6 rounded-2xl border border-line bg-surface">
             <JsonToolComparisonTable
               columns={HOMEPAGE_LEARN_COMPARISON.columns}
               rows={HOMEPAGE_LEARN_COMPARISON.rows}

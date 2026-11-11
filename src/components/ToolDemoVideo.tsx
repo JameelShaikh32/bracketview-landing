@@ -254,18 +254,18 @@ const ToolDemoVideo = ({ src, poster, label = "Tool demo" }: ToolDemoVideoProps)
 
     if (showPlaceholder) {
         return (
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-black/10 bg-gray dark:border-foreground/10 dark:bg-background">
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-line bg-subtle">
                 <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-                    <span className="flex size-12 items-center justify-center rounded-2xl bg-white text-black/50 dark:bg-muted dark:text-foreground/50">
+                    <span className="flex size-12 items-center justify-center rounded-2xl bg-surface text-muted-foreground">
                         <Play size={20} aria-hidden />
                     </span>
-                    <p className="text-xs leading-relaxed text-black/50 sm:text-sm dark:text-foreground/50">
+                    <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
                         {src
                             ? "Demo video unavailable"
                             : `Add demo video for ${label}`}
                     </p>
                     {src ? (
-                        <p className="hidden font-mono text-xs text-black/40 sm:block dark:text-foreground/40">
+                        <p className="hidden font-mono text-xs text-muted-foreground sm:block">
                             {src}
                         </p>
                     ) : null}
@@ -281,7 +281,7 @@ const ToolDemoVideo = ({ src, poster, label = "Tool demo" }: ToolDemoVideoProps)
                     layoutId={layoutId}
                     layout
                     transition={layoutTransition}
-                    className="group relative aspect-video w-full overflow-hidden rounded-2xl border border-black/10 bg-black dark:border-foreground/10"
+                    className="group relative aspect-video w-full overflow-hidden rounded-2xl border border-line bg-black"
                     style={{ borderRadius: 16 }}
                     onMouseEnter={handleMouseEnter}
                     onMouseLeave={handleMouseLeave}
@@ -316,7 +316,7 @@ const ToolDemoVideo = ({ src, poster, label = "Tool demo" }: ToolDemoVideoProps)
                         aria-label={`Play ${label} demo`}
                         aria-hidden={!showOverlay}
                     >
-                        <span className="flex size-11 items-center justify-center rounded-full bg-white/90 text-black">
+                        <span className="flex size-11 items-center justify-center rounded-full bg-white/90 text-foreground">
                             <Play size={18} fill="currentColor" aria-hidden />
                         </span>
                         <p className="text-sm font-medium text-white md:hidden">

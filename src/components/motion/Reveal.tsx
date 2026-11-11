@@ -13,7 +13,8 @@ import {
 
 type RevealVariant = "fadeUp" | "fadeIn" | "scaleIn" | "fadeLeft" | "fadeRight";
 
-interface RevealProps extends HTMLMotionProps<"div"> {
+interface RevealProps extends Omit<HTMLMotionProps<"div">, "children"> {
+    children?: ReactNode;
     variant?: RevealVariant;
     /** Animate on mount instead of on scroll into view */
     animateOnMount?: boolean;
@@ -38,7 +39,7 @@ const Reveal = ({
     })();
 
     if (reducedMotion) {
-        return <div className={className}>{children as ReactNode}</div>;
+        return <div className={className}>{children}</div>;
     }
 
     return (

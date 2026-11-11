@@ -36,7 +36,7 @@ export default function BlogPage() {
     return (
         <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
             <JsonLd data={schemas} />
-            <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-6xl">
                 <PageHeader
                     badge="Blog"
                     title="JSON guides for developers"
@@ -50,7 +50,7 @@ export default function BlogPage() {
 
                 <AdPlacement variant="blog" className="mt-10" />
 
-                <StaggerGroup className="mx-auto mt-14 grid max-w-7xl grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+                <StaggerGroup className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
                     {blogPosts.map((post) => (
                         <article key={post.slug}>
                             <BlogCard {...post} />

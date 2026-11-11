@@ -41,7 +41,7 @@ const HeroProductDemo = () => {
   const active = SCENES.find((item) => item.id === scene) ?? SCENES[0];
 
   return (
-    <div className="flex h-full min-h-80 flex-col overflow-hidden rounded-2xl shadow-[0_8px_32px_rgba(25,19,20,0.18)] md:rounded-t-2xl md:rounded-b-none">
+    <div className="flex h-full min-h-80 flex-col overflow-hidden rounded-2xl">
       <div
         className="flex gap-1 overflow-x-auto bg-[#ededed] px-2 py-1.5 dark:bg-dark-bg"
         role="tablist"

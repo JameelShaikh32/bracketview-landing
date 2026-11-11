@@ -13,25 +13,25 @@ const LegalDocument = ({
     const updatedDate = lastUpdated ?? "2026-06-10";
     return (
         <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-6xl">
                 <Link
                     href="/"
-                    className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-black/70 transition-opacity hover:opacity-100 dark:text-foreground/70"
+                    className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-opacity hover:opacity-100"
                 >
                     <ArrowLeft size={16} aria-hidden />
                     Back to home
                 </Link>
 
-                <article className="rounded-4xl bg-white p-8 sm:p-12 dark:bg-muted">
-                    <h1 className="text-3xl font-bold leading-snug text-black sm:text-4xl dark:text-foreground">
+                <article className="p-8 sm:p-12 rounded-2xl border border-line bg-surface transition-colors">
+                    <h1 className="text-3xl font-semibold text-foreground sm:text-4xl md:text-5xl leading-[1.1] tracking-[-0.03em]">
                         {title}
                     </h1>
 
-                    <p className="mt-6 text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+                    <p className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
                         {intro}
                     </p>
 
-                    <p className="mt-4 text-sm text-black/60 dark:text-foreground/60">
+                    <p className="mt-4 text-sm text-muted-foreground">
                         <time dateTime={updatedDate} itemProp="dateModified">
                             Updated{" "}
                             {new Date(updatedDate).toLocaleDateString("en-US", {
@@ -45,14 +45,14 @@ const LegalDocument = ({
                     <div className="mt-10 space-y-10">
                         {sections.map((section) => (
                             <section key={section.title}>
-                                <h2 className="text-xl font-bold text-black dark:text-foreground">
+                                <h2 className="text-xl font-semibold text-foreground">
                                     {section.title}
                                 </h2>
                                 <div className="mt-3 space-y-3">
                                     {section.paragraphs.map((paragraph) => (
                                         <p
                                             key={paragraph}
-                                            className="text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75"
+                                            className="text-sm leading-relaxed text-muted-foreground sm:text-base"
                                         >
                                             {paragraph}
                                         </p>
@@ -62,15 +62,15 @@ const LegalDocument = ({
                         ))}
                     </div>
 
-                    <section className="mt-10 border-t border-black/10 pt-8 dark:border-foreground/10">
-                        <h2 className="text-xl font-bold text-black dark:text-foreground">
+                    <section className="mt-10 border-t border-line pt-8">
+                        <h2 className="text-xl font-semibold text-foreground">
                             Contact
                         </h2>
-                        <p className="mt-3 text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                             {contactLine}{" "}
                             <a
                                 href={`mailto:${supportEmail}`}
-                                className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                                className="font-medium link"
                             >
                                 {supportEmail}
                             </a>

@@ -11,13 +11,13 @@ const FeatureCard = ({
     cta,
 }: FeaturePageItem) => {
     return (
-        <HoverArticle className="group flex min-h-64 flex-col rounded-4xl bg-white p-6 text-black transition-colors duration-300 hover:bg-accent sm:min-h-72 sm:p-8 dark:bg-muted dark:text-foreground dark:hover:bg-accent-dark dark:hover:text-white">
-            <div className="mb-6 flex size-12 items-center justify-center rounded-2xl bg-gray text-black transition-colors duration-300 group-hover:bg-white sm:mb-8 sm:size-14 dark:bg-background dark:text-foreground dark:group-hover:bg-white dark:group-hover:text-black">
+        <HoverArticle className="group flex h-full min-h-64 flex-col p-6 sm:min-h-72 sm:p-8 rounded-2xl border border-line bg-surface">
+            <div className="mb-6 flex size-12 items-center justify-center rounded-xl border border-line bg-subtle text-foreground transition-all duration-300 group-hover:-rotate-3 group-hover:scale-110 group-hover:border-accent/50 group-hover:bg-accent/10 group-hover:text-accent-dark dark:group-hover:text-accent sm:mb-8 sm:size-14">
                 <Icon size={22} strokeWidth={1.75} aria-hidden />
             </div>
 
-            <h3 className="text-xl font-bold leading-snug sm:text-2xl">{title}</h3>
-            <p className="mt-3 flex-1 text-sm leading-relaxed opacity-80">
+            <h3 className="text-lg font-semibold leading-snug sm:text-xl">{title}</h3>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {description}
             </p>
 
@@ -26,10 +26,14 @@ const FeatureCard = ({
                 {...(href.startsWith("http")
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                className="mt-10 inline-flex w-fit items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors duration-300 group-hover:bg-black dark:bg-accent-dark dark:group-hover:bg-foreground dark:group-hover:text-background sm:mt-12"
+                className="mt-8 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-foreground"
             >
                 {cta}
-                <ArrowUpRight size={16} aria-hidden />
+                <ArrowUpRight
+                    size={16}
+                    aria-hidden
+                    className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
             </Link>
         </HoverArticle>
     );

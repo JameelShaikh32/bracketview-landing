@@ -7,7 +7,7 @@ import Reveal from "@/components/motion/Reveal";
 import Image from "next/image";
 
 const badgeClassName =
-  "opacity-80 transition-opacity hover:opacity-100";
+  "opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0";
 
 const imageClassName =
   "h-8 w-auto max-w-35 object-contain sm:h-10 sm:max-w-40";
@@ -99,15 +99,13 @@ const FeaturedOn = () => {
     <section
       id="featured-on"
       aria-label="Featured On"
-      className="relative w-full px-4 pb-8 pt-12 sm:px-6 lg:px-8"
+      className="relative w-full border-y border-line px-4 py-10 sm:px-6 md:py-12 lg:px-8"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <Reveal className="flex flex-col items-center">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-black/45 dark:text-foreground/45">
-            Featured On
-          </p>
+          <p className="text-sm text-muted-foreground">Featured on</p>
 
-          <div className="featured-marquee group/marquee relative mt-6 w-full overflow-hidden sm:mt-8 mask-[linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+          <div className="featured-marquee group/marquee relative mt-6 w-full overflow-hidden mask-[linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
             <div className="featured-marquee-track flex w-max animate-marquee group-hover/marquee:[animation-play-state:paused]">
               <FeaturedBadgeList />
               <FeaturedBadgeList ariaHidden />

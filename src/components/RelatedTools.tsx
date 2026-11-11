@@ -27,15 +27,15 @@ const RelatedTools = ({ currentSlug }: RelatedToolsProps) => {
     return (
         <section
             aria-label="Related tools"
-            className="relative w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8"
+            className="relative w-full px-4 sm:px-6 lg:px-8 py-16 md:py-24"
         >
             <JsonLd data={schema} />
-            <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-6xl">
                 <Reveal className="mb-10 text-center">
-                    <h2 className="text-2xl font-bold sm:text-3xl">
+                    <h2 className="text-2xl font-semibold sm:text-3xl">
                         Related tools
                     </h2>
-                    <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-black/70 dark:text-foreground/70">
+                    <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
                         Explore more JSON tools in the BracketView workspace.
                     </p>
                 </Reveal>
@@ -45,9 +45,9 @@ const RelatedTools = ({ currentSlug }: RelatedToolsProps) => {
                         <Link
                             key={tool.slug}
                             href={`/${tool.slug}`}
-                            className="group flex flex-col rounded-4xl bg-white p-6 transition-colors duration-300 hover:bg-accent dark:bg-muted dark:hover:bg-accent-dark dark:hover:text-white"
+                            className="group flex flex-col p-6 rounded-2xl border border-line bg-surface hover-lift"
                         >
-                            <h3 className="text-lg font-bold">{tool.title}</h3>
+                            <h3 className="text-lg font-semibold">{tool.title}</h3>
                             <p className="mt-2 flex-1 text-sm opacity-80">
                                 {tool.description}
                             </p>

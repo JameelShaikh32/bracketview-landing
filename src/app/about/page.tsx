@@ -39,25 +39,25 @@ const aboutHighlights = [
 const AboutPage = () => {
     return (
         <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-6xl">
                 <PageHeader
                     badge="About"
                     title="About BracketView"
                     description="A privacy-first JSON workspace for developers who need to format, validate, query, and compare API data in the browser — as text, tree, graph, node, or table — or as a local Windows and Linux app."
                 />
 
-                <div className="mx-auto mt-14 max-w-7xl space-y-8">
+                <div className="mx-auto mt-12 max-w-6xl space-y-8">
                     <Reveal variant="fadeUp">
-                        <section className="rounded-4xl bg-white p-8 sm:p-12 dark:bg-muted">
-                            <h2 className="text-2xl font-bold">What problem we solve</h2>
-                            <p className="mt-4 text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+                        <section className="p-8 sm:p-12 rounded-2xl border border-line bg-surface transition-colors">
+                            <h2 className="text-2xl font-semibold">What problem we solve</h2>
+                            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                                 Developers spend hours debugging API responses, webhook
                                 payloads, and config files. Most JSON tools either
                                 require a desktop install, upload your data to a
                                 server by default, or bury useful features behind
                                 cluttered interfaces.
                             </p>
-                            <p className="mt-4 text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+                            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                                 BracketView is a freemium online JSON viewer and
                                 formatter that runs in your browser. Paste raw JSON,
                                 catch syntax errors in real time, beautify or minify
@@ -65,13 +65,13 @@ const AboutPage = () => {
                                 and validate against JSON Schema — without leaving
                                 your tab.
                             </p>
-                            <p className="mt-4 text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+                            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                                 The marketing site at bracketview.in explains the
                                 product and publishes JSON tooling guides. The
                                 workspace lives at{" "}
                                 <a
                                     href="https://app.bracketview.in"
-                                    className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                                    className="font-medium link"
                                 >
                                     app.bracketview.in
                                 </a>
@@ -79,7 +79,7 @@ const AboutPage = () => {
                             </p>
                             <a
                                 href="https://app.bracketview.in"
-                                className="mt-8 inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-accent-dark"
+                                className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/85 transition-colors"
                             >
                                 Open the workspace
                                 <ArrowUpRight size={16} aria-hidden />
@@ -91,10 +91,10 @@ const AboutPage = () => {
                         {aboutHighlights.map((item) => (
                             <div
                                 key={item.title}
-                                className="rounded-3xl bg-white p-6 dark:bg-muted"
+                                className="p-6 rounded-2xl border border-line bg-surface hover-lift"
                             >
-                                <h3 className="text-lg font-bold">{item.title}</h3>
-                                <p className="mt-2 text-sm leading-relaxed text-black/70 dark:text-foreground/70">
+                                <h3 className="text-lg font-semibold">{item.title}</h3>
+                                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                                     {item.description}
                                 </p>
                             </div>
@@ -105,31 +105,31 @@ const AboutPage = () => {
                         <section
                             itemScope
                             itemType="https://schema.org/Person"
-                            className="rounded-4xl bg-white p-8 sm:p-12 dark:bg-muted"
+                            className="p-8 sm:p-12 rounded-2xl border border-line bg-surface transition-colors"
                         >
-                            <h2 className="text-2xl font-bold">Who built BracketView</h2>
+                            <h2 className="text-2xl font-semibold">Who built BracketView</h2>
                             <div className="mt-6">
                                 <span
                                     itemProp="name"
-                                    className="text-lg font-bold"
+                                    className="text-lg font-semibold"
                                 >
                                     {founderName}
                                 </span>
                                 <span
                                     itemProp="jobTitle"
-                                    className="mt-1 block text-sm text-black/70 dark:text-foreground/70"
+                                    className="mt-1 block text-sm text-muted-foreground"
                                 >
                                     {founderTitle}
                                 </span>
 
-                                <h3 className="mt-8 text-lg font-bold">
+                                <h3 className="mt-8 text-lg font-semibold">
                                     {founderStoryTitle}
                                 </h3>
                                 <div itemProp="description">
                                     {founderStoryParagraphs.map((paragraph, index) => (
                                         <p
                                             key={index}
-                                            className="mt-4 text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75"
+                                            className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base"
                                         >
                                             {paragraph}
                                         </p>
@@ -137,18 +137,18 @@ const AboutPage = () => {
                                 </div>
                                 <a
                                     href="https://app.bracketview.in"
-                                    className="mt-8 inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-accent-dark"
+                                    className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/85 transition-colors"
                                 >
                                     Try BracketView
                                     <ArrowUpRight size={16} aria-hidden />
                                 </a>
-                                <div className="mt-6 flex flex-wrap gap-4 border-t border-black/10 pt-6 text-sm dark:border-foreground/10">
+                                <div className="mt-6 flex flex-wrap gap-4 border-t border-line pt-6 text-sm">
                                     <a
                                         itemProp="sameAs"
                                         href="https://www.linkedin.com/in/dev-jameel"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                                        className="font-medium link"
                                     >
                                         LinkedIn
                                     </a>
@@ -157,7 +157,7 @@ const AboutPage = () => {
                                         href="https://medium.com/@dev-jameel"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                                        className="font-medium link"
                                     >
                                         Medium
                                     </a>
@@ -167,21 +167,21 @@ const AboutPage = () => {
                     </Reveal>
 
                     <Reveal variant="fadeUp">
-                        <section className="rounded-4xl bg-white p-8 sm:p-12 dark:bg-muted">
-                            <h2 className="text-2xl font-bold">Get in touch</h2>
-                            <p className="mt-4 text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+                        <section className="p-8 sm:p-12 rounded-2xl border border-line bg-surface transition-colors">
+                            <h2 className="text-2xl font-semibold">Get in touch</h2>
+                            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                                 Questions about the product, billing, or privacy?
                                 Visit our{" "}
                                 <Link
                                     href="/contact"
-                                    className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                                    className="font-medium link"
                                 >
                                     contact page
                                 </Link>{" "}
                                 or read the{" "}
                                 <Link
                                     href="/privacy"
-                                    className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                                    className="font-medium link"
                                 >
                                     privacy policy
                                 </Link>

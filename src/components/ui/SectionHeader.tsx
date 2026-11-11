@@ -20,12 +20,12 @@ const SectionHeader = ({
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : ""}>
       {badge ? <Badge>{badge}</Badge> : null}
       <Heading
-        className={`text-2xl font-bold tracking-tight sm:text-3xl ${badge ? "mt-4" : ""}`}
+        className={`text-3xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-4xl ${badge ? "mt-5" : ""}`}
       >
         {title}
       </Heading>
       {description ? (
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-black/70 sm:text-base dark:text-foreground/70">
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           {description}
         </p>
       ) : null}

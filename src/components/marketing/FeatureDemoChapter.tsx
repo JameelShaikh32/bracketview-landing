@@ -58,17 +58,17 @@ const FeatureDemoChapter = () => {
     <section
       id="product-demos"
       aria-labelledby="product-demos-heading"
-      className="w-full px-4 py-16 sm:px-6 lg:px-8"
+      className="w-full px-4 py-16 md:py-24 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <Reveal>
           <h2
             id="product-demos-heading"
-            className="text-2xl font-bold sm:text-3xl"
+            className="text-3xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-4xl"
           >
             See the workspace in action
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-black/70 sm:text-base dark:text-foreground/70">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Hover or select a workflow — previews use the same UI chrome as the
             BracketView app.
           </p>
@@ -83,18 +83,16 @@ const FeatureDemoChapter = () => {
                   onMouseEnter={() => setActive(index)}
                   onFocus={() => setActive(index)}
                   onClick={() => setActive(index)}
-                  className={`w-full rounded-3xl px-5 py-4 text-left transition-colors ${
+                  className={`w-full rounded-xl border px-5 py-4 text-left transition-colors ${
                     active === index
-                      ? "bg-accent text-white dark:bg-accent-dark"
-                      : "bg-white text-black hover:bg-accent/10 dark:bg-muted dark:text-foreground dark:hover:bg-accent-dark/20"
+                      ? "border-line bg-surface text-foreground shadow-sm"
+                      : "border-transparent text-foreground hover:bg-subtle"
                   }`}
                 >
-                  <p className="text-sm font-bold sm:text-base">{item.title}</p>
+                  <p className="text-sm font-semibold sm:text-base">{item.title}</p>
                   <p
                     className={`mt-1 text-xs leading-relaxed sm:text-sm ${
-                      active === index
-                        ? "text-white/85"
-                        : "text-black/65 dark:text-foreground/65"
+                      "text-muted-foreground"
                     }`}
                   >
                     {item.description}
@@ -104,7 +102,7 @@ const FeatureDemoChapter = () => {
             ))}
           </ul>
 
-          <div className="flex min-h-80 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-[#ededed] shadow-sm dark:border-dark-border dark:bg-dark-bg sm:min-h-96">
+          <div className="flex min-h-80 flex-col overflow-hidden rounded-2xl border border-line bg-[#ededed] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.25)] dark:border-dark-border dark:bg-dark-bg sm:min-h-96">
             {chapter.id === "node" ? (
               <AppWorkspaceShell
                 className="min-h-0 flex-1"
@@ -171,10 +169,10 @@ const FeatureDemoChapter = () => {
               </AppWorkspaceShell>
             ) : null}
 
-            <div className="border-t border-gray-200 bg-white p-3 dark:border-dark-border dark:bg-dark-surface">
+            <div className="border-t border-gray-200 bg-surface p-3 dark:border-dark-border dark:bg-dark-surface">
               <Link
                 href={chapter.href}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-accent-dark"
+                className="press inline-flex h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/85 transition-colors"
               >
                 {chapter.cta}
                 <ArrowUpRight size={16} aria-hidden />

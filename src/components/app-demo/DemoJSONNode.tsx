@@ -233,7 +233,7 @@ const DemoJSONNode = ({ data, className = "" }: DemoJSONNodeProps) => {
     <div
       ref={wrapRef}
       className={`relative h-full w-full overflow-hidden bg-white dark:bg-dark-surface ${className}`}
-      style={{ fontFamily: "var(--font-fira-code), monospace" }}
+      style={{ fontFamily: "var(--font-geist-mono), monospace" }}
     >
       <div className="absolute inset-0 bg-size-[18px_18px] bg-[radial-gradient(circle,#d1d5db_1.2px,transparent_1.2px)] dark:bg-[radial-gradient(circle,#30363d_1.2px,transparent_1.2px)]" />
 

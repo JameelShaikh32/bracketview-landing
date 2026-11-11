@@ -1,4 +1,5 @@
 import { pricingFaqs, pricingPlans } from "@/app/data/constant";
+import { PricingCard } from "@/components/Pricing";
 import PricingMatrix from "@/components/marketing/PricingMatrix";
 import StickyCtaBar from "@/components/marketing/StickyCtaBar";
 import Reveal from "@/components/motion/Reveal";
@@ -9,8 +10,7 @@ import {
   buildProductSchema,
   createPageMetadata,
 } from "@/lib/seo";
-import { ArrowUpRight, Check, Lock, Shield } from "lucide-react";
-import Link from "next/link";
+import { Check, Lock, Shield } from "lucide-react";
 
 export const metadata = createPageMetadata({
   path: "/pricing",
@@ -31,15 +31,15 @@ const PricingPage = () => {
   return (
     <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
       <JsonLd data={schemas} />
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <span className="rounded-full border border-black px-5 py-1.5 text-sm font-medium dark:border-foreground">
+          <span className="eyebrow">
             Pricing
           </span>
-          <h1 className="mt-8 text-3xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] sm:text-6xl">
             Start free. Upgrade when the file is huge.
           </h1>
-          <p className="mt-5 text-sm leading-relaxed text-black/70 sm:text-base dark:text-foreground/70">
+          <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
             Free to see the JSON. Pro when the file is huge, the link has to
             last, or AI shouldn’t run out. Node, Table, and nine UI languages
             stay free. USD list; Razorpay charges local currency.
@@ -47,21 +47,21 @@ const PricingPage = () => {
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex items-start gap-3 rounded-3xl bg-white p-5 dark:bg-muted">
-            <Lock className="mt-0.5 shrink-0 text-accent-dark dark:text-accent" size={20} />
+          <div className="flex items-start gap-3 p-5 rounded-2xl border border-line bg-surface hover-lift">
+            <Lock className="mt-0.5 shrink-0 text-foreground" size={20} />
             <div>
-              <p className="font-bold">Client-side processing</p>
-              <p className="mt-1 text-sm text-black/70 dark:text-foreground/70">
+              <p className="font-semibold">Client-side processing</p>
+              <p className="mt-1 text-sm text-muted-foreground">
                 Format, validate, and view JSON in the browser — your data stays
                 local for core workflows.
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-3 rounded-3xl bg-white p-5 dark:bg-muted">
-            <Shield className="mt-0.5 shrink-0 text-accent-dark dark:text-accent" size={20} />
+          <div className="flex items-start gap-3 p-5 rounded-2xl border border-line bg-surface hover-lift">
+            <Shield className="mt-0.5 shrink-0 text-foreground" size={20} />
             <div>
-              <p className="font-bold">No data selling</p>
-              <p className="mt-1 text-sm text-black/70 dark:text-foreground/70">
+              <p className="font-semibold">No data selling</p>
+              <p className="mt-1 text-sm text-muted-foreground">
                 We do not sell payloads. Optional cloud features use encryption
                 and short retention by design.
               </p>
@@ -69,79 +69,22 @@ const PricingPage = () => {
           </div>
         </div>
 
-        <StaggerGroup className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {pricingPlans.map((plan) => {
-            const external = plan.ctaHref.startsWith("http");
-            return (
-              <article
-                key={plan.name}
-                className={`flex h-full flex-col rounded-4xl p-6 sm:p-8 ${
-                  plan.highlighted
-                    ? "bg-accent text-black dark:bg-accent-dark dark:text-white"
-                    : "bg-white text-black dark:bg-muted dark:text-foreground"
-                }`}
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-2xl font-bold">{plan.name}</h2>
-                  {plan.saveTag ? (
-                    <span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                      {plan.saveTag}
-                    </span>
-                  ) : null}
-                </div>
-                <div className="mt-4 flex items-end gap-2">
-                  <span className="text-4xl font-bold tracking-tight">
-                    {plan.displayPrice ?? plan.price}
-                  </span>
-                  {plan.period ? (
-                    <span className="mb-1 text-sm opacity-75">{plan.period}</span>
-                  ) : null}
-                </div>
-                {plan.billingNote ? (
-                  <p className="mt-2 text-xs opacity-70">{plan.billingNote}</p>
-                ) : null}
-                <p className="mt-4 text-sm leading-relaxed opacity-80">
-                  {plan.description}
-                </p>
-                <Link
-                  href={plan.ctaHref}
-                  {...(external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className={`mt-6 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium ${
-                    plan.highlighted
-                      ? "bg-black text-white dark:bg-foreground dark:text-background"
-                      : "bg-accent text-white dark:bg-accent-dark"
-                  }`}
-                >
-                  {plan.cta}
-                  <ArrowUpRight size={16} aria-hidden />
-                </Link>
-                <ul className="mt-6 flex flex-1 flex-col gap-2.5">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-sm">
-                      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-black/10 dark:bg-foreground/15">
-                        <Check size={12} strokeWidth={3} aria-hidden />
-                      </span>
-                      <span className="opacity-90">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
+        <StaggerGroup className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {pricingPlans.map((plan) => (
+            <PricingCard key={plan.name} titleAs="h2" {...plan} />
+          ))}
         </StaggerGroup>
 
         <PricingMatrix />
 
         <section
           aria-labelledby="pricing-roi-heading"
-          className="mt-20 rounded-4xl bg-white p-6 sm:p-10 dark:bg-muted"
+          className="mt-20 p-6 sm:p-10 rounded-2xl border border-line bg-surface transition-colors"
         >
-          <h2 id="pricing-roi-heading" className="text-2xl font-bold sm:text-3xl">
+          <h2 id="pricing-roi-heading" className="text-2xl font-semibold sm:text-3xl">
             ROI for daily JSON work
           </h2>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-black/70 sm:text-base dark:text-foreground/70">
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Most teams juggle a formatter, a schema tool, a diff viewer, and an
             ad-supported paste site. BracketView consolidates those workflows in
             one privacy-first workspace — free for core use, Pro when the file
@@ -156,7 +99,7 @@ const PricingPage = () => {
         >
           <h2
             id="pricing-security-heading"
-            className="text-2xl font-bold sm:text-3xl"
+            className="text-2xl font-semibold sm:text-3xl"
           >
             Security &amp; privacy
           </h2>
@@ -170,7 +113,7 @@ const PricingPage = () => {
             ].map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 rounded-2xl bg-white p-4 dark:bg-muted"
+                className="flex items-start gap-3 rounded-2xl bg-surface p-4"
               >
                 <Check
                   size={16}
@@ -184,17 +127,17 @@ const PricingPage = () => {
         </section>
 
         <section aria-labelledby="pricing-faq-heading" className="mt-16">
-          <h2 id="pricing-faq-heading" className="text-2xl font-bold sm:text-3xl">
+          <h2 id="pricing-faq-heading" className="text-2xl font-semibold sm:text-3xl">
             Pricing FAQ
           </h2>
           <div className="mt-8 space-y-4">
             {pricingFaqs.map((faq) => (
               <div
                 key={faq.question}
-                className="rounded-4xl bg-white p-6 sm:p-8 dark:bg-muted"
+                className="p-6 sm:p-8 rounded-2xl border border-line bg-surface hover-lift"
               >
-                <h3 className="text-base font-bold sm:text-lg">{faq.question}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-black/75 dark:text-foreground/75">
+                <h3 className="text-base font-semibold sm:text-lg">{faq.question}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {faq.answer}
                 </p>
               </div>

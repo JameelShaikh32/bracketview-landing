@@ -22,30 +22,36 @@ const ToolsDirectory = () => {
     <section
       id="tools"
       aria-labelledby="tools-heading"
-      className="relative w-full px-4 pb-16 pt-8 sm:px-6 lg:px-8"
+      className="relative w-full px-4 sm:px-6 lg:px-8 py-16 md:py-24"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <Reveal>
-          <div className="rounded-4xl bg-white p-8 sm:p-12 dark:bg-muted">
+          <div>
             <h2
               id="tools-heading"
-              className="text-3xl font-bold text-black sm:text-4xl dark:text-foreground"
+              className="max-w-3xl text-3xl font-semibold text-foreground sm:text-4xl leading-[1.1] tracking-[-0.03em]"
             >
               JSON viewer, formatter, and validator tools
             </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
               Dedicated landing pages for each workflow, plus learn guides and
               blog tutorials. Start with the viewer, then open the specialist
               tool you need.
             </p>
-            <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {tools.map((tool) => (
                 <li key={tool.href}>
                   <Link
                     href={tool.href}
-                    className="inline-flex text-sm font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                    className="surface-card hover-lift group flex h-14 items-center justify-between px-5 text-sm font-medium text-foreground"
                   >
                     {tool.label}
+                    <span
+                      aria-hidden
+                      className="text-muted-foreground transition-transform duration-200 group-hover:translate-x-1 group-hover:text-foreground"
+                    >
+                      →
+                    </span>
                   </Link>
                 </li>
               ))}

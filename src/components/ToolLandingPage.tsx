@@ -46,7 +46,7 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
   return (
     <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
       <JsonLd data={schemas} />
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <Breadcrumbs items={breadcrumbItems} className="mb-6" />
         <PageHeader
           badge={page.badge}
@@ -63,15 +63,15 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
           <Reveal className="mt-12">
             <section
               aria-labelledby={`${page.slug}-problem`}
-              className="rounded-4xl bg-white p-6 sm:p-10 dark:bg-muted"
+              className="p-6 sm:p-10 rounded-2xl border border-line bg-surface transition-colors"
             >
               <h2
                 id={`${page.slug}-problem`}
-                className="text-2xl font-bold sm:text-3xl"
+                className="text-2xl font-semibold sm:text-3xl"
               >
                 The problem
               </h2>
-              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {page.problem}
               </p>
             </section>
@@ -86,7 +86,7 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
             <Reveal>
               <h2
                 id={`${page.slug}-usecases`}
-                className="text-2xl font-bold sm:text-3xl"
+                className="text-2xl font-semibold sm:text-3xl"
               >
                 Use cases
               </h2>
@@ -95,10 +95,10 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
               {page.useCases.map((useCase) => (
                 <li
                   key={useCase.title}
-                  className="rounded-4xl bg-white p-6 dark:bg-muted"
+                  className="p-6 rounded-2xl border border-line bg-surface hover-lift"
                 >
-                  <h3 className="font-bold">{useCase.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-black/70 dark:text-foreground/70">
+                  <h3 className="font-semibold">{useCase.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {useCase.description}
                   </p>
                 </li>
@@ -108,17 +108,17 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
         ) : null}
 
         <Reveal className="mt-12">
-          <div className="rounded-4xl bg-white p-6 sm:p-10 lg:p-12 dark:bg-muted">
+          <div className="p-6 sm:p-10 lg:p-12 rounded-2xl border border-line bg-surface transition-colors">
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
               <div>
-                <p className="text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {page.intro}
                 </p>
                 <Link
                   href={page.appUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-accent-dark"
+                  className="mt-6 press inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/85 transition-colors"
                 >
                   {page.ctaLabel}
                   <ArrowUpRight size={16} aria-hidden />
@@ -154,7 +154,7 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
             <Reveal>
               <h2
                 id={`${page.slug}-examples`}
-                className="text-2xl font-bold sm:text-3xl"
+                className="text-2xl font-semibold sm:text-3xl"
               >
                 Code examples
               </h2>
@@ -163,10 +163,10 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
               {page.codeExamples.map((example) => (
                 <div
                   key={example.title}
-                  className="rounded-4xl bg-white p-6 dark:bg-muted"
+                  className="p-6 rounded-2xl border border-line bg-surface hover-lift"
                 >
-                  <h3 className="text-sm font-bold">{example.title}</h3>
-                  <pre className="mt-3 overflow-x-auto rounded-2xl bg-background/80 p-4 font-mono text-xs text-black/85 dark:text-foreground/85">
+                  <h3 className="text-sm font-semibold">{example.title}</h3>
+                  <pre className="mt-3 overflow-x-auto rounded-2xl bg-background/80 p-4 font-mono text-xs text-foreground">
                     {example.code}
                   </pre>
                 </div>
@@ -182,7 +182,7 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
           <Reveal>
             <h2
               id={`${page.slug}-features`}
-              className="text-2xl font-bold sm:text-3xl"
+              className="text-2xl font-semibold sm:text-3xl"
             >
               Key features
             </h2>
@@ -191,7 +191,7 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
             {page.features.map((feature) => (
               <li
                 key={feature}
-                className="flex items-start gap-3 rounded-2xl bg-white p-4 dark:bg-muted"
+                className="flex items-start gap-3 rounded-2xl bg-surface p-4"
               >
                 <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
                   <Check size={12} strokeWidth={3} aria-hidden />
@@ -224,7 +224,7 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
           <Reveal>
             <h2
               id={`${page.slug}-faq`}
-              className="text-2xl font-bold sm:text-3xl"
+              className="text-2xl font-semibold sm:text-3xl"
             >
               Frequently asked questions
             </h2>
@@ -233,12 +233,12 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
             {page.faqs.map((faq) => (
               <div
                 key={faq.question}
-                className="rounded-4xl bg-white p-6 sm:p-8 dark:bg-muted"
+                className="p-6 sm:p-8 rounded-2xl border border-line bg-surface hover-lift"
               >
-                <h3 className="text-base font-bold sm:text-lg">
+                <h3 className="text-base font-semibold sm:text-lg">
                   {faq.question}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-black/75 dark:text-foreground/75">
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {faq.answer}
                 </p>
               </div>
@@ -249,21 +249,21 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
         <Reveal className="mt-16">
           <section
             aria-labelledby={`${page.slug}-privacy`}
-            className="rounded-4xl bg-white p-6 sm:p-10 dark:bg-muted"
+            className="p-6 sm:p-10 rounded-2xl border border-line bg-surface transition-colors"
           >
             <h2
               id={`${page.slug}-privacy`}
-              className="text-2xl font-bold sm:text-3xl"
+              className="text-2xl font-semibold sm:text-3xl"
             >
               Privacy and security
             </h2>
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               Core viewing, formatting, validation, JSONPath, and jq run in your
               browser. Optional AI features, encrypted snapshots, and Webhook
               Tester send or store data when you use them. Review the{" "}
               <Link
                 href="/privacy"
-                className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                className="font-medium link"
               >
                 privacy policy
               </Link>{" "}
@@ -275,13 +275,13 @@ const ToolLandingPage = ({ page }: ToolLandingPageProps) => {
         <div className="mt-12 flex flex-wrap gap-3">
           <Link
             href="/pricing"
-            className="inline-flex h-11 items-center rounded-xl border-2 border-black/10 px-5 text-sm font-medium dark:border-foreground/15"
+            className="press inline-flex h-11 items-center rounded-full border border-line px-5 text-sm font-medium transition-colors hover:border-foreground/30"
           >
             View pricing
           </Link>
           <Link
             href="/learn"
-            className="inline-flex h-11 items-center rounded-xl border-2 border-black/10 px-5 text-sm font-medium dark:border-foreground/15"
+            className="press inline-flex h-11 items-center rounded-full border border-line px-5 text-sm font-medium transition-colors hover:border-foreground/30"
           >
             Learn guides
           </Link>

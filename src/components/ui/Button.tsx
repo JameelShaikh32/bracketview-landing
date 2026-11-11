@@ -5,11 +5,11 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-accent text-white hover:opacity-90 dark:bg-accent-dark",
+    "bg-primary text-primary-foreground hover:bg-primary/85",
   secondary:
-    "border-2 border-black/10 bg-transparent text-black hover:bg-black/5 dark:border-foreground/15 dark:text-foreground dark:hover:bg-foreground/10",
+    "border border-line bg-surface text-foreground hover:border-foreground/30",
   ghost:
-    "bg-transparent text-black/80 hover:bg-black/5 dark:text-foreground/80 dark:hover:bg-foreground/10",
+    "bg-transparent text-muted-foreground hover:bg-subtle hover:text-foreground",
 };
 
 type ButtonProps = {
@@ -21,7 +21,7 @@ type ButtonProps = {
 } & Omit<ComponentProps<"button">, "className">;
 
 const base =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium transition-colors";
+  "press inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-colors";
 
 const Button = ({
   variant = "primary",

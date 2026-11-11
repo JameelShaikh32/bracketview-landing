@@ -1,7 +1,3 @@
-"use client";
-
-import { springTransition } from "@/components/motion/variants";
-import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
 interface HoverArticleProps {
@@ -9,16 +5,9 @@ interface HoverArticleProps {
     className?: string;
 }
 
-const HoverArticle = ({ children, className }: HoverArticleProps) => {
-    return (
-        <motion.article
-            whileHover={{ y: -4 }}
-            transition={springTransition}
-            className={className}
-        >
-            {children}
-        </motion.article>
-    );
+/** Article wrapper with a CSS hover lift (see `.hover-lift` in globals.css). */
+const HoverArticle = ({ children, className = "" }: HoverArticleProps) => {
+    return <article className={`hover-lift ${className}`}>{children}</article>;
 };
 
 export default HoverArticle;

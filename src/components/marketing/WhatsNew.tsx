@@ -27,21 +27,21 @@ const WhatsNew = () => {
       aria-labelledby="whats-new-heading"
       className="w-full px-4 pb-8 pt-4 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <Reveal>
-          <div className="rounded-4xl bg-white p-6 sm:p-10 dark:bg-muted">
+          <div className="p-6 sm:p-10 rounded-2xl border border-line bg-surface transition-colors">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent-dark dark:text-accent">
+                <p className="text-xs font-medium text-muted-foreground">
                   November 2026
                 </p>
                 <h2
                   id="whats-new-heading"
-                  className="mt-2 text-2xl font-bold sm:text-3xl"
+                  className="mt-2 text-2xl font-semibold sm:text-3xl"
                 >
                   What’s new
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-black/70 dark:text-foreground/70">
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                   BracketView {DESKTOP_VERSION} — JWT Decoder in the main nav,
                   YAML import to JSON, webhook handoff to Viewer/Diff/Schema,
                   and Types under More.
@@ -49,7 +49,7 @@ const WhatsNew = () => {
               </div>
               <Link
                 href="/changelog"
-                className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium link"
               >
                 Full changelog
               </Link>
@@ -57,8 +57,8 @@ const WhatsNew = () => {
             <ul className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
               {items.map((item) => (
                 <li key={item.title}>
-                  <p className="text-sm font-bold">{item.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-black/70 dark:text-foreground/70">
+                  <p className="text-sm font-semibold">{item.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     {item.detail}
                   </p>
                 </li>

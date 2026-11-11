@@ -49,7 +49,7 @@ const JsonToolComparisonTable = ({
         <div>
             {caption ? (
                 <p
-                    className={`mb-4 text-sm leading-relaxed text-black/70 dark:text-foreground/70 ${compact ? "" : "text-center sm:text-left"}`}
+                    className={`mb-4 text-sm leading-relaxed text-muted-foreground ${compact ? "" : "text-center sm:text-left"}`}
                 >
                     {caption}
                 </p>
@@ -65,16 +65,16 @@ const JsonToolComparisonTable = ({
                 {rows.map((row) => (
                     <div
                         key={row.feature}
-                        className="rounded-2xl border border-black/10 p-4 dark:border-foreground/10"
+                        className="rounded-2xl border border-line p-4"
                     >
-                        <p className="font-bold">{row.feature}</p>
+                        <p className="font-semibold">{row.feature}</p>
                         <div className="mt-3 space-y-2 text-sm">
                             {columns.map((column, index) => (
                                 <div
                                     key={column}
                                     className="flex items-start justify-between gap-3"
                                 >
-                                    <span className="shrink-0 font-medium text-black/60 dark:text-foreground/60">
+                                    <span className="shrink-0 font-medium text-muted-foreground">
                                         {column}
                                     </span>
                                     <ComparisonCell
@@ -96,15 +96,15 @@ const JsonToolComparisonTable = ({
             >
                 <table className="w-full min-w-xl border-collapse text-left text-sm">
                     <thead>
-                        <tr className="border-b border-black/10 dark:border-foreground/10">
-                            <th scope="col" className="px-3 py-3 font-bold sm:px-4">
+                        <tr className="border-b border-line">
+                            <th scope="col" className="px-3 py-3 font-semibold sm:px-4">
                                 Feature
                             </th>
                             {columns.map((column) => (
                                 <th
                                     key={column}
                                     scope="col"
-                                    className="px-3 py-3 font-bold sm:px-4"
+                                    className="px-3 py-3 font-semibold sm:px-4"
                                 >
                                     {column}
                                 </th>
@@ -115,7 +115,7 @@ const JsonToolComparisonTable = ({
                         {rows.map((row) => (
                             <tr
                                 key={row.feature}
-                                className="border-b border-black/5 last:border-0 dark:border-foreground/5"
+                                className="border-b border-line last:border-0"
                             >
                                 <td className="px-3 py-3 font-medium sm:px-4">
                                     {row.feature}

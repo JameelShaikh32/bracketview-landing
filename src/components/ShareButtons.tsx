@@ -77,10 +77,10 @@ const ShareButtons = ({ url, title }: ShareButtonsProps) => {
 
     return (
         <div
-            className="mt-8 flex flex-wrap items-center gap-3 border-t border-black/10 pt-8 dark:border-foreground/10"
+            className="mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-8"
             aria-label="Share this article"
         >
-            <span className="text-sm font-medium text-black/70 dark:text-foreground/70">
+            <span className="text-sm font-medium text-muted-foreground">
                 Share this article:
             </span>
             {links.map((link) => {
@@ -120,7 +120,7 @@ const ShareButtons = ({ url, title }: ShareButtonsProps) => {
                 aria-label="Copy link"
                 title={copied ? "Link copied!" : "Copy link to share anywhere"}
                 className={buttonClassName(
-                    "border border-black/15 bg-white text-black hover:bg-black/5 dark:border-foreground/20 dark:bg-muted dark:text-foreground dark:hover:bg-foreground/10",
+                    "border border-line bg-surface text-foreground hover:border-foreground/30",
                 )}
             >
                 <Link2 size={16} aria-hidden />
@@ -128,7 +128,7 @@ const ShareButtons = ({ url, title }: ShareButtonsProps) => {
             <span
                 role="status"
                 aria-live="polite"
-                className={`text-xs text-black/60 dark:text-foreground/60 ${copied ? "visible" : "sr-only"}`}
+                className={`text-xs text-muted-foreground ${copied ? "visible" : "sr-only"}`}
             >
                 Link copied to clipboard.
             </span>

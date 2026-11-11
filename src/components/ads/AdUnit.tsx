@@ -52,7 +52,7 @@ const AdUnit = ({ slot, className = "" }: AdUnitProps) => {
             className={`mx-auto w-full max-w-4xl ${className}`}
             aria-label="Advertisement"
         >
-            <p className="mb-2 text-center text-xs text-black/50 dark:text-foreground/50">
+            <p className="mb-2 text-center text-xs text-muted-foreground">
                 Ad ·{" "}
                 <Link
                     href="/privacy"

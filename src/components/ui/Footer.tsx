@@ -31,7 +31,7 @@ const FooterLinkItem = ({ link }: { link: FooterLink }) => (
         link.rel ||
         (link.href.startsWith("http") ? "noopener noreferrer" : undefined)
       }
-      className="inline-flex min-h-11 items-center py-2 text-sm text-black/65 transition-opacity hover:opacity-100 dark:text-foreground/65"
+      className="inline-flex min-h-9 items-center py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
     >
       {link.label}
     </Link>
@@ -46,10 +46,10 @@ const FooterColumn = ({
   links: FooterLink[];
 }) => (
   <div>
-    <h3 className="text-sm font-bold text-black dark:text-foreground">
+    <h3 className="text-sm font-medium text-foreground">
       {title}
     </h3>
-    <ul className="mt-2">
+    <ul className="mt-3">
       {links.map((link) => (
         <FooterLinkItem key={link.label} link={link} />
       ))}
@@ -80,11 +80,11 @@ const ToolsColumns = ({ links }: { links: FooterLink[] }) => {
 
 const Footer = () => {
   return (
-    <footer className="mt-auto w-full px-4 pb-8 pt-8 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-4xl bg-white p-8 sm:p-10 lg:p-12 dark:bg-muted">
+    <footer className="mt-auto w-full border-t border-line px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-6xl py-14 md:pb-28 lg:pt-16">
         {/* <p
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-16 z-0 hidden select-none text-center font-sans text-[clamp(4.25rem,22vw,11rem)] font-bold italic leading-none tracking-tight text-black/5.5 sm:bottom-12 md:block dark:text-foreground/7.5"
+          className="pointer-events-none absolute inset-x-0 bottom-16 z-0 hidden select-none text-center font-sans text-[clamp(4.25rem,22vw,11rem)] font-semibold italic leading-none tracking-tight text-black/5.5 sm:bottom-12 md:block dark:text-foreground/7.5"
         >
           BRACKETVIEW
         </p> */}
@@ -104,14 +104,14 @@ const Footer = () => {
                 loading="eager"
                 className="size-8 shrink-0"
               />
-              <span className="text-lg font-medium">BracketView</span>
+              <span className="text-base font-semibold tracking-tight">BracketView</span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-black/65 dark:text-foreground/65">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               A privacy-first JSON workspace: text, tree, graph, node, and table
               views, plus query, diff, and schema — in the browser or as a
               Windows and Linux app.
             </p>
-            {/* <p className="mt-3 max-w-sm text-xs leading-relaxed text-black/55 dark:text-foreground/55">
+            {/* <p className="mt-3 max-w-sm text-xs leading-relaxed text-muted-foreground">
               UI in nine languages: {UI_LANGUAGE_FOOTER_LIST}. Switch them in
               the app (Workspace settings), not here.
             </p> */}
@@ -128,9 +128,9 @@ const Footer = () => {
                     target="_blank"
                     rel={`noopener noreferrer ${social.rel || ""}`}
                     aria-label={social.label}
-                    className="flex size-11 items-center justify-center rounded-xl bg-gray text-black transition-colors duration-300 hover:bg-accent hover:text-white dark:bg-background dark:text-foreground dark:hover:bg-accent-dark dark:hover:text-white"
+                    className="flex size-9 items-center justify-center rounded-full border border-line text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
                   >
-                    <Icon size={18} aria-hidden />
+                    <Icon size={15} aria-hidden />
                   </a>
                 );
               })}
@@ -143,11 +143,11 @@ const Footer = () => {
           <FooterColumn title="Legal" links={footerLinks.legal} />
         </div>
 
-        <div className="relative z-10 mt-10 flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-sm text-black/55 dark:text-foreground/55">
+        <div className="relative z-10 mt-12 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 sm:flex-row">
+          <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} BracketView. All rights reserved.
           </p>
-          <p className="text-sm text-black/55 dark:text-foreground/55">
+          <p className="text-xs text-muted-foreground">
             Built for developers who work with JSON every day.{" "}
             <a
               href={`mailto:${supportEmail}`}

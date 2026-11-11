@@ -69,11 +69,11 @@ const LearnArticle = ({ page }: LearnArticleProps) => {
       <div className="mx-auto max-w-6xl">
         <Breadcrumbs items={breadcrumbItems} className="mb-6" />
         <Badge>Learn</Badge>
-        <h1 className="mt-4 text-3xl font-bold leading-snug tracking-tight sm:text-4xl sm:leading-snug">
+        <h1 className="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl sm:leading-snug leading-[1.1] tracking-[-0.03em]">
           {page.title}
         </h1>
-        <p className="mt-6 rounded-3xl bg-white p-5 text-sm leading-relaxed text-black/80 sm:text-base sm:leading-relaxed dark:bg-muted dark:text-foreground/85">
-          <strong className="font-bold">Direct answer: </strong>
+        <p className="mt-6 p-5 text-sm leading-relaxed text-foreground sm:text-base sm:leading-relaxed rounded-2xl border border-line bg-surface transition-colors hover:border-foreground/25">
+          <strong className="font-semibold">Direct answer: </strong>
           {page.answerFirst}
         </p>
 
@@ -86,10 +86,10 @@ const LearnArticle = ({ page }: LearnArticleProps) => {
                 .replace(/^-|-$/g, "")}`;
               return (
                 <section key={section.heading} aria-labelledby={headingId}>
-                  <h2 id={headingId} className="text-2xl font-bold">
+                  <h2 id={headingId} className="text-2xl font-semibold">
                     {section.heading}
                   </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-black/70 sm:text-base dark:text-foreground/70">
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                     {section.body}
                   </p>
                 </section>
@@ -100,10 +100,10 @@ const LearnArticle = ({ page }: LearnArticleProps) => {
 
         {page.comparison ? (
           <section className="mt-12" aria-labelledby="comparison-heading">
-            <h2 id="comparison-heading" className="text-2xl font-bold">
+            <h2 id="comparison-heading" className="text-2xl font-semibold">
               Feature comparison
             </h2>
-            <div className="mt-6 rounded-3xl bg-white p-4 sm:p-6 dark:bg-muted">
+            <div className="mt-6 p-4 sm:p-6 rounded-2xl border border-line bg-surface transition-colors hover:border-foreground/25">
               <JsonToolComparisonTable
                 columns={page.comparison.columns}
                 rows={page.comparison.rows}
@@ -116,20 +116,20 @@ const LearnArticle = ({ page }: LearnArticleProps) => {
 
         {page.steps?.length ? (
           <section className="mt-12" aria-labelledby="steps-heading">
-            <h2 id="steps-heading" className="text-2xl font-bold">
+            <h2 id="steps-heading" className="text-2xl font-semibold">
               Step-by-step
             </h2>
             <ol className="mt-6 space-y-4">
               {page.steps.map((step, index) => (
                 <li
                   key={step.name}
-                  className="rounded-3xl bg-white p-5 dark:bg-muted"
+                  className="p-5 rounded-2xl border border-line bg-surface transition-colors hover:border-foreground/25"
                 >
-                  <p className="text-xs font-medium uppercase tracking-wider text-accent-dark dark:text-accent">
+                  <p className="text-xs font-medium text-muted-foreground">
                     Step {index + 1}
                   </p>
-                  <h3 className="mt-1 font-bold leading-snug">{step.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-black/70 dark:text-foreground/70">
+                  <h3 className="mt-1 font-semibold leading-snug">{step.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {step.text}
                   </p>
                 </li>
@@ -140,16 +140,16 @@ const LearnArticle = ({ page }: LearnArticleProps) => {
 
         {page.examples?.length ? (
           <section className="mt-12" aria-labelledby="examples-heading">
-            <h2 id="examples-heading" className="text-2xl font-bold">
+            <h2 id="examples-heading" className="text-2xl font-semibold">
               Examples
             </h2>
             <div className="mt-6 space-y-4">
               {page.examples.map((example) => (
                 <div
                   key={example.title}
-                  className="rounded-3xl bg-white p-5 dark:bg-muted"
+                  className="p-5 rounded-2xl border border-line bg-surface transition-colors hover:border-foreground/25"
                 >
-                  <h3 className="text-sm font-bold">{example.title}</h3>
+                  <h3 className="text-sm font-semibold">{example.title}</h3>
                   <pre className="mt-3 overflow-x-auto rounded-2xl bg-background/80 p-4 font-mono text-xs">
                     {example.code}
                   </pre>
@@ -160,17 +160,17 @@ const LearnArticle = ({ page }: LearnArticleProps) => {
         ) : null}
 
         <section className="mt-12" aria-labelledby="faq-heading">
-          <h2 id="faq-heading" className="text-2xl font-bold">
+          <h2 id="faq-heading" className="text-2xl font-semibold">
             FAQ
           </h2>
           <div className="mt-6 space-y-4">
             {page.faqs.map((faq) => (
               <div
                 key={faq.question}
-                className="rounded-3xl bg-white p-5 dark:bg-muted"
+                className="p-5 rounded-2xl border border-line bg-surface transition-colors hover:border-foreground/25"
               >
-                <h3 className="font-bold leading-snug">{faq.question}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-black/70 dark:text-foreground/70">
+                <h3 className="font-semibold leading-snug">{faq.question}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {faq.answer}
                 </p>
               </div>
@@ -179,7 +179,7 @@ const LearnArticle = ({ page }: LearnArticleProps) => {
         </section>
 
         <section className="mt-12" aria-labelledby="tools-heading">
-          <h2 id="tools-heading" className="text-2xl font-bold">
+          <h2 id="tools-heading" className="text-2xl font-semibold">
             Try it in BracketView
           </h2>
           <ul className="mt-4 flex flex-wrap gap-2">
@@ -190,7 +190,7 @@ const LearnArticle = ({ page }: LearnArticleProps) => {
                 <li key={slug}>
                   <Link
                     href={`/${slug}`}
-                    className="inline-flex rounded-xl bg-white px-4 py-2 text-sm font-medium dark:bg-muted"
+                    className="inline-flex rounded-xl bg-surface px-4 py-2 text-sm font-medium"
                   >
                     {tool.badge}
                   </Link>
@@ -207,7 +207,7 @@ const LearnArticle = ({ page }: LearnArticleProps) => {
 
         {page.relatedLearn.length ? (
           <section className="mt-12" aria-labelledby="related-heading">
-            <h2 id="related-heading" className="text-2xl font-bold">
+            <h2 id="related-heading" className="text-2xl font-semibold">
               Related guides
             </h2>
             <ul className="mt-4 space-y-2">
@@ -218,7 +218,7 @@ const LearnArticle = ({ page }: LearnArticleProps) => {
                   <li key={slug}>
                     <Link
                       href={`/learn/${slug}`}
-                      className="text-sm font-medium text-accent-dark underline-offset-4 hover:underline dark:text-accent"
+                      className="text-sm font-medium link"
                     >
                       {related.title}
                     </Link>

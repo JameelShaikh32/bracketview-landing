@@ -29,14 +29,14 @@ const StickyCtaBar = () => {
       role="region"
       aria-label="Quick actions"
     >
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md dark:border-foreground/10 dark:bg-muted/95">
-        <p className="hidden text-sm font-medium text-black sm:block dark:text-foreground">
+      <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 rounded-full border border-line bg-surface/90 py-2 pl-6 pr-2 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+        <p className="hidden text-sm font-medium text-foreground sm:block">
           Debug JSON faster — five views, nine languages
         </p>
         <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
           <Link
             href="/downloads"
-            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-black/60 bg-white px-3 text-sm font-medium text-black transition-colors hover:bg-black/5 sm:px-4 dark:border-background dark:bg-white dark:text-black"
+            className="press inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-subtle hover:text-foreground sm:px-4"
           >
             <Image
               src="/logo.webp"
@@ -52,7 +52,7 @@ const StickyCtaBar = () => {
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-accent px-3 text-sm font-medium text-white transition-opacity hover:opacity-90 sm:px-4 dark:bg-accent-dark"
+            className="press inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
           >
             Open the workspace
             <ArrowUpRight size={14} aria-hidden />

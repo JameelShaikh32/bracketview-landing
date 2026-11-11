@@ -21,19 +21,19 @@ const DownloadsHero = () => {
             >
                 <motion.p
                     variants={itemVariant}
-                    className="text-xs font-medium uppercase tracking-[0.14em] text-accent-dark dark:text-accent"
+                    className="text-xs font-medium text-muted-foreground"
                 >
                     Download
                 </motion.p>
                 <motion.h1
                     variants={itemVariant}
-                    className="mt-4 text-3xl font-bold leading-normal text-black md:text-5xl md:leading-normal dark:text-foreground"
+                    className="mt-4 text-3xl font-semibold leading-tight text-foreground md:text-5xl"
                 >
                     Use BracketView on desktop or in the browser
                 </motion.h1>
                 <motion.p
                     variants={itemVariant}
-                    className="mt-6 max-w-2xl text-base leading-relaxed text-black/70 dark:text-foreground/70"
+                    className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground"
                 >
                     A privacy-first JSON workspace. Windows and Linux run locally,
                     offline, with no sign-in. The web app stays at app.bracketview.in.

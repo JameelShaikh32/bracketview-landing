@@ -2,7 +2,7 @@
 
 import { navLinks } from "@/app/data/constant";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import { Download, Menu, Rocket, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,20 +15,17 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
-const SCROLL_THRESHOLD = 24;
+const SCROLL_THRESHOLD = 8;
 
 const subscribeToClient = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
 const iconButtonClasses =
-  "flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-black text-white transition-colors duration-300 hover:bg-black/10 hover:text-foreground dark:bg-gray dark:text-black dark:hover:bg-gray/30 dark:hover:text-gray";
+  "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground transition-colors hover:bg-subtle";
 
 const navLinkClasses =
-  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl px-3 text-sm font-medium text-foreground transition-colors duration-300 hover:bg-black/10 dark:hover:bg-gray dark:hover:text-black";
-
-const downloadNavClasses =
-  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-accent px-4 text-sm font-medium text-white transition-opacity hover:opacity-85 dark:bg-accent-dark";
+  "inline-flex h-9 items-center justify-center rounded-full px-3.5 text-sm text-muted-foreground transition-colors hover:bg-subtle hover:text-foreground";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -97,11 +94,11 @@ const Navbar = () => {
         <motion.div
           ref={menuRef}
           id="mobile-nav-menu"
-          initial={{ opacity: 0, y: -16 }}
+          initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -16 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed inset-x-4 z-45 overflow-hidden rounded-2xl border border-black/5 bg-white shadow-[0_8px_32px_rgba(25,19,20,0.12)] dark:border-white/10 dark:bg-[#1a1718] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)] sm:inset-x-6 md:hidden"
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          className="fixed inset-x-4 z-45 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_12px_40px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.5)] sm:inset-x-6 lg:hidden"
           style={{ top: menuTop }}
         >
           <ul className="flex flex-col px-2 py-2">
@@ -112,25 +109,30 @@ const Navbar = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className={
-                      isDownload
-                        ? `${downloadNavClasses} w-full px-4 py-3`
-                        : "block rounded-xl px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-black/5 dark:hover:bg-white/10"
-                    }
+                    className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm text-foreground transition-colors hover:bg-subtle"
                     onClick={() => setMenuOpen(false)}
                   >
-                    {isDownload ? <Download size={16} aria-hidden /> : null}
+                    {isDownload ? <Download size={15} aria-hidden /> : null}
                     {link.label}
                   </Link>
                 </li>
               );
             })}
+            <li className="px-2 pb-1 pt-2">
+              <Link
+                href="https://app.bracketview.in"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="flex h-11 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
+                onClick={() => setMenuOpen(false)}
+              >
+                Open workspace
+              </Link>
+            </li>
           </ul>
 
-          <div className="flex items-center justify-between border-t border-black/5 px-4 py-3 dark:border-white/10">
-            <span className="text-sm font-medium text-foreground/70">
-              Theme
-            </span>
+          <div className="flex items-center justify-between border-t border-line px-4 py-2">
+            <span className="text-sm text-muted-foreground">Theme</span>
             <ThemeToggle />
           </div>
         </motion.div>
@@ -139,15 +141,17 @@ const Navbar = () => {
   );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-2 sm:px-6">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b px-4 transition-colors duration-300 sm:px-6 ${
+        scrolled
+          ? "border-line bg-background/80 backdrop-blur-xl"
+          : "border-transparent bg-transparent"
+      }`}
+    >
       <nav
         ref={navRef}
         aria-label="Main navigation"
-        className={`relative mx-auto flex w-full min-w-0 items-center gap-3 transition-all duration-300 ease-out ${
-          scrolled
-            ? "max-w-7xl rounded-full bg-white/70 px-3 py-2 shadow-[0_8px_32px_rgba(25,19,20,0.08)] backdrop-blur-md dark:bg-black/60 dark:shadow-[0_8px_32px_rgba(0,0,0,0.35)] sm:px-4 sm:py-2.5 md:px-6"
-            : "bg-transparent px-1 py-3 sm:px-2"
-        }`}
+        className="relative mx-auto flex h-16 w-full max-w-6xl min-w-0 items-center gap-3"
       >
         <Link
           href="/"
@@ -157,17 +161,17 @@ const Navbar = () => {
           <Image
             src="/logo.webp"
             alt="BracketView logo"
-            width={32}
-            height={32}
-            sizes="32px"
-            className="size-8 shrink-0"
+            width={28}
+            height={28}
+            sizes="28px"
+            className="size-7 shrink-0"
           />
-          <span className="truncate text-lg font-semibold tracking-tight md:text-xl">
+          <span className="truncate text-base font-semibold tracking-tight">
             BracketView
           </span>
         </Link>
 
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-4 md:flex">
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 lg:flex">
           {navLinks.map((link: { label: string; href: string }) => {
             const isDownload = link.label === "Download";
 
@@ -175,34 +179,33 @@ const Navbar = () => {
               <Link
                 key={link.label}
                 href={link.href}
-                className={isDownload ? downloadNavClasses : navLinkClasses}
+                className={`${navLinkClasses} ${isDownload ? "gap-1.5" : ""}`}
               >
-                {isDownload ? <Download size={16} aria-hidden /> : null}
+                {isDownload ? <Download size={14} aria-hidden /> : null}
                 {link.label}
               </Link>
             );
           })}
         </ul>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1">
+          <div className="hidden lg:block">
+            <ThemeToggle />
+          </div>
+
           <Link
             href="https://app.bracketview.in"
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="hidden min-h-11 items-center rounded-xl bg-accent px-5 text-sm font-medium text-white transition-opacity hover:opacity-85 md:inline-flex dark:bg-accent-dark"
+            className="ml-1 hidden h-9 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 lg:inline-flex"
           >
-            <Rocket size={16} className="mr-2 mt-0.5" aria-hidden />
-            Open the workspace
+            Open workspace
           </Link>
-
-          <div className="hidden md:block">
-            <ThemeToggle />
-          </div>
 
           <button
             ref={menuButtonRef}
             type="button"
-            className={`${iconButtonClasses} md:hidden`}
+            className={`${iconButtonClasses} lg:hidden`}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"

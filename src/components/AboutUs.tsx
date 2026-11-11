@@ -23,23 +23,23 @@ const AboutUs = () => {
     return (
         <section
             id="about"
-            className="relative w-full px-4 pb-8 pt-16 sm:px-6 lg:px-8"
+            className="relative w-full px-4 sm:px-6 lg:px-8 py-16 md:py-24"
         >
-            <div className="mx-auto max-w-7xl">
-                <Reveal variant="scaleIn" className="rounded-4xl bg-white p-8 sm:p-12 lg:p-16 dark:bg-muted">
+            <div className="mx-auto max-w-6xl">
+                <Reveal variant="scaleIn" className="p-8 sm:p-12 lg:p-16 rounded-2xl border border-line bg-surface transition-colors">
                     <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-                        <span className="rounded-full border border-black px-5 py-1.5 text-sm font-medium text-black dark:border-foreground dark:text-foreground">
+                        <span className="eyebrow">
                             About us
                         </span>
 
                         <h2
                             id="what-is-bracketview"
-                            className="mt-8 max-w-6xl text-3xl font-bold leading-normal tracking-tight text-black sm:mt-10 sm:text-4xl md:text-[2.75rem] dark:text-foreground"
+                            className="mt-5 max-w-6xl text-3xl font-semibold text-foreground sm:text-4xl md:text-5xl leading-[1.1] tracking-[-0.03em]"
                         >
                             What is BracketView?
                         </h2>
 
-                        <p className="mt-6 max-w-6xl text-sm leading-relaxed text-black/75 sm:mt-8 sm:text-base dark:text-foreground/70">
+                        <p className="mt-6 max-w-6xl text-sm leading-relaxed text-muted-foreground sm:mt-8 sm:text-base">
                             BracketView is a freemium online JSON viewer and formatter
                             for developers. View, format, validate, query, and compare
                             JSON in your browser — no installation required. Core tools
@@ -47,7 +47,7 @@ const AboutUs = () => {
                             the server when you choose them.
                         </p>
 
-                        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/70">
+                        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                             We believe every developer deserves powerful tools to inspect,
                             format, and validate JSON with full clarity — without installing
                             desktop software or uploading sensitive data unnecessarily.
@@ -55,7 +55,7 @@ const AboutUs = () => {
 
                         <Link
                             href="/about"
-                            className="mt-6 inline-flex min-h-11 items-center gap-2 py-2 text-sm font-medium text-accent transition-opacity hover:opacity-80 dark:text-accent-dark"
+                            className="mt-6 inline-flex min-h-11 items-center gap-2 py-2 text-sm font-medium link"
                         >
                             Read more about BracketView
                             <ArrowRight size={16} aria-hidden />
@@ -66,12 +66,12 @@ const AboutUs = () => {
                         {aboutHighlights.map((item) => (
                             <div
                                 key={item.title}
-                                className="flex h-full flex-col rounded-3xl bg-gray p-6 dark:bg-background"
+                                className="flex h-full flex-col rounded-3xl bg-subtle p-6"
                             >
-                                <h3 className="text-lg font-bold text-black dark:text-foreground">
+                                <h3 className="text-lg font-semibold text-foreground">
                                     {item.title}
                                 </h3>
-                                <p className="mt-2 text-sm leading-relaxed text-black/70 dark:text-foreground/70">
+                                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                                     {item.description}
                                 </p>
                             </div>

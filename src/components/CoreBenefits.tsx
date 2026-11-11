@@ -40,66 +40,66 @@ const CoreBenefits = () => {
     <section
       id="benefits"
       aria-labelledby="benefits-heading"
-      className="relative w-full px-4 pb-16 pt-16 sm:px-6 lg:px-8"
+      className="relative w-full px-4 sm:px-6 lg:px-8 py-16 md:py-24"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <span className="rounded-full border border-black px-5 py-1.5 text-sm font-medium text-black dark:border-foreground dark:text-foreground">
+          <span className="eyebrow">
             Core benefits
           </span>
           <h2
             id="benefits-heading"
-            className="mt-8 max-w-3xl text-3xl font-bold leading-normal tracking-tight text-black sm:mt-10 sm:text-4xl dark:text-foreground"
+            className="mt-5 max-w-3xl text-3xl font-semibold text-foreground sm:text-4xl md:text-5xl leading-[1.1] tracking-[-0.03em]"
           >
             View, format, validate, query, and compare JSON
           </h2>
-          <p className="mt-6 max-w-xl text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/70">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
             A clean browser-based workspace built for API debugging, configs, and
             nested payloads — five views, nine languages, without making AI the
             product.
           </p>
         </Reveal>
 
-        <StaggerGroup className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <StaggerGroup className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map((benefit) => (
             <article
               key={benefit.title}
-              className="rounded-4xl bg-white p-6 sm:p-8 dark:bg-muted"
+              className="h-full bg-surface p-6 sm:p-8"
             >
-              <h3 className="text-xl font-bold">{benefit.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-black/70 dark:text-foreground/70">
+              <h3 className="text-lg font-semibold">{benefit.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {benefit.description}
               </p>
             </article>
           ))}
         </StaggerGroup>
 
-        <p className="mt-10 text-center text-sm text-black/60 dark:text-foreground/60">
+        <p className="mt-10 text-center text-sm text-muted-foreground">
           Need a specific tool?{" "}
           <Link
             href="/json-viewer"
-            className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+            className="font-medium link"
           >
             JSON viewer
           </Link>
           ,{" "}
           <Link
             href="/json-formatter"
-            className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+            className="font-medium link"
           >
             formatter
           </Link>
           ,{" "}
           <Link
             href="/json-validator"
-            className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+            className="font-medium link"
           >
             validator
           </Link>
           , or{" "}
           <Link
             href="/json-diff"
-            className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+            className="font-medium link"
           >
             JSON diff
           </Link>

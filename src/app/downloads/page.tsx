@@ -47,7 +47,7 @@ export default function DownloadsPage() {
     return (
         <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
             <JsonLd data={schema} />
-            <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-6xl">
                 <DownloadsHero />
                 <DownloadsSurface />
                 <DownloadsInstallers />

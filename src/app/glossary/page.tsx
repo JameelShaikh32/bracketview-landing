@@ -35,14 +35,14 @@ export default function GlossaryPage() {
     return (
         <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
             <JsonLd data={schemas} />
-            <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-6xl">
                 <PageHeader
                     badge="Glossary"
                     title="JSON Developer Glossary"
                     description="Clear definitions for JSON tooling terms — JSONPath, JQ, schema validation, formatters, and more."
                 />
 
-                <p className="mt-6 text-sm text-black/60 dark:text-foreground/60">
+                <p className="mt-6 text-sm text-muted-foreground">
                     <time dateTime={LAST_UPDATED}>
                         Updated{" "}
                         {new Date(LAST_UPDATED).toLocaleDateString("en-US", {
@@ -61,22 +61,22 @@ export default function GlossaryPage() {
                             key={term.slug}
                             id={term.slug}
                             aria-labelledby={`term-${term.slug}`}
-                            className="rounded-4xl bg-white p-6 sm:p-8 dark:bg-muted"
+                            className="p-6 sm:p-8 rounded-2xl border border-line bg-surface hover-lift"
                         >
                             <Reveal>
                                 <h2
                                     id={`term-${term.slug}`}
-                                    className="text-xl font-bold sm:text-2xl"
+                                    className="text-xl font-semibold sm:text-2xl"
                                 >
                                     {term.name}
                                 </h2>
-                                <p className="mt-4 text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+                                <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                                     {term.description}
                                 </p>
                                 {term.relatedLink ? (
                                     <Link
                                         href={term.relatedLink.href}
-                                        className="mt-4 inline-block text-sm font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                                        className="mt-4 inline-block text-sm font-medium link"
                                     >
                                         {term.relatedLink.label} →
                                     </Link>
@@ -84,7 +84,7 @@ export default function GlossaryPage() {
                                 {term.relatedBlogLink ? (
                                     <Link
                                         href={term.relatedBlogLink.href}
-                                        className="mt-2 block text-sm font-medium text-black/70 underline-offset-2 hover:underline dark:text-foreground/70"
+                                        className="mt-2 block text-sm font-medium text-muted-foreground underline-offset-2 hover:underline"
                                     >
                                         {term.relatedBlogLink.label} →
                                     </Link>

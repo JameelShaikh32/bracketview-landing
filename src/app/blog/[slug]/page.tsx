@@ -72,29 +72,29 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <Breadcrumbs items={breadcrumbItems} className="mb-6" />
                 <Link
                     href="/blog"
-                    className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-black/70 transition-opacity hover:opacity-100 dark:text-foreground/70"
+                    className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-opacity hover:opacity-100"
                 >
                     <ArrowLeft size={16} aria-hidden />
                     Back to blog
                 </Link>
 
-                <article className="rounded-4xl bg-white p-8 sm:p-12 dark:bg-muted">
+                <article className="p-8 sm:p-12 rounded-2xl border border-line bg-surface transition-colors">
                     <div className="mb-5 flex flex-wrap gap-2">
                         {post.tags.map((tag) => (
                             <span
                                 key={tag}
-                                className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium dark:border-foreground/15"
+                                className="rounded-full border border-line px-3 py-1 text-xs font-medium"
                             >
                                 {tag}
                             </span>
                         ))}
                     </div>
 
-                    <h1 className="text-3xl font-bold leading-snug sm:text-4xl">
+                    <h1 className="text-3xl font-semibold sm:text-4xl md:text-5xl leading-[1.1] tracking-[-0.03em]">
                         {post.title}
                     </h1>
 
-                    <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-black/60 dark:text-foreground/60">
+                    <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                         <span>{post.author}</span>
                         <time dateTime={post.publishedAt}>
                             {formatBlogDate(post.publishedAt)}
@@ -110,7 +110,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         </span>
                     </div>
 
-                    <p className="mt-8 text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+                    <p className="mt-8 text-sm leading-relaxed text-muted-foreground sm:text-base">
                         {post.excerpt}
                     </p>
 
@@ -137,9 +137,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     {relatedMarketingTools.length > 0 ? (
                         <section
                             aria-label="Related tools"
-                            className="mt-12 border-t border-black/10 pt-8 dark:border-foreground/10"
+                            className="mt-12 border-t border-line pt-8"
                         >
-                            <h2 className="text-lg font-bold">
+                            <h2 className="text-lg font-semibold">
                                 Related BracketView tools
                             </h2>
                             <ul className="mt-4 space-y-2">
@@ -147,7 +147,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                                     <li key={tool.href}>
                                         <Link
                                             href={tool.href}
-                                            className="text-sm font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                                            className="text-sm font-medium link"
                                         >
                                             {tool.label}
                                         </Link>

@@ -12,24 +12,24 @@ const BlogCard = ({
     tags,
 }: BlogPostMeta) => {
     return (
-        <HoverArticle className="group flex min-h-full flex-col rounded-4xl bg-white p-6 text-black transition-colors duration-300 hover:bg-accent sm:p-8 dark:bg-muted dark:text-foreground dark:hover:bg-accent-dark dark:hover:text-white">
+        <HoverArticle className="group flex min-h-full flex-col p-6 sm:p-8 rounded-2xl border border-line bg-surface">
             <div className="mb-5 flex flex-wrap items-center gap-2">
                 {tags.map((tag) => (
                     <span
                         key={tag}
-                        className="rounded-full border border-black/10 px-3 py-1 text-xs font-medium transition-colors group-hover:border-white/30 group-hover:text-white dark:border-foreground/15"
+                        className="rounded-full border border-line px-3 py-1 text-xs font-medium transition-colors text-muted-foreground"
                     >
                         {tag}
                     </span>
                 ))}
             </div>
 
-            <h2 className="text-lg font-bold leading-snug sm:text-xl">
+            <h2 className="text-lg font-semibold leading-snug sm:text-xl">
                 <Link href={`/blog/${slug}`} className="hover:underline">
                     {title}
                 </Link>
             </h2>
-            <p className="mt-3 flex-1 text-sm leading-relaxed opacity-80">
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {excerpt}
             </p>
 
@@ -45,10 +45,14 @@ const BlogCard = ({
 
             <Link
                 href={`/blog/${slug}`}
-                className="mt-10 inline-flex w-fit items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors duration-300 group-hover:bg-black sm:mt-12 dark:bg-accent-dark dark:group-hover:bg-foreground dark:group-hover:text-background"
+                className="mt-8 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-foreground"
             >
                 Read article
-                <ArrowRight size={16} aria-hidden />
+                <ArrowRight
+                    size={16}
+                    aria-hidden
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                />
             </Link>
         </HoverArticle>
     );

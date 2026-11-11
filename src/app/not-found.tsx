@@ -13,13 +13,13 @@ export default function NotFound() {
     return (
         <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
-                <p className="text-sm font-medium text-black/60 dark:text-foreground/60">
+                <p className="text-sm font-medium text-muted-foreground">
                     404
                 </p>
-                <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
+                <h1 className="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl leading-[1.1] tracking-[-0.03em]">
                     Page not found
                 </h1>
-                <p className="mt-4 text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                     The page you are looking for does not exist or may have
                     moved. Try one of the links below.
                 </p>
@@ -27,7 +27,7 @@ export default function NotFound() {
                     <li>
                         <Link
                             href="/"
-                            className="text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                            className="link"
                         >
                             Homepage
                         </Link>
@@ -35,7 +35,7 @@ export default function NotFound() {
                     <li>
                         <Link
                             href="/blog"
-                            className="text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                            className="link"
                         >
                             JSON guides (Blog)
                         </Link>
@@ -43,7 +43,7 @@ export default function NotFound() {
                     <li>
                         <Link
                             href="/about"
-                            className="text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                            className="link"
                         >
                             About BracketView
                         </Link>
@@ -51,7 +51,7 @@ export default function NotFound() {
                     <li>
                         <Link
                             href="/contact"
-                            className="text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                            className="link"
                         >
                             Contact support
                         </Link>
@@ -59,7 +59,7 @@ export default function NotFound() {
                     <li>
                         <a
                             href="https://app.bracketview.in"
-                            className="text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                            className="link"
                         >
                             Open JSON workspace
                         </a>

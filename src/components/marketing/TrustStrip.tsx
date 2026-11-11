@@ -29,24 +29,24 @@ const TrustStrip = () => {
       aria-labelledby="trust-strip-heading"
       className="w-full px-4 pb-12 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <h2 id="trust-strip-heading" className="sr-only">
           Trusted by developers
         </h2>
-        <div className="rounded-4xl bg-white px-6 py-8 sm:px-10 dark:bg-muted">
+        <div className="px-6 py-8 sm:px-10 rounded-2xl border border-line bg-surface transition-colors hover:border-foreground/25">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             {metrics.map((metric) => {
               const Icon = metric.icon;
               const content = (
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent-dark dark:text-accent">
+                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-subtle text-foreground">
                     <Icon size={18} aria-hidden />
                   </span>
                   <div>
-                    <p className="text-lg font-bold tracking-tight text-black dark:text-foreground">
+                    <p className="text-lg font-semibold tracking-tight text-foreground">
                       {metric.value}
                     </p>
-                    <p className="text-sm text-black/60 dark:text-foreground/60">
+                    <p className="text-sm text-muted-foreground">
                       {metric.label}
                     </p>
                   </div>
@@ -71,7 +71,7 @@ const TrustStrip = () => {
             })}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-6 border-t border-black/5 pt-8 dark:border-foreground/10">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-6 border-t border-line pt-8">
             {featuredOnLinks.slice(0, 4).map((item) => {
               const imageSrc =
                 "imageSrc" in item && item.imageSrc

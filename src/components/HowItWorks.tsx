@@ -16,21 +16,21 @@ const HowItWorks = () => {
                     Open BracketView, paste your payload, and start{" "}
                     <Link
                         href="/json-formatter"
-                        className="font-medium underline-offset-2 hover:underline"
+                        className="font-medium link"
                     >
                         formatting
                     </Link>
                     ,{" "}
                     <Link
                         href="/json-validator"
-                        className="font-medium underline-offset-2 hover:underline"
+                        className="font-medium link"
                     >
                         validating
                     </Link>
                     , or{" "}
                     <Link
                         href="/jsonpath-query"
-                        className="font-medium underline-offset-2 hover:underline"
+                        className="font-medium link"
                     >
                         querying
                     </Link>{" "}

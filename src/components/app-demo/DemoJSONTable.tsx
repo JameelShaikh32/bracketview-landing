@@ -367,7 +367,7 @@ const DemoJSONTable = ({ data, className = "" }: DemoJSONTableProps) => {
   return (
     <div
       className={`h-full overflow-auto viewer-scrollbar bg-white p-4 dark:bg-dark-surface ${className}`}
-      style={{ fontFamily: "var(--font-fira-code), monospace" }}
+      style={{ fontFamily: "var(--font-geist-mono), monospace" }}
       aria-label="JSON table view"
     >
       <JsonTable

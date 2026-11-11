@@ -33,7 +33,7 @@ const getClientSnapshot = (): DetectedPlatform => {
 };
 
 const primaryButtonClasses =
-    "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-center text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-accent-dark";
+    "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-center text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/85 transition-colors";
 
 const PlatformDownloadButton = () => {
     const detected = useSyncExternalStore(

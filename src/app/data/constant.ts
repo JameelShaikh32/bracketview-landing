@@ -133,29 +133,39 @@ const features: FeatureItem[] = [
         icon: LayoutGrid,
         title: "Five JSON views",
         description:
-            "Text, tree, graph, node cards, or a nested table. Dual mode keeps the editor beside a view — free",
+            "Text, tree, graph, node cards, or a nested table, with Dual mode to edit beside any view.",
         href: "/json-viewer",
         cta: "Open JSON Viewer",
     },
     {
         icon: Braces,
         title: "Format & Validate",
-        description: "Beautify, minify, and validate JSON as you type",
+        description:
+            "Beautify, minify, and validate JSON as you type, with errors highlighted instantly.",
         href: "/json-formatter",
         cta: "Try formatter",
     },
     {
         icon: SearchCode,
         title: "JSONPath & JQ Query",
-        description: "Query large documents with JSONPath or JQ expressions",
+        description:
+            "Query large documents with JSONPath or jq expressions and see results live.",
         href: "/jsonpath-query",
         cta: "Try JSONPath",
+    },
+    {
+        icon: GitCompare,
+        title: "JSON Diff",
+        description:
+            "Compare two JSON documents side by side and spot added, removed, and changed keys.",
+        href: "/json-diff",
+        cta: "Compare JSON",
     },
     {
         icon: Webhook,
         title: "Webhook Tester",
         description:
-            "Disposable public webhook URLs — capture live requests, then open bodies in Viewer, Diff, or Schema",
+            "Capture live requests on a disposable public URL, then inspect bodies in the Viewer.",
         href: "/webhook-tester",
         cta: "Open Webhook Tester",
     },
@@ -163,7 +173,7 @@ const features: FeatureItem[] = [
         icon: KeyRound,
         title: "JWT Decoder",
         description:
-            "Decode header, payload, and signature in the browser — unlimited on Free and Pro",
+            "Decode a token's header, payload, and signature in your browser. Unlimited on Free.",
         href: "/jwt-decoder",
         cta: "Open JWT Decoder",
     },

@@ -33,19 +33,19 @@ const RelatedArticles = ({
     return (
         <section
             aria-label="Related articles"
-            className="mt-12 border-t border-black/10 pt-8 dark:border-foreground/10"
+            className="mt-12 border-t border-line pt-8"
         >
-            <h2 className="text-lg font-bold">Related articles</h2>
+            <h2 className="text-lg font-semibold">Related articles</h2>
             <ul className="mt-4 space-y-3">
                 {related.map((post) => (
                     <li key={post.slug}>
                         <Link
                             href={`/blog/${post.slug}`}
-                            className="text-sm font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                            className="text-sm font-medium link"
                         >
                             {post.title}
                         </Link>
-                        <p className="mt-1 text-xs text-black/60 dark:text-foreground/60">
+                        <p className="mt-1 text-xs text-muted-foreground">
                             {post.excerpt}
                         </p>
                     </li>

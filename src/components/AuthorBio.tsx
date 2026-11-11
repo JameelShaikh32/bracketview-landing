@@ -14,30 +14,30 @@ const AuthorBio = ({ authorName = founderName }: AuthorBioProps) => {
         <aside
             itemScope
             itemType="https://schema.org/Person"
-            className="mt-12 rounded-4xl bg-white p-6 sm:p-8 dark:bg-muted"
+            className="mt-12 p-6 sm:p-8 rounded-2xl border border-line bg-surface transition-colors hover:border-foreground/25"
             aria-label="About the author"
         >
-            <h2 className="text-lg font-bold">About the author</h2>
+            <h2 className="text-lg font-semibold">About the author</h2>
             <div className="mt-4">
-                <span itemProp="name" className="block text-base font-bold">
+                <span itemProp="name" className="block text-base font-semibold">
                     {authorName}
                 </span>
                 <span
                     itemProp="jobTitle"
-                    className="mt-1 block text-sm text-black/70 dark:text-foreground/70"
+                    className="mt-1 block text-sm text-muted-foreground"
                 >
                     {founderTitle}
                 </span>
                 <p
                     itemProp="description"
-                    className="mt-3 text-sm leading-relaxed text-black/75 dark:text-foreground/75"
+                    className="mt-3 text-sm leading-relaxed text-muted-foreground"
                 >
                     {founderBioSummary}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-4 text-sm">
                     <Link
                         href="/about"
-                        className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                        className="font-medium link"
                     >
                         Why I built BracketView
                     </Link>
@@ -46,7 +46,7 @@ const AuthorBio = ({ authorName = founderName }: AuthorBioProps) => {
                         href="https://www.linkedin.com/in/dev-jameel"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                        className="font-medium link"
                     >
                         LinkedIn
                     </a>
@@ -55,7 +55,7 @@ const AuthorBio = ({ authorName = founderName }: AuthorBioProps) => {
                         href="https://medium.com/@dev-jameel"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                        className="font-medium link"
                     >
                         Medium
                     </a>

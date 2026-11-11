@@ -7,7 +7,7 @@ import {
     TWITTER_SITE,
 } from "@/lib/seo";
 import type { Metadata } from "next";
-import { Fira_Code, Martian_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import SiteProviders from "../components/ads/SiteProviders";
 import Analytics, { GTM_ID } from "../components/Analytics";
 import DeferredMetrics from "../components/DeferredMetrics";
@@ -17,18 +17,16 @@ import Navbar from "../components/ui/Navbar";
 import ScrollToTop from "../components/ui/ScrollToTop";
 import "./globals.css";
 
-const martianMono = Martian_Mono({
-    variable: "--font-martian-mono",
+const geistSans = Geist({
+    variable: "--font-geist-sans",
     subsets: ["latin"],
     display: "swap",
-    adjustFontFallback: true,
 });
 
-const firaCode = Fira_Code({
-    variable: "--font-fira-code",
+const geistMono = Geist_Mono({
+    variable: "--font-geist-mono",
     subsets: ["latin"],
     display: "swap",
-    adjustFontFallback: true,
 });
 
 export const viewport = {
@@ -101,7 +99,7 @@ export default function RootLayout({
         <html
             lang="en"
             data-scroll-behavior="smooth"
-            className={`${martianMono.variable} ${firaCode.variable} h-full antialiased`}
+            className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
             suppressHydrationWarning
         >
             <head>
@@ -145,7 +143,7 @@ export default function RootLayout({
                     dangerouslySetInnerHTML={{ __html: themeInitScript }}
                 />
             </head>
-            <body className="min-h-full flex flex-col bg-background pt-20 text-foreground">
+            <body className="min-h-full flex flex-col bg-background pt-16 text-foreground">
                 {GTM_ID ? (
                     <noscript>
                         <iframe

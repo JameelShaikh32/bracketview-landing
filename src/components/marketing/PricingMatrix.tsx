@@ -56,13 +56,13 @@ const Cell = ({ value }: { value: boolean | string }) => {
   }
   if (value === false) {
     return (
-      <span className="inline-flex size-6 items-center justify-center rounded-full bg-black/10 text-black/40 dark:bg-foreground/10 dark:text-foreground/40">
+      <span className="inline-flex size-6 items-center justify-center rounded-full bg-subtle text-muted-foreground">
         <Minus size={12} strokeWidth={3} aria-hidden />
       </span>
     );
   }
   return (
-    <span className="text-xs font-medium text-black/80 dark:text-foreground/80">
+    <span className="text-xs font-medium text-foreground">
       {value}
     </span>
   );
@@ -77,32 +77,32 @@ const PricingMatrix = () => {
       <Reveal>
         <h2
           id="pricing-matrix-heading"
-          className="text-2xl font-bold sm:text-3xl"
+          className="text-2xl font-semibold sm:text-3xl"
         >
           Feature comparison
         </h2>
-        <p className="mt-3 max-w-2xl text-sm text-black/70 dark:text-foreground/70">
+        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           Core tools stay free — including Node, Table, and languages. Upgrade
           to Pro for higher limits and Performance Mode.
         </p>
       </Reveal>
 
-      <div className="mt-8 overflow-x-auto rounded-4xl bg-white dark:bg-muted">
+      <div className="mt-8 overflow-x-auto rounded-2xl border border-line bg-surface transition-colors hover:border-foreground/25">
         <table className="w-full min-w-120 border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-black/8 dark:border-foreground/10">
-              <th className="px-4 py-4 font-bold sm:px-6">Capability</th>
-              <th className="px-3 py-4 font-bold">Free</th>
-              <th className="px-3 py-4 font-bold sm:px-6">Pro</th>
+            <tr className="border-b border-line">
+              <th className="px-4 py-4 font-semibold sm:px-6">Capability</th>
+              <th className="px-3 py-4 font-semibold">Free</th>
+              <th className="px-3 py-4 font-semibold sm:px-6">Pro</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
               <tr
                 key={row.feature}
-                className="border-b border-black/5 last:border-0 dark:border-foreground/8"
+                className="border-b border-line last:border-0"
               >
-                <td className="px-4 py-3.5 text-black/85 sm:px-6 dark:text-foreground/85">
+                <td className="px-4 py-3.5 text-foreground sm:px-6">
                   {row.feature}
                 </td>
                 <td className="px-3 py-3.5">
@@ -116,7 +116,7 @@ const PricingMatrix = () => {
           </tbody>
         </table>
       </div>
-      <p className="mt-4 text-xs text-black/50 dark:text-foreground/45">
+      <p className="mt-4 text-xs text-muted-foreground">
         † Fair use applies to unlimited AI. Web Free uploads are{" "}
         {FREE_UPLOAD_LABEL}; the desktop app opens local files up to{" "}
         {DESKTOP_LOCAL_FILE_LABEL}.

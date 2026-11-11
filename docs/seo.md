@@ -22,6 +22,7 @@ Indexed tool landings live on the marketing site, for example:
 - `/json-schema-validator`
 - `/json-type-generator` (alias `/json-to-typescript` when configured)
 - `/ai-json-fixer`
+- `/jwt-decoder`
 - `/webhook-tester`
 
 CTAs should deep-link to the matching app workspace URL (for example `https://app.bracketview.in` or tool-specific app paths) without creating conflicting canonicals.

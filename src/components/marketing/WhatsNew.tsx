@@ -4,19 +4,19 @@ import Link from "next/link";
 
 const items = [
   {
-    title: "Dual mode",
+    title: "JWT Decoder",
     detail:
-      "Turn on Dual mode in Workspace settings to keep the text editor on the left and Tree, Graph, Node, or Table on the right. The header tabs choose the right pane.",
+      "Decode header, payload, and signature segments in the browser. Inspect iat, exp, and nbf. Decode-only — the signature is not verified. Unlimited on Free and Pro.",
   },
   {
-    title: "Page zoom is separate from font size",
+    title: "YAML import",
     detail:
-      "Ctrl+Shift++ and Ctrl+Shift+- change the editor font. Ctrl++ and Ctrl+- zoom the page again.",
+      "Viewer, Diff, Schema, Types, and desktop Open accept .yaml/.yml and convert to JSON locally. Not a full YAML editor.",
   },
   {
-    title: "Tree search shows the whole node",
+    title: "Webhook → Viewer, Diff, Schema",
     detail:
-      "When a search hits a field, the tree keeps every sibling on that object or array item, not only the matching row.",
+      "From a captured JSON or form body, open Viewer, Diff (left), or Schema in one click. Types now lives under More in the app nav.",
   },
 ] as const;
 
@@ -33,7 +33,7 @@ const WhatsNew = () => {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent-dark dark:text-accent">
-                  October 2026
+                  November 2026
                 </p>
                 <h2
                   id="whats-new-heading"
@@ -42,9 +42,9 @@ const WhatsNew = () => {
                   What’s new
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-black/70 dark:text-foreground/70">
-                  BracketView {DESKTOP_VERSION} — Dual mode beside the editor,
-                  page zoom separate from font size, and tree search that keeps
-                  the whole node.
+                  BracketView {DESKTOP_VERSION} — JWT Decoder in the main nav,
+                  YAML import to JSON, webhook handoff to Viewer/Diff/Schema,
+                  and Types under More.
                 </p>
               </div>
               <Link

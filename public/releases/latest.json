@@ -1,8 +1,8 @@
 {
-  "version": "0.1.7",
-  "notes": "Dual mode keeps the text editor on the left and Tree, Graph, Node, or Table on the right. Page zoom is separate from editor font size. Tree search keeps every sibling on a matching object or array item. Privacy-first local JSON workspace.",
-  "pub_date": "2026-10-20T08:35:21.000Z",
-  "url": "https://downloads.bracketview.in/releases/0.1.7/BracketView_0.1.7_x64_en-US.msi",
+  "version": "0.1.8",
+  "notes": "JWT Decoder in the main nav (client-side decode only). YAML/YML import into Viewer, Diff, Schema, and Types. One-click webhook handoff to Viewer, Diff, and Schema. Types moved under More. Privacy-first local JSON workspace.",
+  "pub_date": "2026-11-11T08:00:00.000Z",
+  "url": "https://downloads.bracketview.in/releases/0.1.8/BracketView_0.1.8_x64-setup.exe",
   "pageUrl": "https://bracketview.in/downloads",
-  "linuxUrl": "https://downloads.bracketview.in/releases/0.1.7/BracketView_0.1.7_amd64.deb"
+  "linuxUrl": "https://downloads.bracketview.in/releases/0.1.8/BracketView_0.1.8_amd64.AppImage"
 }

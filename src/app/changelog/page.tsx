@@ -16,11 +16,11 @@ export const metadata = createPageMetadata({
     path: "/changelog",
     title: `Changelog — BracketView ${DESKTOP_VERSION} | BracketView`,
     description:
-        `BracketView ${DESKTOP_VERSION}: Dual mode (editor beside Tree, Graph, Node, or Table), page zoom separate from font size, and tree search that keeps the whole node. Desktop installers for Windows and Linux.`,
+        `BracketView ${DESKTOP_VERSION}: JWT Decoder in the main nav, YAML import to JSON, webhook handoff to Viewer/Diff/Schema, and Types under More. Desktop installers for Windows and Linux.`,
     keywords: [
         "BracketView changelog",
-        "JSON dual mode",
-        "JSON tree search",
+        "JWT decoder",
+        "YAML import",
         "BracketView Windows",
     ],
 });
@@ -38,7 +38,7 @@ export default function ChangelogPage() {
     const schema = buildWebPageSchema(
         "/changelog",
         "BracketView changelog",
-        `Product notes for BracketView, including ${DESKTOP_VERSION} Dual mode, page zoom, and tree search.`,
+        `Product notes for BracketView, including ${DESKTOP_VERSION} JWT Decoder, YAML import, and webhook handoff.`,
     );
 
     return (
@@ -59,10 +59,86 @@ export default function ChangelogPage() {
                 <Reveal className="mx-auto mt-14 max-w-7xl">
                     <article className="rounded-4xl bg-white p-8 sm:p-12 dark:bg-muted">
                         <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent-dark dark:text-accent">
-                            October 2026
+                            November 2026
                         </p>
                         <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
                             BracketView {DESKTOP_VERSION}
+                        </h2>
+                        <p className="mt-4 text-sm leading-relaxed text-black/75 dark:text-foreground/75">
+                            JWT Decoder joins the main nav. YAML files import to
+                            JSON locally. Captured webhook bodies open in Viewer,
+                            Diff, or Schema in one click. Types moves under More.
+                        </p>
+
+                        <h3 className="mt-10 text-lg font-bold">JWT Decoder</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-black/75 dark:text-foreground/75">
+                            Decode header, payload, and signature segments
+                            client-side. Inspect iat, exp, and nbf when present.
+                            Decode-only — the signature is not verified.
+                            Unlimited on Free and Pro.
+                        </p>
+
+                        <h3 className="mt-8 text-lg font-bold">YAML import</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-black/75 dark:text-foreground/75">
+                            Viewer, Diff, Schema, Types, and desktop Open accept
+                            .yaml/.yml and convert to JSON locally. BracketView
+                            is not a full YAML editor.
+                        </p>
+
+                        <h3 className="mt-8 text-lg font-bold">
+                            Webhook handoff
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-black/75 dark:text-foreground/75">
+                            From a captured JSON or form body, open Viewer, Diff
+                            (left), or Schema in one click.
+                        </p>
+
+                        <h3 className="mt-8 text-lg font-bold">
+                            Types under More
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-black/75 dark:text-foreground/75">
+                            Primary nav is Viewer, Diff, Schema, JWT Decoder,
+                            Webhooks, and More. Types lives under More — not a
+                            top-level tab.
+                        </p>
+
+                        <h3 className="mt-8 text-lg font-bold">
+                            Desktop app {DESKTOP_VERSION}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-black/75 dark:text-foreground/75">
+                            Same JWT Decoder, YAML import, and nav changes ship
+                            in the Windows and Linux installers. Local files up
+                            to {DESKTOP_LOCAL_FILE_LABEL}. No sign-in, AI,
+                            snapshots, or webhook tester.
+                        </p>
+                        <p className="mt-3">
+                            <Link
+                                href="/downloads"
+                                className="text-sm font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                            >
+                                Download
+                            </Link>
+                        </p>
+
+                        <Link
+                            href={APP_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-10 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                        >
+                            Open the workspace
+                            <ArrowUpRight size={16} aria-hidden />
+                        </Link>
+                    </article>
+                </Reveal>
+
+                <Reveal className="mx-auto mt-8 max-w-7xl">
+                    <article className="rounded-4xl bg-white p-8 sm:p-12 dark:bg-muted">
+                        <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent-dark dark:text-accent">
+                            October 2026
+                        </p>
+                        <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
+                            BracketView 0.1.7
                         </h2>
                         <p className="mt-4 text-sm leading-relaxed text-black/75 dark:text-foreground/75">
                             Dual mode keeps the text editor beside Tree, Graph,
@@ -96,7 +172,7 @@ export default function ChangelogPage() {
                         </p>
 
                         <h3 className="mt-8 text-lg font-bold">
-                            Desktop app {DESKTOP_VERSION}
+                            Desktop app 0.1.7
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-black/75 dark:text-foreground/75">
                             Same Dual mode, page zoom, and tree search ship in

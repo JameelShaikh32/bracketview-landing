@@ -6,7 +6,7 @@
 
 BracketView is a privacy-first JSON workspace that runs in the browser. See JSON as text, tree, graph, node cards, or a nested table. Stats and JQ Filter sit beside those five views. The UI is in nine languages (Workspace settings in the header gear). Unlike legacy JSON utilities cluttered with advertisements inside the editor, BracketView offers a full-screen, ad-free workspace. This marketing website may show third-party ads; the app at app.bracketview.in does not. Core viewing, formatting, and validation run in the browser. Sensitive payloads do not touch remote servers unless you use optional features like encrypted snapshots, AI-assisted repair, or Webhook Tester.
 
-BracketView is freemium: core JSON tools are free with no signup required — including Node view, Table view, and UI languages. Free accounts include 5 MB uploads, 5 encrypted snapshot links per month (up to 10-minute expiry), 20 AI actions per month, and Webhook Tester with 3 endpoints, 25 requests each, 2-day retention. Pro ($3/month or $27/year, 25% off vs monthly × 12) is power + persistence + AI: 50 MB uploads + Performance Mode, unlimited snapshot links up to 2 hours, AI without a monthly cap (Fix, Explain, Types), and Webhook Tester with 25 endpoints, 5,000 captures each, 30-day history. USD list; Razorpay charges local currency. The Windows app (0.1.3) is a local workspace (no sign-in, AI, snapshots, or webhook tester) with files up to 200 MB.
+BracketView is freemium: core JSON tools are free with no signup required — including Node view, Table view, and UI languages. Free accounts include 5 MB uploads, 5 encrypted snapshot links per month (up to 10-minute expiry), 20 AI actions per month, and Webhook Tester with 3 endpoints, 25 requests each, 2-day retention. Pro ($3/month or $27/year, 25% off vs monthly × 12) is power + persistence + AI: 50 MB uploads + Performance Mode, unlimited snapshot links up to 2 hours, AI without a monthly cap (Fix, Explain, Types), and Webhook Tester with 25 endpoints, 5,000 captures each, 30-day history. USD list; Razorpay charges local currency. The Windows and Linux desktop app (0.1.8) is a local workspace (no sign-in, AI, snapshots, or webhook tester) with files up to 200 MB.
 
 ## Feature Reference
 
@@ -52,7 +52,8 @@ The workspace has seven tabs. Five are views (text, tree, graph, node, table). S
 - **Annotations**: Attach notes to specific JSON keys and values for async debugging.
 
 ### Developer Utilities
-- **Webhook Tester**: Generate disposable public webhook URLs (e.g. https://hooks.bracketview.in/e/{token}), capture all HTTP methods, live request feed, inspect headers/body/query, mock responses for future requests, replay/edit-and-resend, client-side HMAC verification (Stripe, GitHub, Shopify). Free: 3 endpoints · 25 requests each · 2-day max retention. Pro: 25 endpoints · 5,000 requests each · 30-day max retention; share a single capture via encrypted snapshot link. Endpoints are public and history is short-lived. Open at https://app.bracketview.in/webhooks.
+- **JWT Decoder**: Client-side decode of header, payload, and signature segments; shows iat/exp/nbf when present. Decode-only — signature is not verified. Unlimited on Free and Pro. Soft 32 KB paste cap is UX only. Primary nav beside Viewer, Diff, Schema, and Webhooks. Open at https://app.bracketview.in/jwt-decoder.
+- **Webhook Tester**: Generate disposable public webhook URLs (e.g. https://hooks.bracketview.in/e/{token}), capture all HTTP methods, live request feed, inspect headers/body/query, one-click Open in Viewer / Diff (left) / Schema from captured JSON or form bodies, mock responses for future requests, replay/edit-and-resend, client-side HMAC verification (Stripe, GitHub, Shopify). Free: 3 endpoints · 25 requests each · 2-day max retention. Pro: 25 endpoints · 5,000 requests each · 30-day max retention; share a single capture via encrypted snapshot link. Endpoints are public and history is short-lived. Open at https://app.bracketview.in/webhooks.
 - **Encoder/Decoder**: Base64 and other encoding utilities.
 - **Dark Mode**: System-aware dark mode across all tools with no white flash on load.
 
@@ -84,7 +85,7 @@ Generate a JSON Schema from an example API response. Validate future responses a
 | Pro Monthly | $3/month | 50 MB | No monthly cap (Fix, Explain, Types) | Unlimited (2-hour max expiry) | 25 endpoints, 5,000 captures each, 30-day history | Yes |
 | Pro Yearly | $27/year ($2.25/mo, 25% off vs monthly × 12) | 50 MB | No monthly cap (Fix, Explain, Types) | Unlimited (2-hour max expiry) | 25 endpoints, 5,000 captures each, 30-day history | Yes |
 
-Windows app 0.1.3: local files up to 200 MB. Web Free 5 MB does not apply. Node, Table, languages, encoder/compare, and the desktop viewer do not require Pro.
+Windows and Linux desktop app 0.1.8: local files up to 200 MB. Web Free 5 MB does not apply. Node, Table, languages, JWT Decoder, encoder/compare, and the desktop viewer do not require Pro.
 
 Payments processed via Razorpay (USD list; charged in local currency). Pro includes a fair use policy for unlimited AI. Pro webhooks are not unlimited endpoints or unlimited retention.
 
@@ -125,13 +126,14 @@ Yes. BracketView supports JSONPath and a JQ filter playground. The AI Query Assi
 
 ### App & site
 - [BracketView web app](https://app.bracketview.in): Open the JSON workspace — paste, format, validate, and query JSON
+- [JWT Decoder](https://app.bracketview.in/jwt-decoder): Decode JWTs in the browser (signature not verified)
 - [Webhook Tester](https://app.bracketview.in/webhooks): Disposable webhook capture URLs
 - [BracketView marketing site](https://bracketview.in): Product overview, pricing, features, and documentation
 
 ### Tool pages
 - [JSON Viewer](https://bracketview.in/json-viewer): Tree, graph, node, and table JSON viewer
 - [Changelog](https://bracketview.in/changelog): August 2026 product notes
-- [Download for Windows](https://bracketview.in/downloads): Desktop app 0.1.3
+- [Download for Windows and Linux](https://bracketview.in/downloads): Desktop app 0.1.8
 - [JSON Formatter](https://bracketview.in/json-formatter): Beautify and minify JSON online
 - [JSON Validator](https://bracketview.in/json-validator): Real-time syntax validation with inline errors
 - [JSON Diff](https://bracketview.in/json-diff): Side-by-side comparison of two JSON documents
@@ -140,6 +142,7 @@ Yes. BracketView supports JSONPath and a JQ filter playground. The AI Query Assi
 - [JSON Schema Validator](https://bracketview.in/json-schema-validator): Validate JSON against JSON Schema
 - [JSON Type Generator](https://bracketview.in/json-type-generator): Export TypeScript, Python, Go, Rust, and more from JSON
 - [AI JSON Fixer](https://bracketview.in/ai-json-fixer): Repair malformed JSON with AI
+- [JWT Decoder](https://bracketview.in/jwt-decoder): Free JWT decoder landing
 - [Webhook Tester](https://bracketview.in/webhook-tester): Capture and inspect webhooks online
 - [Pricing](https://bracketview.in/pricing): Free and Pro plans
 
@@ -183,7 +186,7 @@ Yes. BracketView supports JSONPath and a JQ filter playground. The AI Query Assi
 
 ### Off-page SEO (manual actions)
 - Submit sitemap (https://bracketview.in/sitemap.xml) to Google Search Console and Bing Webmaster
-- Request indexing for key pages: /json-viewer, /learn/best-json-viewer, /json-formatter, /json-validator, /jq-playground, /webhook-tester
+- Request indexing for key pages: /json-viewer, /learn/best-json-viewer, /json-formatter, /json-validator, /jq-playground, /jwt-decoder, /webhook-tester
 - Share blog posts on LinkedIn, X, and Medium after publishing
 - Pursue quality backlinks from developer directories (DevHunt, AlternativeTo) and JSON tool roundups
 - Engage on Product Hunt, SaaSHub, G2, and Capterra listings; respond to reviews

@@ -29,7 +29,7 @@ const Features = () => {
                     </p>
                 </Reveal>
 
-                <StaggerGroup className="mt-14 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+                <StaggerGroup className="mt-14 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
                     {features.map((feature) => (
                         <FeatureCard key={feature.title} {...feature} />
                     ))}

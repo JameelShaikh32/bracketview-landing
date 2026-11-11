@@ -24,6 +24,7 @@
     "json-diff",
     "json-schema",
     "webhook-tester",
+    "jwt-decoder",
     "api-debugging",
     "developer-tools",
     "nextjs",

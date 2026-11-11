@@ -5,6 +5,7 @@ import {
     Braces,
     ClipboardCopy,
     Code2,
+    KeyRound,
     Columns2,
     FileJson,
     FileSpreadsheet,
@@ -244,7 +245,7 @@ const featureCategories: FeatureCategory[] = [
                 icon: Code2,
                 title: "Type Generator",
                 description:
-                    "Export types and interfaces for TypeScript, Python, Go, Rust, and more — this is code generation, not the nine UI languages in Workspace settings.",
+                    "Export types and interfaces for TypeScript, Python, Go, Rust, and more — open Types under More in the app (not a top-level tab). This is code generation, not the nine UI languages in Workspace settings.",
                 href: "https://app.bracketview.in/json-types",
                 cta: "Generate types",
             },
@@ -275,7 +276,7 @@ const featureCategories: FeatureCategory[] = [
                 icon: FileSpreadsheet,
                 title: "Import & Export",
                 description:
-                    "Upload files from disk and export formatted JSON, CSV, and more.",
+                    "Upload files from disk and export formatted JSON, CSV, and more. Viewer, Diff, Schema, Types, and desktop Open also accept .yaml/.yml and convert to JSON locally — not a full YAML editor.",
                 href: "https://app.bracketview.in",
                 cta: "Import & export",
             },
@@ -311,9 +312,17 @@ const featureCategories: FeatureCategory[] = [
             {
                 icon: Webhook,
                 title: "Webhook Tester",
-                description: `Generate disposable public webhook URLs, capture live HTTP requests, mock responses, and verify signatures. Free tier: ${FREE_WEBHOOK_LABEL.replace("Webhook Tester: ", "")}.`,
+                description: `Generate disposable public webhook URLs, capture live HTTP requests, mock responses, and verify signatures. Open captured JSON or form bodies in Viewer, Diff (left), or Schema in one click. Free tier: ${FREE_WEBHOOK_LABEL.replace("Webhook Tester: ", "")}.`,
                 href: APP_WEBHOOKS_URL,
                 cta: "Open Webhook Tester",
+            },
+            {
+                icon: KeyRound,
+                title: "JWT Decoder",
+                description:
+                    "Decode JWT header, payload, and signature segments in the browser. Shows iat, exp, and nbf when present. Decode-only — signature is not verified. Unlimited on Free and Pro.",
+                href: "https://app.bracketview.in/jwt-decoder",
+                cta: "Open JWT Decoder",
             },
             {
                 icon: Binary,

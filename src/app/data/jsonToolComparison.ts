@@ -68,6 +68,10 @@ export const JSON_TOOL_COMPARISON_ROWS: JsonToolComparisonRow[] = [
         values: ["Yes", "No", "No", "No"],
     },
     {
+        feature: "JWT decoder",
+        values: ["Yes", "No", "No", "No"],
+    },
+    {
         feature: "Encrypted snapshots",
         values: ["Yes", "No", "Share links", "Share links"],
     },
@@ -109,7 +113,7 @@ export const JSON_VIEWER_LISTED_TOOLS: ListedJsonTool[] = [
     {
         name: "BracketView",
         description:
-            "Free online JSON viewer and workspace: text, tree, graph, node, table, JSONPath, jq, diff, schema, nine UI languages, and an ad-free app.",
+            "Free online JSON viewer and workspace: text, tree, graph, node, table, JSONPath, jq, diff, schema, JWT decoder, nine UI languages, and an ad-free app.",
         url: "https://bracketview.in/json-viewer",
     },
 ];

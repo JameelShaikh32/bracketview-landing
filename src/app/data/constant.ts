@@ -4,6 +4,7 @@ import {
     Code2,
     FileSearch,
     GitCompare,
+    KeyRound,
     LayoutGrid,
     ScrollText,
     SearchCode,
@@ -154,9 +155,17 @@ const features: FeatureItem[] = [
         icon: Webhook,
         title: "Webhook Tester",
         description:
-            "Disposable public webhook URLs — capture live headers, bodies, and mock responses",
+            "Disposable public webhook URLs — capture live requests, then open bodies in Viewer, Diff, or Schema",
         href: "/webhook-tester",
         cta: "Open Webhook Tester",
+    },
+    {
+        icon: KeyRound,
+        title: "JWT Decoder",
+        description:
+            "Decode header, payload, and signature in the browser — unlimited on Free and Pro",
+        href: "/jwt-decoder",
+        cta: "Open JWT Decoder",
     },
 ];
 
@@ -316,6 +325,7 @@ const footerLinks = {
         { label: "Schema Validator", href: "/json-schema-validator" },
         { label: "Type Generator", href: "/json-type-generator" },
         { label: "AI JSON Fixer", href: "/ai-json-fixer" },
+        { label: "JWT Decoder", href: "/jwt-decoder" },
         { label: "Webhook Tester", href: "/webhook-tester" },
         { label: "Glossary", href: "/glossary" },
     ],

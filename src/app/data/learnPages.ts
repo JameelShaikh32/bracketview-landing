@@ -312,7 +312,7 @@ export const learnPages: Record<string, LearnPage> = {
       {
         question: "Can BracketView edit YAML?",
         answer:
-          "BracketView focuses on JSON workflows; export helpers can bridge formats when converting payloads.",
+          "BracketView is not a full YAML editor. Viewer, Diff, Schema, Types, and desktop Open accept .yaml/.yml files and convert them to JSON locally so you can inspect the payload in the JSON workspace.",
       },
     ],
     relatedTools: ["json-formatter", "json-viewer", "json-type-generator"],

@@ -642,7 +642,7 @@ const toolPages: Record<string, ToolPage> = {
         metaDescription:
             "Convert JSON to TypeScript online for free. Generate TypeScript interfaces, plus Python, Go & Rust types, from any JSON object. No install — runs in your browser.",
         intro:
-            "Converting JSON to TypeScript online saves hours of manual interface writing when integrating APIs or parsing responses. BracketView's Type Generator converts any JSON object into TypeScript interfaces — plus Python, Go, Rust, and other code targets. This is type export, not the nine UI languages in Workspace settings. Paste an API response, pick a target language, and copy production-ready types. Pair with the Schema Generator to keep types and validation in sync.",
+            "Converting JSON to TypeScript online saves hours of manual interface writing when integrating APIs or parsing responses. BracketView's Type Generator converts any JSON object into TypeScript interfaces — plus Python, Go, Rust, and other code targets. In the app, open Types under More (Types is not a top-level tab). This is type export, not the nine UI languages in Workspace settings. Paste an API response, pick a target language, and copy production-ready types. Pair with the Schema Generator to keep types and validation in sync.",
         features: [
             "TypeScript interfaces and type aliases",
             "Python dataclasses and TypedDict",
@@ -664,8 +664,8 @@ const toolPages: Record<string, ToolPage> = {
             },
             {
                 position: 2,
-                name: "Open Type Generator",
-                text: "Navigate to the Type Generator tool and select your target language.",
+                name: "Open Types under More",
+                text: "In the app, open More in the main nav and choose Types (Types is not a top-level tab). Select your target language.",
             },
             {
                 position: 3,
@@ -682,7 +682,7 @@ const toolPages: Record<string, ToolPage> = {
             {
                 question: "How do I generate TypeScript from JSON?",
                 answer:
-                    "Paste your JSON into BracketView, open the Type Generator, select TypeScript, and copy the generated interfaces.",
+                    "Paste your JSON into BracketView, open Types under More in the main nav, select TypeScript, and copy the generated interfaces.",
             },
             {
                 question: "Does it handle nested objects?",
@@ -783,12 +783,13 @@ const toolPages: Record<string, ToolPage> = {
         metaDescription:
             "Free webhook tester and catcher. Generate a disposable public webhook URL, capture live headers and bodies, mock responses, and verify Stripe, GitHub, and Shopify signatures. Try free with clear freemium caps.",
         intro:
-            "Generate a public webhook URL, send events from any service, and debug the payload in real time—next to the rest of your JSON toolkit. BracketView Webhook Tester gives you disposable endpoints for Stripe, GitHub, Shopify, and custom APIs: inspect method, headers, query params, and body (JSON, form, XML, or text), build mock responses for future requests, replay captures to localhost or staging, and verify HMAC signatures in the browser. URL shape: https://hooks.bracketview.in/e/{token}. Endpoints are public—anyone with the link can POST—and history expires on a short retention schedule by design.",
+            "Generate a public webhook URL, send events from any service, and debug the payload in real time—next to the rest of your JSON toolkit. BracketView Webhook Tester gives you disposable endpoints for Stripe, GitHub, Shopify, and custom APIs: inspect method, headers, query params, and body (JSON, form, XML, or text), build mock responses for future requests, replay captures to localhost or staging, and verify HMAC signatures in the browser. From a captured JSON or form body, open the payload in one click in Viewer, Diff (left pane), or Schema. URL shape: https://hooks.bracketview.in/e/{token}. Endpoints are public—anyone with the link can POST—and history expires on a short retention schedule by design.",
         features: [
             "Disposable named endpoints (e.g. “Stripe test”) with free and Pro caps",
             "Capture GET, POST, PUT, PATCH, DELETE, HEAD, and OPTIONS",
             "Live request feed without full-page refresh; pause while inspecting",
             "Inspect method, path, timestamp, headers (sensitive values masked), query, body, and returned response",
+            "One-click Open in Viewer, Diff (left), or Schema from captured JSON or form bodies",
             "Mock response builder: status, headers, body, optional delay — applies to future requests only",
             "Replay or edit-and-resend captures to a target URL with status, body, and timing",
             "Client-side HMAC helpers for Stripe, GitHub, and Shopify — secret stays in the browser",
@@ -812,8 +813,8 @@ const toolPages: Record<string, ToolPage> = {
             },
             {
                 position: 3,
-                name: "Inspect, mock, or replay",
-                text: "Watch requests land live. Expand headers and body, set a mock response for future hits, or resend to localhost.",
+                name: "Inspect, hand off, mock, or replay",
+                text: "Watch requests land live. Expand headers and body, open JSON or form bodies in Viewer, Diff (left), or Schema, set a mock response for future hits, or resend to localhost.",
             },
         ],
         faqs: [
@@ -831,6 +832,11 @@ const toolPages: Record<string, ToolPage> = {
                 question: "Are webhook URLs private?",
                 answer:
                     "No. Webhook URLs are public — anyone who has the link can POST data to it. Do not send secrets you would not put in a short-lived public channel. Endpoints and history expire on a retention schedule.",
+            },
+            {
+                question: "Can I open a captured body in Viewer, Diff, or Schema?",
+                answer:
+                    "Yes. From a captured JSON or form body, use one-click Open in Viewer, Diff (left pane), or Schema to continue inspecting the payload in those tools.",
             },
             {
                 question: "Does mock response apply to past requests?",
@@ -855,6 +861,82 @@ const toolPages: Record<string, ToolPage> = {
             "json-formatter",
             "json-diff",
             "json-schema-validator",
+            "jwt-decoder",
+        ],
+    },
+    "jwt-decoder": {
+        slug: "jwt-decoder",
+        h1: "JWT Decoder Online",
+        badge: "JWT Decoder",
+        metaTitle: "JWT Decoder — Decode JWT Online Free | BracketView",
+        metaDescription:
+            "Free JWT decoder in your browser. Decode header, payload, and signature segments; inspect iat, exp, and nbf. Decode-only — signature is not verified. Unlimited on Free and Pro.",
+        intro:
+            "Paste a JWT and decode the header, payload, and signature segments client-side in BracketView. Inspect standard time claims like iat, exp, and nbf without leaving your JSON toolkit. JWT Decoder sits in the primary app nav beside Viewer, Diff, Schema, and Webhooks — Types lives under More. Decoding runs in the browser: the signature is shown but not verified. This is decode-only, not token validation or signing.",
+        features: [
+            "Client-side decode of header, payload, and signature segments",
+            "Shows iat, exp, and nbf when present in the payload",
+            "Decode-only — signature is not verified",
+            "Runs in the browser; paste stays on your device for this tool",
+            "Unlimited on Free and Pro — no usage quota",
+            "Soft 32 KB paste cap is UX only, not a Pro gate",
+            "Primary nav: Viewer, Diff, Schema, JWT Decoder, Webhooks, More",
+        ],
+        howToName: "How to Decode a JWT with BracketView",
+        howToDescription:
+            "Decode a JSON Web Token in the browser in three steps.",
+        howToSteps: [
+            {
+                position: 1,
+                name: "Open JWT Decoder",
+                text: "Go to app.bracketview.in/jwt-decoder from the main nav (Viewer, Diff, Schema, JWT Decoder, Webhooks, More).",
+                url: "https://app.bracketview.in/jwt-decoder",
+            },
+            {
+                position: 2,
+                name: "Paste your token",
+                text: "Paste the JWT string. BracketView decodes the header, payload, and signature segments locally.",
+            },
+            {
+                position: 3,
+                name: "Inspect claims",
+                text: "Review decoded JSON and time claims such as iat, exp, and nbf. Remember: the signature is not verified.",
+            },
+        ],
+        faqs: [
+            {
+                question: "Is JWT Decoder free and unlimited?",
+                answer:
+                    "Yes. JWT Decoder is unlimited on Free and Pro — there is no usage quota. A soft 32 KB paste cap is UX only and is not a Pro gate.",
+            },
+            {
+                question: "Does BracketView verify JWT signatures?",
+                answer:
+                    "No. JWT Decoder is decode-only. It shows the header, payload, and signature segments but does not verify the signature or validate the token.",
+            },
+            {
+                question: "Does my JWT leave the browser?",
+                answer:
+                    "No for this tool. Decoding runs client-side in your browser. Paste stays on your device for JWT Decoder.",
+            },
+            {
+                question: "What claims can I inspect?",
+                answer:
+                    "Any claims in the decoded payload JSON, including standard time claims iat, exp, and nbf when present.",
+            },
+            {
+                question: "Where is JWT Decoder in the app?",
+                answer:
+                    "JWT Decoder is a primary nav tool beside Viewer, Diff, Schema, and Webhooks. Types lives under More.",
+            },
+        ],
+        appUrl: "https://app.bracketview.in/jwt-decoder",
+        ctaLabel: "Open JWT Decoder",
+        relatedTools: [
+            "json-viewer",
+            "json-formatter",
+            "json-schema-validator",
+            "webhook-tester",
         ],
     },
 };

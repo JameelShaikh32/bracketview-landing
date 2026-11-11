@@ -61,7 +61,7 @@ const SEO_FAQ_ITEMS: FaqItem[] = [
     {
         question: "Is BracketView free to use?",
         answer:
-            `BracketView is freemium. Core workspace tools — viewer, formatter, validator, tree, graph, node, table, JSONPath, diff, schema, and Webhook Tester — are free with no signup required. The UI is in nine languages. Free accounts include ${PLAN_LIMITS.free.uploadMb} MB uploads, ${PLAN_LIMITS.free.snapshotsPerMonth} snapshot links per month, ${PLAN_LIMITS.free.aiActionsPerMonth} AI actions per month, and Webhook Tester with ${PLAN_LIMITS.free.webhookEndpoints} endpoints, ${formatCount(PLAN_LIMITS.free.webhookRequestsPerEndpoint)} requests each, and ${PLAN_LIMITS.free.webhookMaxRetentionDays}-day retention. Pro unlocks AI without a monthly cap, ${PLAN_LIMITS.pro.uploadMb} MB uploads plus Performance Mode, unlimited encrypted snapshot links (up to 2 hours), and higher webhook caps. Node, Table, and languages stay free.`,
+            `BracketView is freemium. Core workspace tools — viewer, formatter, validator, tree, graph, node, table, JSONPath, diff, schema, JWT Decoder, and Webhook Tester — are free with no signup required. JWT Decoder is unlimited on Free and Pro. The UI is in nine languages. Free accounts include ${PLAN_LIMITS.free.uploadMb} MB uploads, ${PLAN_LIMITS.free.snapshotsPerMonth} snapshot links per month, ${PLAN_LIMITS.free.aiActionsPerMonth} AI actions per month, and Webhook Tester with ${PLAN_LIMITS.free.webhookEndpoints} endpoints, ${formatCount(PLAN_LIMITS.free.webhookRequestsPerEndpoint)} requests each, and ${PLAN_LIMITS.free.webhookMaxRetentionDays}-day retention. Pro unlocks AI without a monthly cap, ${PLAN_LIMITS.pro.uploadMb} MB uploads plus Performance Mode, unlimited encrypted snapshot links (up to 2 hours), and higher webhook caps. Node, Table, and languages stay free.`,
     },
     {
         question: "Does my JSON data leave the browser?",
@@ -116,7 +116,12 @@ const SEO_FAQ_ITEMS: FaqItem[] = [
     {
         question: "What is Webhook Tester in BracketView?",
         answer:
-            `Webhook Tester gives you a disposable public webhook URL so you can capture and inspect live HTTP requests from Stripe, GitHub, Shopify, or any service that POSTs events. Free: ${PLAN_LIMITS.free.webhookEndpoints} endpoints, ${formatCount(PLAN_LIMITS.free.webhookRequestsPerEndpoint)} requests each, ${PLAN_LIMITS.free.webhookMaxRetentionDays}-day retention. Pro: ${PLAN_LIMITS.pro.webhookEndpoints} endpoints, ${formatCount(PLAN_LIMITS.pro.webhookRequestsPerEndpoint)} captures each, ${PLAN_LIMITS.pro.webhookMaxRetentionDays}-day history. Endpoints are public and history is short-lived by design. Open it at app.bracketview.in/webhooks.`,
+            `Webhook Tester gives you a disposable public webhook URL so you can capture and inspect live HTTP requests from Stripe, GitHub, Shopify, or any service that POSTs events. Free: ${PLAN_LIMITS.free.webhookEndpoints} endpoints, ${formatCount(PLAN_LIMITS.free.webhookRequestsPerEndpoint)} requests each, ${PLAN_LIMITS.free.webhookMaxRetentionDays}-day retention. Pro: ${PLAN_LIMITS.pro.webhookEndpoints} endpoints, ${formatCount(PLAN_LIMITS.pro.webhookRequestsPerEndpoint)} captures each, ${PLAN_LIMITS.pro.webhookMaxRetentionDays}-day history. From a captured JSON or form body, open Viewer, Diff (left), or Schema in one click. Endpoints are public and history is short-lived by design. Open it at app.bracketview.in/webhooks.`,
+    },
+    {
+        question: "What is JWT Decoder in BracketView?",
+        answer:
+            "JWT Decoder decodes header, payload, and signature segments client-side in your browser and shows claims such as iat, exp, and nbf when present. It is decode-only — the signature is not verified. Decoding is unlimited on Free and Pro with no usage quota. Open it at app.bracketview.in/jwt-decoder.",
     },
 ];
 
@@ -139,6 +144,7 @@ const FEATURE_LIST = [
     "JSON to TypeScript/Python/Go/Rust Converter",
     "Encrypted Snapshot Links",
     "Webhook Tester",
+    "JWT Decoder",
     "Performance Mode (Pro)",
     "WebRTC Nearby Share",
     "JSON Annotations",

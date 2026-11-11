@@ -11,6 +11,7 @@ const tools = [
   { href: "/json-schema-validator", label: "JSON Schema Validator" },
   { href: "/json-type-generator", label: "JSON to TypeScript" },
   { href: "/ai-json-fixer", label: "AI JSON Fixer" },
+  { href: "/jwt-decoder", label: "JWT Decoder" },
   { href: "/webhook-tester", label: "Webhook Tester" },
   { href: "/learn", label: "Learn guides" },
   { href: "/blog", label: "Blog" },

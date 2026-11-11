@@ -52,6 +52,11 @@ const DownloadsInstallers = () => {
                                                     aria-hidden
                                                 />
                                             </a>
+                                            {installer.sha256 ? (
+                                                <p className="mt-1 break-all font-mono text-xs leading-relaxed text-black/55 dark:text-foreground/55">
+                                                    SHA256: {installer.sha256}
+                                                </p>
+                                            ) : null}
                                         </li>
                                     ))}
                                 </ul>

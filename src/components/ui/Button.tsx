@@ -1,55 +1,106 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonSize = "sm" | "md" | "lg";
 
-const variantClasses: Record<Variant, string> = {
-  primary:
-    "bg-accent text-white hover:opacity-90 dark:bg-accent-dark",
-  secondary:
-    "border-2 border-black/10 bg-transparent text-black hover:bg-black/5 dark:border-foreground/15 dark:text-foreground dark:hover:bg-foreground/10",
-  ghost:
-    "bg-transparent text-black/80 hover:bg-black/5 dark:text-foreground/80 dark:hover:bg-foreground/10",
+type SharedProps = {
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+    arrow?: boolean;
+    className?: string;
+    children: ReactNode;
 };
 
-type ButtonProps = {
-  variant?: Variant;
-  children: ReactNode;
-  className?: string;
-  href?: string;
-  external?: boolean;
-} & Omit<ComponentProps<"button">, "className">;
+type LinkButtonProps = SharedProps &
+    Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "className" | "children"> & {
+        href: string;
+        external?: boolean;
+    };
 
-const base =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium transition-colors";
+type NativeButtonProps = SharedProps &
+    Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children"> & {
+        href?: undefined;
+    };
 
-const Button = ({
-  variant = "primary",
-  children,
-  className = "",
-  href,
-  external,
-  ...props
-}: ButtonProps) => {
-  const classes = `${base} ${variantClasses[variant]} ${className}`;
-  if (href) {
+export type ButtonProps = LinkButtonProps | NativeButtonProps;
+
+const variantStyles: Record<ButtonVariant, string> = {
+    primary:
+        "bg-accent text-white border border-transparent hover:bg-accent-hover active:bg-accent-active",
+    secondary:
+        "bg-transparent text-primary border border-border-strong hover:border-accent hover:text-accent",
+    ghost:
+        "bg-transparent text-secondary border border-transparent hover:text-accent hover:bg-subtle",
+};
+
+const sizeStyles: Record<ButtonSize, string> = {
+    sm: "min-h-9 px-4 py-1.5 text-xs",
+    md: "min-h-11 px-5 py-2.5 text-sm",
+    lg: "min-h-12 px-6 py-3 text-sm sm:text-base",
+};
+
+const baseStyles =
+    "group inline-flex items-center justify-center gap-1.5 rounded-full font-medium transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:pointer-events-none";
+
+const ArrowGlyph = () => (
+    <span
+        aria-hidden="true"
+        className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    >
+        ↗
+    </span>
+);
+
+export default function Button(props: ButtonProps) {
+    const {
+        variant = "primary",
+        size = "md",
+        arrow = false,
+        className = "",
+        children,
+        ...rest
+    } = props;
+
+    const classes = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`.trim();
+
+    if ("href" in props && props.href !== undefined) {
+        const { href, external, target, rel, ...anchorProps } =
+            rest as Omit<LinkButtonProps, keyof SharedProps>;
+        const isExternal = external ?? href.startsWith("http");
+
+        if (isExternal) {
+            return (
+                <a
+                    href={href}
+                    target={target ?? "_blank"}
+                    rel={rel ?? "noopener noreferrer"}
+                    className={classes}
+                    {...anchorProps}
+                >
+                    <span>{children}</span>
+                    {arrow ? <ArrowGlyph /> : null}
+                </a>
+            );
+        }
+
+        return (
+            <Link href={href} className={classes} {...anchorProps}>
+                <span>{children}</span>
+                {arrow ? <ArrowGlyph /> : null}
+            </Link>
+        );
+    }
+
+    const { type = "button", ...buttonProps } = rest as Omit<
+        NativeButtonProps,
+        keyof SharedProps
+    >;
+
     return (
-      <Link
-        href={href}
-        className={classes}
-        {...(external
-          ? { target: "_blank", rel: "noopener noreferrer" }
-          : {})}
-      >
-        {children}
-      </Link>
+        <button type={type} className={classes} {...buttonProps}>
+            <span>{children}</span>
+            {arrow ? <ArrowGlyph /> : null}
+        </button>
     );
-  }
-  return (
-    <button type="button" className={classes} {...props}>
-      {children}
-    </button>
-  );
-};
-
-export default Button;
+}

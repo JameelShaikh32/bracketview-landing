@@ -1,10 +1,9 @@
 import { glossaryTerms, GLOSSARY_LAST_UPDATED } from "@/app/data/glossary";
 import AdPlacement from "@/components/ads/AdPlacement";
-import PageHeader from "@/components/motion/PageHeader";
-import Reveal from "@/components/motion/Reveal";
-import RelatedArticles from "@/components/RelatedArticles";
 import JsonLd from "@/components/seo/JsonLd";
-import { getAllPosts } from "@/lib/blog-content";
+import Card from "@/components/ui/Card";
+import Reveal from "@/components/ui/Reveal";
+import SectionHeading from "@/components/ui/SectionHeading";
 import {
     buildDefinedTermSetSchema,
     buildWebPageSchema,
@@ -19,10 +18,7 @@ export const metadata = createPageMetadata({
         "Definitions for JSON, JSONPath, JQ, JSON Schema, JSON formatter, validator, diff, and more — the JSON developer glossary by BracketView.",
 });
 
-const LAST_UPDATED = GLOSSARY_LAST_UPDATED;
-
 export default function GlossaryPage() {
-    const allPosts = getAllPosts();
     const schemas = [
         buildDefinedTermSetSchema(glossaryTerms),
         buildWebPageSchema(
@@ -33,73 +29,74 @@ export default function GlossaryPage() {
     ];
 
     return (
-        <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
+        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
             <JsonLd data={schemas} />
-            <div className="mx-auto max-w-7xl">
-                <PageHeader
-                    badge="Glossary"
-                    title="JSON Developer Glossary"
-                    description="Clear definitions for JSON tooling terms — JSONPath, JQ, schema validation, formatters, and more."
-                />
 
-                <p className="mt-6 text-sm text-black/60 dark:text-foreground/60">
-                    <time dateTime={LAST_UPDATED}>
+            <section className="border-b border-border-subtle pb-10">
+                <SectionHeading
+                    as="h1"
+                    eyebrowLabel="Glossary"
+                    title="JSON Developer"
+                    accentWord="Glossary."
+                    description="Clear definitions for JSON tooling terms — JSONPath, JQ, schema validation, formatters, diffs, and more."
+                />
+                <p className="mt-4 font-mono text-xs text-secondary">
+                    <time dateTime={GLOSSARY_LAST_UPDATED}>
                         Updated{" "}
-                        {new Date(LAST_UPDATED).toLocaleDateString("en-US", {
-                            month: "long",
-                            day: "numeric",
-                            year: "numeric",
-                        })}
+                        {new Date(GLOSSARY_LAST_UPDATED).toLocaleDateString(
+                            "en-US",
+                            {
+                                month: "long",
+                                day: "numeric",
+                                year: "numeric",
+                            },
+                        )}
                     </time>
                 </p>
+            </section>
 
-                <AdPlacement variant="content" className="mt-10" />
+            <AdPlacement variant="content" className="mt-10" />
 
-                <div className="mt-12 space-y-8">
-                    {glossaryTerms.map((term) => (
-                        <section
-                            key={term.slug}
-                            id={term.slug}
-                            aria-labelledby={`term-${term.slug}`}
-                            className="rounded-4xl bg-white p-6 sm:p-8 dark:bg-muted"
+            <div className="mt-12 space-y-5">
+                {glossaryTerms.map((term, idx) => (
+                    <Reveal key={term.slug}>
+                        <Card
+                            as="section"
+                            padding="lg"
+                            className="scroll-mt-24"
                         >
-                            <Reveal>
-                                <h2
-                                    id={`term-${term.slug}`}
-                                    className="text-xl font-bold sm:text-2xl"
-                                >
+                            <div id={term.slug}>
+                                <p className="font-mono text-xs text-accent">
+                                    {String(idx + 1).padStart(2, "0")}
+                                </p>
+                                <h2 className="mt-1 font-display text-xl font-semibold text-primary sm:text-2xl">
                                     {term.name}
                                 </h2>
-                                <p className="mt-4 text-sm leading-relaxed text-black/75 sm:text-base dark:text-foreground/75">
+                                <p className="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
                                     {term.description}
                                 </p>
-                                {term.relatedLink ? (
-                                    <Link
-                                        href={term.relatedLink.href}
-                                        className="mt-4 inline-block text-sm font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
-                                    >
-                                        {term.relatedLink.label} →
-                                    </Link>
-                                ) : null}
-                                {term.relatedBlogLink ? (
-                                    <Link
-                                        href={term.relatedBlogLink.href}
-                                        className="mt-2 block text-sm font-medium text-black/70 underline-offset-2 hover:underline dark:text-foreground/70"
-                                    >
-                                        {term.relatedBlogLink.label} →
-                                    </Link>
-                                ) : null}
-                            </Reveal>
-                        </section>
-                    ))}
-                </div>
-
-                <RelatedArticles
-                    currentSlug=""
-                    posts={allPosts}
-                    tags={["JSON", "Validation", "API"]}
-                    limit={3}
-                />
+                                <div className="mt-4 flex flex-wrap gap-5">
+                                    {term.relatedLink ? (
+                                        <Link
+                                            href={term.relatedLink.href}
+                                            className="font-mono text-xs text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                                        >
+                                            {term.relatedLink.label} ↗
+                                        </Link>
+                                    ) : null}
+                                    {term.relatedBlogLink ? (
+                                        <Link
+                                            href={term.relatedBlogLink.href}
+                                            className="font-mono text-xs text-secondary underline decoration-border-subtle underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                                        >
+                                            {term.relatedBlogLink.label} ↗
+                                        </Link>
+                                    ) : null}
+                                </div>
+                            </div>
+                        </Card>
+                    </Reveal>
+                ))}
             </div>
         </main>
     );

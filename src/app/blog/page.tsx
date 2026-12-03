@@ -1,15 +1,17 @@
-import { getAllPosts } from "@/lib/blog-content";
 import AdPlacement from "@/components/ads/AdPlacement";
-import BlogCard from "@/components/BlogCard";
-import PageHeader from "@/components/motion/PageHeader";
-import StaggerGroup from "@/components/motion/StaggerGroup";
 import JsonLd from "@/components/seo/JsonLd";
+import Button from "@/components/ui/Button";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { formatBlogDate, getAllPosts } from "@/lib/blog-content";
 import {
+    APP_URL,
     buildBlogSchema,
     buildItemListSchema,
     createPageMetadata,
     SITE_URL,
 } from "@/lib/seo";
+import { Clock3 } from "lucide-react";
+import Link from "next/link";
 
 export const metadata = createPageMetadata({
     path: "/blog",
@@ -34,29 +36,70 @@ export default function BlogPage() {
     ];
 
     return (
-        <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
+        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
             <JsonLd data={schemas} />
-            <div className="mx-auto max-w-7xl">
-                <PageHeader
-                    badge="Blog"
-                    title="JSON guides for developers"
+
+            <section className="border-b border-border-subtle pb-12">
+                <SectionHeading
+                    as="h1"
+                    eyebrowLabel="Blog"
+                    title="JSON guides for"
+                    accentWord="developers."
                     description="Practical articles on validating, querying, comparing, and securing JSON — written for API engineers and daily debugging workflows."
-                    cta={{
-                        label: "Open JSON workspace",
-                        href: "https://app.bracketview.in",
-                        external: true,
-                    }}
                 />
+                <div className="mt-7">
+                    <Button
+                        href={APP_URL}
+                        external
+                        variant="primary"
+                        size="md"
+                        arrow
+                    >
+                        Open JSON workspace
+                    </Button>
+                </div>
+            </section>
 
-                <AdPlacement variant="blog" className="mt-10" />
+            <AdPlacement variant="blog" className="mt-12" />
 
-                <StaggerGroup className="mx-auto mt-14 grid max-w-7xl grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-                    {blogPosts.map((post) => (
-                        <article key={post.slug}>
-                            <BlogCard {...post} />
-                        </article>
-                    ))}
-                </StaggerGroup>
+            <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {blogPosts.map((post) => (
+                    <article
+                        key={post.slug}
+                        className="group flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 transition-colors hover:border-accent-border"
+                    >
+                        <div>
+                            <div className="flex flex-wrap gap-1.5">
+                                {post.tags.slice(0, 3).map((tag) => (
+                                    <span
+                                        key={tag}
+                                        className="rounded-full border border-border-subtle bg-subtle px-2.5 py-0.5 font-mono text-[11px] text-secondary"
+                                    >
+                                        {tag}
+                                    </span>
+                                ))}
+                            </div>
+                            <h2 className="mt-4 font-display text-lg font-semibold leading-snug text-primary transition-colors group-hover:text-accent">
+                                <Link href={`/blog/${post.slug}`}>
+                                    {post.title}
+                                </Link>
+                            </h2>
+                            <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-secondary">
+                                {post.excerpt}
+                            </p>
+                        </div>
+
+                        <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4 font-mono text-xs text-secondary">
+                            <time dateTime={post.publishedAt}>
+                                {formatBlogDate(post.publishedAt)}
+                            </time>
+                            <span className="inline-flex items-center gap-1">
+                                <Clock3 className="size-3.5" aria-hidden="true" />
+                                {post.readTime}
+                            </span>
+                        </div>
+                    </article>
+                ))}
             </div>
         </main>
     );

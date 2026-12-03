@@ -14,7 +14,7 @@ const SpeedInsights = dynamic(
     { ssr: false },
 );
 
-const DeferredMetrics = () => {
+export default function DeferredMetrics() {
     const [ready, setReady] = useState(false);
 
     useEffect(() => {
@@ -38,6 +38,4 @@ const DeferredMetrics = () => {
             <VercelAnalytics />
         </>
     );
-};
-
-export default DeferredMetrics;
+}

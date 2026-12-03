@@ -1,8 +1,6 @@
 import { buildOrganizationSchema } from "@/lib/seo";
 import JsonLd from "./seo/JsonLd";
 
-const StructuredData = () => {
+export default function StructuredData() {
     return <JsonLd data={buildOrganizationSchema()} />;
-};
-
-export default StructuredData;
+}

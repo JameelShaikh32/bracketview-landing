@@ -1,207 +1,163 @@
 @import "tailwindcss";
+@import "../../styles/tokens.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --black: #191314;
-  --accent: #ff9c1c;
-  --accent-dark: #be7009;
-  --gray: #f4f4f4;
-
-  --background: var(--gray);
-  --foreground: var(--black);
-  --muted: var(--gray);
-
-  --scrollbar-size: 6px;
-  --scrollbar-thumb: color-mix(in srgb, var(--black) 28%, transparent);
-  --scrollbar-thumb-hover: var(--accent);
-}
-
-.dark {
-  --background: #0f0d0e;
-  --foreground: #f4f4f4;
-  --muted: #1a1718;
-
-  --scrollbar-thumb: color-mix(in srgb, var(--foreground) 32%, transparent);
-  --scrollbar-thumb-hover: var(--accent);
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --color-accent-dark: var(--accent-dark);
-  --color-muted: var(--muted);
-  --color-black: var(--black);
-  --color-gray: var(--gray);
-  --font-sans: var(--font-martian-mono);
-  --font-mono: var(--font-fira-code);
+    /* Surfaces */
+    --color-canvas: var(--bg-canvas);
+    --color-surface: var(--bg-surface);
+    --color-subtle: var(--bg-subtle);
 
-  /* App workspace tokens (extracted from app/globals.css) */
-  --color-dark-bg: #0f0d0e;
-  --color-dark-surface: #161b22;
-  --color-dark-card: #1c2128;
-  --color-dark-border: #30363d;
-  --color-dark-border-light: #21262d;
-  --color-dark-text: #e6edf3;
-  --color-dark-text-secondary: #8b949e;
-  --color-dark-hover: #1f242b;
-  --color-dark-active: #262c36;
+    /* Typography */
+    --color-primary: var(--text-primary);
+    --color-secondary: var(--text-secondary);
+    --color-muted: var(--text-muted);
 
-  --animate-marquee: marquee 45s linear infinite;
+    /* Borders */
+    --color-border-subtle: var(--border-subtle);
+    --color-border-strong: var(--border-strong);
+
+    /* Brand Accent */
+    --color-accent: var(--accent-primary);
+    --color-accent-hover: var(--accent-hover);
+    --color-accent-active: var(--accent-active);
+    --color-accent-soft: var(--accent-soft);
+    --color-accent-border: var(--accent-border);
+
+    /* JSON Syntax */
+    --color-syntax-key: var(--syntax-key);
+    --color-syntax-string: var(--syntax-string);
+    --color-syntax-number: var(--syntax-number);
+    --color-syntax-null: var(--syntax-null);
+
+    /* Fonts */
+    --font-display: var(--font-anybody), system-ui, -apple-system, sans-serif;
+    --font-sans: var(--font-commissioner), system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+@layer base {
+    html {
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-display);
+        letter-spacing: -0.025em;
+    }
+
+    ::selection {
+        background-color: var(--accent-soft);
+        color: var(--accent-primary);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent-primary);
+        outline-offset: 2px;
+    }
 }
 
-/* Thin, branded scrollbar — page + overflow panes (Firefox + Chromium/Safari) */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) transparent;
+/* Marquee animation for trust strip */
+@keyframes bv-marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
 }
 
-*::-webkit-scrollbar {
-  width: var(--scrollbar-size);
-  height: var(--scrollbar-size);
+.bv-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: bv-marquee 38s linear infinite;
 }
 
-*::-webkit-scrollbar-track {
-  background: transparent;
+.bv-marquee-track:hover,
+.bv-marquee-track:focus-within {
+    animation-play-state: paused;
 }
 
-*::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
-  border-radius: 9999px;
+/* Scroll reveal transition */
+.bv-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover);
+.bv-reveal[data-visible="true"] {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-*::-webkit-scrollbar-corner {
-  background: transparent;
+/* Workspace preview tab panel entrance & progress bar */
+@keyframes bv-tab-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Viewer panes stay slightly slimmer than the page bar */
-.viewer-scrollbar::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+.bv-tab-enter {
+    animation: bv-tab-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-  scrollbar-gutter: stable;
+@keyframes bv-progress {
+    0% {
+        transform: scaleX(0);
+    }
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+.bv-progress-bar {
+    transform-origin: left center;
+    animation: bv-progress 3.8s linear forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+    html {
+        scroll-behavior: auto;
+    }
 
-  .featured-marquee {
-    mask-image: none !important;
-    overflow: visible !important;
-  }
+    .bv-marquee-track {
+        animation: none;
+    }
 
-  .featured-marquee-track {
-    animation: none !important;
-    width: 100% !important;
-  }
+    .bv-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 
-  .featured-marquee-track > ul {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 1.5rem;
-  }
-
-  .featured-marquee-track [aria-hidden="true"] {
-    display: none;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-mono);
-  line-height: 1.7;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-sans);
-  line-height: 1.4;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-@media (min-width: 768px) {
-  .hero-left-panel::before {
-    content: "";
-    position: absolute;
-    bottom: 5.5rem;
-    right: 0;
-    width: 50px;
-    height: 50px;
-    border-radius: 100%;
-    background: transparent;
-    box-shadow: 12px 12px 0 var(--background);
-  }
-
-  .hero-left-panel::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    right: 4rem;
-    width: 50px;
-    height: 50px;
-    border-radius: 100%;
-    background: transparent;
-    box-shadow: 12px 12px 0 var(--background);
-  }
-
-  .hero-right-panel::before {
-    content: "";
-    position: absolute;
-    bottom: 5.5rem;
-    left: 0;
-    width: 50px;
-    height: 50px;
-    border-radius: 100%;
-    background: transparent;
-    box-shadow: -20px 20px 0 var(--background);
-  }
-
-  .hero-right-panel::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 4rem;
-    width: 50px;
-    height: 50px;
-    border-radius: 100%;
-    background: transparent;
-    box-shadow: -20px 20px 0 var(--background);
-  }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

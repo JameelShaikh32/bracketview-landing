@@ -1,11 +1,13 @@
 import { featureCategories } from "@/app/data/featuresPage";
 import AdPlacement from "@/components/ads/AdPlacement";
-import FeatureCard from "@/components/FeatureCard";
-import PageHeader from "@/components/motion/PageHeader";
-import Reveal from "@/components/motion/Reveal";
-import StaggerGroup from "@/components/motion/StaggerGroup";
 import JsonLd from "@/components/seo/JsonLd";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Reveal from "@/components/ui/Reveal";
+import SectionHeading from "@/components/ui/SectionHeading";
 import {
+    APP_URL,
     buildItemListSchema,
     buildWebPageSchema,
     createPageMetadata,
@@ -41,67 +43,128 @@ export default function FeaturesPage() {
     ];
 
     return (
-        <main className="w-full px-4 pb-24 pt-8 sm:px-6 lg:px-8">
+        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
             <JsonLd data={schemas} />
-            <div className="mx-auto max-w-7xl">
-                <PageHeader
-                    badge="Features"
-                    title="Everything in one JSON workspace"
-                    description="See JSON as text, tree, graph, node cards, or a nested table — or side by side in Dual mode — in nine languages, in the browser or as a Windows and Linux app. Format, validate, query, schema, and diff stay in the workspace. Optional AI, snapshots, and Webhook Tester use the server when you choose them."
-                    cta={{
-                        label: "Open the workspace",
-                        href: "https://app.bracketview.in",
-                        external: true,
-                    }}
+
+            <section className="border-b border-border-subtle pb-12">
+                <SectionHeading
+                    as="h1"
+                    eyebrowLabel="Features"
+                    title="Everything in one JSON"
+                    accentWord="workspace."
+                    description="See JSON as text, tree, graph, node cards, or a nested table — or side by side in Dual mode — in nine languages, in the browser or as a Windows and Linux app. Optional AI, snapshots, and Webhook Tester use the server only when you choose them."
                 />
-
-                <div className="mt-6 text-center">
-                    <Link
-                        href="/downloads"
-                        className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-2 hover:underline dark:text-accent-dark"
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <Button
+                        href={APP_URL}
+                        external
+                        variant="primary"
+                        size="lg"
+                        arrow
                     >
-                        Download the desktop app
-                    </Link>
+                        Open the workspace
+                    </Button>
+                    <Button
+                        href="/downloads"
+                        variant="secondary"
+                        size="lg"
+                        arrow
+                    >
+                        Download desktop app
+                    </Button>
                 </div>
+            </section>
 
-                <AdPlacement variant="content" className="mt-10" />
+            <AdPlacement variant="content" className="mt-12" />
 
-                <div className="mt-16 space-y-16 sm:mt-20 sm:space-y-20">
-                    {featureCategories.map((category) => {
-                        const categoryId = category.title
-                            .toLowerCase()
-                            .replace(/\s+/g, "-")
-                            .replace(/[^a-z0-9-]/g, "");
+            <div className="mt-16 space-y-20">
+                {featureCategories.map((category, idx) => {
+                    const categoryId = category.title
+                        .toLowerCase()
+                        .replace(/\s+/g, "-")
+                        .replace(/[^a-z0-9-]/g, "");
 
-                        return (
-                            <section
-                                key={category.title}
-                                aria-labelledby={categoryId}
-                            >
-                                <Reveal className="mb-8 max-w-3xl">
+                    return (
+                        <section
+                            key={category.title}
+                            aria-labelledby={categoryId}
+                        >
+                            <Reveal>
+                                <div className="max-w-3xl">
+                                    <Eyebrow
+                                        number={String(idx + 1).padStart(
+                                            2,
+                                            "0",
+                                        )}
+                                        label={category.title}
+                                    />
                                     <h2
                                         id={categoryId}
-                                        className="text-2xl font-bold text-black sm:text-3xl dark:text-foreground"
+                                        className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
                                     >
                                         {category.title}
                                     </h2>
-                                    <p className="mt-3 text-sm leading-relaxed text-black/70 sm:text-base dark:text-foreground/70">
+                                    <p className="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
                                         {category.description}
                                     </p>
-                                </Reveal>
+                                </div>
 
-                                <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-                                    {category.features.map((feature) => (
-                                        <FeatureCard
-                                            key={feature.title}
-                                            {...feature}
-                                        />
-                                    ))}
-                                </StaggerGroup>
-                            </section>
-                        );
-                    })}
-                </div>
+                                <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                    {category.features.map((feature) => {
+                                        const isExternal =
+                                            feature.href.startsWith("http");
+                                        return (
+                                            <Card
+                                                key={feature.title}
+                                                as="article"
+                                                padding="lg"
+                                                className="flex flex-col justify-between"
+                                            >
+                                                <div>
+                                                    <h3 className="font-display text-lg font-semibold text-primary">
+                                                        {feature.title}
+                                                    </h3>
+                                                    <p className="mt-2.5 text-sm leading-relaxed text-secondary">
+                                                        {feature.description}
+                                                    </p>
+                                                </div>
+                                                <div className="mt-5 border-t border-border-subtle pt-4">
+                                                    {isExternal ? (
+                                                        <a
+                                                            href={feature.href}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="inline-flex items-center gap-1 font-mono text-xs text-primary transition-colors hover:text-accent"
+                                                        >
+                                                            <span>
+                                                                {feature.cta}
+                                                            </span>
+                                                            <span aria-hidden="true">
+                                                                ↗
+                                                            </span>
+                                                        </a>
+                                                    ) : (
+                                                        <Link
+                                                            href={feature.href}
+                                                            className="inline-flex items-center gap-1 font-mono text-xs text-primary transition-colors hover:text-accent"
+                                                        >
+                                                            <span>
+                                                                {feature.cta}
+                                                            </span>
+                                                            <span aria-hidden="true">
+                                                                ↗
+                                                            </span>
+                                                        </Link>
+                                                    )}
+                                                </div>
+                                            </Card>
+                                        );
+                                    })}
+                                </div>
+                            </Reveal>
+                        </section>
+                    );
+                })}
             </div>
         </main>
     );

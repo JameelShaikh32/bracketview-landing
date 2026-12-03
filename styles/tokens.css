@@ -1,0 +1,58 @@
+/**
+ * BracketView Design Tokens
+ * Standalone token sheet shared between bracketview.in and app.bracketview.in.
+ * Apply `.dark` on `<html>` to activate the dark palette.
+ */
+
+:root {
+    /* Surfaces */
+    --bg-canvas: #faf9f7;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f3f1ed;
+
+    /* Typography */
+    --text-primary: #111214;
+    --text-secondary: #52565e;
+    --text-muted: #8a8f98;
+
+    /* Borders */
+    --border-subtle: #e5e2dc;
+    --border-strong: #d0ccc3;
+
+    /* Brand Orange */
+    --accent-primary: #ea580c;
+    --accent-hover: #c2410c;
+    --accent-active: #9a3412;
+    --accent-soft: #fff3eb;
+    --accent-border: #fdba74;
+
+    /* JSON Syntax */
+    --syntax-key: #1e293b;
+    --syntax-string: #0f766e;
+    --syntax-number: #ea580c;
+    --syntax-null: #8a8f98;
+}
+
+.dark {
+    --bg-canvas: #0f1115;
+    --bg-surface: #171a21;
+    --bg-subtle: #20242e;
+
+    --text-primary: #f4f5f7;
+    --text-secondary: #b4bac5;
+    --text-muted: #7b8290;
+
+    --border-subtle: #2a2f3b;
+    --border-strong: #3a4152;
+
+    --accent-primary: #f97316;
+    --accent-hover: #fb923c;
+    --accent-active: #ea580c;
+    --accent-soft: rgba(249, 115, 22, 0.14);
+    --accent-border: rgba(251, 146, 60, 0.4);
+
+    --syntax-key: #e2e8f0;
+    --syntax-string: #2dd4bf;
+    --syntax-number: #fb923c;
+    --syntax-null: #64748b;
+}

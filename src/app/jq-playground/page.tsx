@@ -1,5 +1,5 @@
 import { toolPages } from "@/app/data/toolPages";
-import ToolLandingPage from "@/components/ToolLandingPage";
+import ToolLandingPage from "@/components/pages/ToolLandingPage";
 import { createPageMetadata } from "@/lib/seo";
 
 const page = toolPages["jq-playground"];

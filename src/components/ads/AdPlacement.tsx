@@ -14,10 +14,10 @@ type AdPlacementProps = {
     className?: string;
 };
 
-const AdPlacement = ({
+export default function AdPlacement({
     variant = "content",
     className = "mt-12",
-}: AdPlacementProps) => {
+}: AdPlacementProps) {
     const slot =
         variant === "blog" ? ADSENSE_SLOT_BLOG : ADSENSE_SLOT_CONTENT;
 
@@ -26,6 +26,4 @@ const AdPlacement = ({
     }
 
     return <AdUnit slot={slot} className={className} />;
-};
-
-export default AdPlacement;
+}

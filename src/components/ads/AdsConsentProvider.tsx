@@ -1,12 +1,7 @@
 "use client";
 
 import { ADSENSE_ENABLED, type AdsConsent } from "@/lib/ads";
-import {
-    createContext,
-    useContext,
-    useMemo,
-    type ReactNode,
-} from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
 
 type AdsConsentContextValue = {
     consent: AdsConsent | null;

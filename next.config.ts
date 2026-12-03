@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
     poweredByHeader: false,
     reactStrictMode: true,
     experimental: {
-        optimizePackageImports: ["lucide-react", "motion/react", "react-icons"],
+        optimizePackageImports: ["lucide-react", "motion/react"],
     },
     images: {
         formats: ["image/avif", "image/webp"],
@@ -60,56 +60,31 @@ const nextConfig: NextConfig = {
         return [
             {
                 source: "/",
-                has: [
-                    {
-                        type: "host",
-                        value: "downloads.bracketview.in",
-                    },
-                ],
+                has: [{ type: "host", value: "downloads.bracketview.in" }],
                 destination: "https://bracketview.in/downloads",
                 statusCode: 302,
             },
             {
                 source: "/download",
-                has: [
-                    {
-                        type: "host",
-                        value: "downloads.bracketview.in",
-                    },
-                ],
+                has: [{ type: "host", value: "downloads.bracketview.in" }],
                 destination: "https://bracketview.in/downloads",
                 statusCode: 302,
             },
             {
                 source: "/download/",
-                has: [
-                    {
-                        type: "host",
-                        value: "downloads.bracketview.in",
-                    },
-                ],
+                has: [{ type: "host", value: "downloads.bracketview.in" }],
                 destination: "https://bracketview.in/downloads",
                 statusCode: 302,
             },
             {
                 source: "/downloads",
-                has: [
-                    {
-                        type: "host",
-                        value: "downloads.bracketview.in",
-                    },
-                ],
+                has: [{ type: "host", value: "downloads.bracketview.in" }],
                 destination: "https://bracketview.in/downloads",
                 statusCode: 302,
             },
             {
                 source: "/downloads/",
-                has: [
-                    {
-                        type: "host",
-                        value: "downloads.bracketview.in",
-                    },
-                ],
+                has: [{ type: "host", value: "downloads.bracketview.in" }],
                 destination: "https://bracketview.in/downloads",
                 statusCode: 302,
             },
@@ -123,7 +98,6 @@ const nextConfig: NextConfig = {
                 destination: "/downloads",
                 permanent: true,
             },
-            // SiteChecker / SEO: canonicalize index filenames to the clean root URL
             {
                 source: "/index.html",
                 destination: "/",
@@ -139,7 +113,6 @@ const nextConfig: NextConfig = {
                 destination: "/",
                 permanent: true,
             },
-            // Alias paths for common search intents (keep primary indexed URLs)
             {
                 source: "/jsonpath",
                 destination: "/jsonpath-query",

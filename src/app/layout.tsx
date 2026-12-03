@@ -6,35 +6,49 @@ import {
     SITE_URL,
     TWITTER_SITE,
 } from "@/lib/seo";
-import type { Metadata } from "next";
-import { Fira_Code, Martian_Mono } from "next/font/google";
-import SiteProviders from "../components/ads/SiteProviders";
-import Analytics, { GTM_ID } from "../components/Analytics";
-import DeferredMetrics from "../components/DeferredMetrics";
-import StructuredData from "../components/StructuredData";
-import Footer from "../components/ui/Footer";
-import Navbar from "../components/ui/Navbar";
-import ScrollToTop from "../components/ui/ScrollToTop";
+import type { Metadata, Viewport } from "next";
+import { Anybody, Commissioner, JetBrains_Mono } from "next/font/google";
+import SiteProviders from "@/components/ads/SiteProviders";
+import Analytics, { GTM_ID } from "@/components/Analytics";
+import DeferredMetrics from "@/components/DeferredMetrics";
+import SiteFooter from "@/components/layout/SiteFooter";
+import SiteHeader from "@/components/layout/SiteHeader";
+import StructuredData from "@/components/StructuredData";
 import "./globals.css";
 
-const martianMono = Martian_Mono({
-    variable: "--font-martian-mono",
+const anybody = Anybody({
+    variable: "--font-anybody",
     subsets: ["latin"],
+    weight: ["400", "500", "600", "700"],
+    style: ["normal", "italic"],
     display: "swap",
     adjustFontFallback: true,
 });
 
-const firaCode = Fira_Code({
-    variable: "--font-fira-code",
+const commissioner = Commissioner({
+    variable: "--font-commissioner",
     subsets: ["latin"],
+    weight: ["400", "500", "600", "700"],
     display: "swap",
     adjustFontFallback: true,
 });
 
-export const viewport = {
+const jetbrainsMono = JetBrains_Mono({
+    variable: "--font-jetbrains-mono",
+    subsets: ["latin"],
+    weight: ["400", "500", "600"],
+    display: "swap",
+    adjustFontFallback: true,
+});
+
+export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
     maximumScale: 5,
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#faf9f7" },
+        { media: "(prefers-color-scheme: dark)", color: "#0f1115" },
+    ],
 };
 
 export const metadata: Metadata = {
@@ -90,7 +104,7 @@ export const metadata: Metadata = {
     },
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m);}m.content=d?"#0f1115":"#faf9f7";}catch(e){}})();`;
 
 export default function RootLayout({
     children,
@@ -100,14 +114,17 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            data-scroll-behavior="smooth"
-            className={`${martianMono.variable} ${firaCode.variable} h-full antialiased`}
+            className={`${anybody.variable} ${commissioner.variable} ${jetbrainsMono.variable} h-full antialiased`}
             suppressHydrationWarning
         >
             <head>
                 <meta httpEquiv="x-dns-prefetch-control" content="on" />
+                <meta name="theme-color" content="#faf9f7" />
                 <link rel="preconnect" href="https://app.bracketview.in" />
-                <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+                <link
+                    rel="dns-prefetch"
+                    href="https://www.googletagmanager.com"
+                />
                 <link
                     rel="dns-prefetch"
                     href="https://pagead2.googlesyndication.com"
@@ -119,14 +136,8 @@ export default function RootLayout({
                 <link rel="me" href="https://x.com/bracket_view" />
                 <link rel="me" href="https://www.facebook.com/bracketview" />
                 <link rel="me" href="https://medium.com/@dev-jameel" />
-                <link
-                    rel="me"
-                    href="https://www.instagram.com/bracketview"
-                />
-                <link
-                    rel="me"
-                    href="https://www.youtube.com/@bracketview"
-                />
+                <link rel="me" href="https://www.instagram.com/bracketview" />
+                <link rel="me" href="https://www.youtube.com/@bracketview" />
                 <link
                     rel="sitemap"
                     type="application/xml"
@@ -145,7 +156,13 @@ export default function RootLayout({
                     dangerouslySetInnerHTML={{ __html: themeInitScript }}
                 />
             </head>
-            <body className="min-h-full flex flex-col bg-background pt-20 text-foreground">
+            <body className="flex min-h-full flex-col bg-canvas text-primary">
+                <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+                >
+                    Skip to content
+                </a>
                 {GTM_ID ? (
                     <noscript>
                         <iframe
@@ -157,10 +174,11 @@ export default function RootLayout({
                     </noscript>
                 ) : null}
                 <SiteProviders>
-                    <Navbar />
-                    {children}
-                    <Footer />
-                    <ScrollToTop />
+                    <SiteHeader />
+                    <div id="main-content" className="flex-1">
+                        {children}
+                    </div>
+                    <SiteFooter />
                     <DeferredMetrics />
                 </SiteProviders>
             </body>

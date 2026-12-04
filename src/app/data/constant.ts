@@ -403,7 +403,7 @@ const featuredOnLinks = [
         href: "https://siftfox.com/tool/bracketview/",
         imgLightSrc: "https://siftfox.com/badges/live-light.svg",
         imgDarkSrc: "https://siftfox.com/badges/live-dark.svg",
-        imgaeAlt: "BracketView on Siftfox",
+        imageAlt: "BracketView on Siftfox",
         imageWidth: 250,
         imageHeight: 54,
     }

@@ -66,7 +66,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   ];
 
   return (
-    <main className="mx-auto max-w-4xl px-4 pb-24 pt-10 sm:px-6 lg:px-8">
+    <main className="page-container max-w-6xl pb-24 pt-10 lg:pb-28 lg:pt-16">
       <JsonLd
         data={[
           buildBlogPostingSchema(post),
@@ -77,13 +77,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <Link
         href="/blog"
-        className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-accent"
+        className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-accent-ink"
       >
         <span aria-hidden="true">←</span>
         <span>Back to blog</span>
       </Link>
 
-      <article className="mt-6 rounded-xl border border-border-subtle bg-surface p-6 sm:p-10 lg:p-12">
+      <article className="mt-6 rounded-card border border-border-subtle bg-surface p-6 sm:p-10 lg:p-12">
         <div className="flex flex-wrap gap-1.5">
           {post.tags.map((tag) => (
             <span
@@ -95,7 +95,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           ))}
         </div>
 
-        <h1 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight text-primary sm:text-4xl">
+        <h1 className="mt-4 font-display text-title text-primary">
           {post.title}
         </h1>
 
@@ -132,7 +132,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         {relatedAppTools.length > 0 ? (
           <Card variant="accent" padding="md" className="mt-10">
-            <p className="font-mono text-xs uppercase tracking-wider text-accent">
+            <p className="text-overline uppercase text-accent-ink">
               Try in the workspace
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
@@ -154,7 +154,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         {/* Author */}
         <div className="mt-10 border-t border-border-subtle pt-6">
-          <p className="font-mono text-xs uppercase tracking-wider text-secondary">
+          <p className="text-overline uppercase text-secondary">
             Written by
           </p>
           <p className="mt-1 font-display text-base font-semibold text-primary">
@@ -176,7 +176,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <li key={tool.href}>
                   <Link
                     href={tool.href}
-                    className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-canvas px-3.5 py-1.5 font-mono text-xs text-primary transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-canvas px-3.5 py-1.5 font-mono text-xs text-primary transition-colors hover:border-accent hover:text-accent-ink"
                   >
                     <span>{tool.label}</span>
                     <span aria-hidden="true">↗</span>
@@ -200,7 +200,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <li key={item.slug}>
                   <Link
                     href={`/blog/${item.slug}`}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent"
                   >
                     <span>{item.title}</span>
                     <span aria-hidden="true">↗</span>

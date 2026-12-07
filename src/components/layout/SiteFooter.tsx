@@ -58,7 +58,7 @@ function SocialIcon({ label }: { label: string }) {
 function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
     return (
         <div>
-            <h2 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary">
+            <h2 className="text-overline uppercase text-inverse-text">
                 {title}
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -71,7 +71,7 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
                                     href={link.href}
                                     target="_blank"
                                     rel={link.rel || "noopener noreferrer"}
-                                    className="inline-flex items-center gap-1 text-sm text-secondary transition-colors hover:text-accent"
+                                    className="link-underline inline-flex items-center gap-1 text-sm text-inverse-text/70 transition-colors hover:text-orange-400"
                                 >
                                     <span>{link.label}</span>
                                     <span aria-hidden="true" className="text-xs">
@@ -81,7 +81,7 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
                             ) : (
                                 <Link
                                     href={link.href}
-                                    className="text-sm text-secondary transition-colors hover:text-accent"
+                                    className="link-underline text-sm text-inverse-text/70 transition-colors hover:text-orange-400"
                                 >
                                     {link.label}
                                 </Link>
@@ -103,13 +103,13 @@ export default function SiteFooter() {
     );
 
     return (
-        <footer className="mt-auto border-t border-border-subtle bg-surface">
-            <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-16">
+        <footer className="mt-auto bg-inverse text-inverse-text">
+            <div className="page-container py-16 lg:py-20">
                 <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-7 lg:gap-8">
                     <div className="sm:col-span-2 lg:col-span-2">
                         <Link
                             href="/"
-                            className="inline-flex items-center gap-2.5 text-primary transition-opacity hover:opacity-85"
+                            className="inline-flex items-center gap-2.5 text-inverse-text transition-opacity hover:opacity-85"
                         >
                             <Image
                                 src="/logo.webp"
@@ -119,11 +119,11 @@ export default function SiteFooter() {
                                 sizes="28px"
                                 className="size-7 shrink-0"
                             />
-                            <span className="font-display text-2xl font-semibold tracking-tight mt-1">
+                            <span className="font-display text-2xl font-semibold tracking-[-0.045em] mt-1">
                                 BracketView
                             </span>
                         </Link>
-                        <p className="mt-4 max-w-sm text-sm leading-relaxed text-secondary">
+                        <p className="mt-4 max-w-sm text-sm leading-[1.85] text-inverse-text/70">
                             A privacy-first JSON workspace: text, tree, graph,
                             node, and table views, plus query, diff, and schema
                             — in the browser or as a Windows and Linux app.
@@ -137,7 +137,7 @@ export default function SiteFooter() {
                                     target="_blank"
                                     rel={`noopener noreferrer ${social.rel || ""}`.trim()}
                                     aria-label={social.label}
-                                    className="inline-flex size-9 items-center justify-center rounded-full border border-border-subtle bg-canvas text-secondary transition-colors hover:border-accent hover:text-accent"
+                                    className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-inverse-text/80 transition-colors duration-300 hover:border-orange-400 hover:text-orange-400"
                                 >
                                     <SocialIcon label={social.label} />
                                 </a>
@@ -152,15 +152,15 @@ export default function SiteFooter() {
                     <FooterColumn title="Legal" links={footerLinks.legal} />
                 </div>
 
-                <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border-subtle pt-6 sm:flex-row sm:items-center">
-                    <p className="font-mono text-xs text-secondary">
+                <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
+                    <p className="text-xs text-inverse-text/70">
                         © 2026 BracketView. All rights reserved.
                     </p>
-                    <p className="text-xs text-secondary">
+                    <p className="text-xs text-inverse-text/70">
                         Built for developers who work with JSON every day.{" "}
                         <a
                             href={`mailto:${supportEmail}`}
-                            className="font-mono text-primary underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent"
+                            className="font-mono text-inverse-text underline decoration-white/30 underline-offset-2 transition-colors hover:text-orange-400"
                         >
                             {supportEmail}
                         </a>

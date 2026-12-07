@@ -39,7 +39,7 @@ export default function ChangelogPage() {
     );
 
     return (
-        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+        <main className="page-container pb-24 pt-12 lg:pb-28 lg:pt-16">
             <JsonLd data={schema} />
 
             <section className="border-b border-border-subtle pb-12">
@@ -68,7 +68,7 @@ export default function ChangelogPage() {
                 <Reveal>
                     <Card as="article" padding="lg">
                         <Eyebrow label={`November 2026 · v${DESKTOP_VERSION}`} />
-                        <h2 className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl">
+                        <h2 className="mt-2 font-display text-title text-primary">
                             BracketView {DESKTOP_VERSION}
                         </h2>
                         <p className="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
@@ -124,7 +124,7 @@ export default function ChangelogPage() {
                                     {DESKTOP_LOCAL_FILE_LABEL}.{" "}
                                     <Link
                                         href="/downloads"
-                                        className="font-mono text-primary underline decoration-border-strong underline-offset-2 hover:text-accent"
+                                        className="font-mono text-primary underline decoration-border-strong underline-offset-2 hover:text-accent-ink"
                                     >
                                         Download ↗
                                     </Link>
@@ -138,7 +138,7 @@ export default function ChangelogPage() {
                 <Reveal>
                     <Card as="article" padding="lg">
                         <Eyebrow label="October 2026 · v0.1.7" />
-                        <h2 className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl">
+                        <h2 className="mt-2 font-display text-title text-primary">
                             BracketView 0.1.7
                         </h2>
                         <p className="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
@@ -154,7 +154,7 @@ export default function ChangelogPage() {
                 <Reveal>
                     <Card as="article" padding="lg">
                         <Eyebrow label="October 2026 · v0.1.6" />
-                        <h2 className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl">
+                        <h2 className="mt-2 font-display text-title text-primary">
                             BracketView 0.1.6
                         </h2>
                         <p className="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
@@ -170,7 +170,7 @@ export default function ChangelogPage() {
                 <Reveal>
                     <Card as="article" padding="lg">
                         <Eyebrow label="August 2026" />
-                        <h2 className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl">
+                        <h2 className="mt-2 font-display text-title text-primary">
                             Node, Table, nine languages, desktop
                         </h2>
                         <p className="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
@@ -180,7 +180,7 @@ export default function ChangelogPage() {
                             settings: {UI_LANGUAGE_LIST}.
                         </p>
 
-                        <div className="mt-6 overflow-hidden rounded-xl border border-border-subtle">
+                        <div className="mt-6 overflow-hidden rounded-card border border-border-subtle">
                             <Image
                                 src={PRODUCT_SHOTS.tabs.src}
                                 alt={PRODUCT_SHOTS.tabs.alt}

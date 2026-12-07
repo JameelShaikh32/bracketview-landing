@@ -47,7 +47,7 @@ const mdxComponents = {
     ),
     pre: (props: ComponentProps<"pre">) => (
         <pre
-            className="mt-4 overflow-x-auto rounded-xl border border-border-subtle bg-subtle p-4 font-mono text-sm text-primary"
+            className="mt-4 overflow-x-auto rounded-card border border-border-subtle bg-subtle p-4 font-mono text-sm text-primary"
             {...props}
         />
     ),
@@ -65,7 +65,7 @@ const mdxComponents = {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-accent underline decoration-accent-border underline-offset-2 transition-colors hover:text-accent-hover"
+                    className="font-medium text-accent-ink underline decoration-accent-border underline-offset-2 transition-colors hover:text-accent-hover"
                     {...props}
                 >
                     {children}
@@ -75,7 +75,7 @@ const mdxComponents = {
         return (
             <Link
                 href={href ?? "#"}
-                className="font-medium text-accent underline decoration-accent-border underline-offset-2 transition-colors hover:text-accent-hover"
+                className="font-medium text-accent-ink underline decoration-accent-border underline-offset-2 transition-colors hover:text-accent-hover"
                 {...props}
             >
                 {children}

@@ -68,13 +68,13 @@ function BenefitCard({ item }: { item: BenefitItem }) {
             <article
                 onMouseEnter={() => iconRef.current?.startAnimation()}
                 onMouseLeave={() => iconRef.current?.stopAnimation()}
-                className="group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 transition-colors duration-200 hover:border-accent-border sm:p-8"
+                className="group flex h-full flex-col justify-between rounded-card border border-border-subtle bg-surface p-6 transition-colors duration-200 hover:border-accent-border sm:p-8"
             >
                 <div>
-                    <div className="inline-flex size-10 items-center justify-center rounded-lg border border-border-subtle bg-subtle text-primary transition-colors duration-200 group-hover:border-accent-border group-hover:bg-accent-soft group-hover:text-accent">
+                    <div className="inline-flex size-10 items-center justify-center rounded-lg border border-border-subtle bg-subtle text-primary transition-colors duration-200 group-hover:border-accent-border group-hover:bg-accent-soft group-hover:text-accent-ink">
                         <Icon ref={iconRef} size={20} />
                     </div>
-                    <h3 className="mt-5 font-display text-lg font-semibold text-primary transition-colors group-hover:text-accent">
+                    <h3 className="mt-5 font-display text-lg font-semibold text-primary transition-colors group-hover:text-accent-ink">
                         {item.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-secondary">

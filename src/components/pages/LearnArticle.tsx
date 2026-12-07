@@ -67,18 +67,18 @@ export default function LearnArticle({ page }: LearnArticleProps) {
     ];
 
     return (
-        <main className="mx-auto max-w-5xl px-4 pb-24 pt-10 sm:px-6 lg:px-8">
+        <main className="page-container max-w-5xl pb-24 pt-10 lg:pb-28 lg:pt-16">
             <JsonLd data={schemas} />
             <Breadcrumbs items={breadcrumbItems} className="mb-8" />
 
             <article>
                 <Eyebrow label="Learn guide" />
-                <h1 className="mt-3 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-primary sm:text-5xl">
+                <h1 className="mt-3 font-display text-title text-primary">
                     {page.title}
                 </h1>
 
                 <Card variant="accent" padding="lg" className="mt-8">
-                    <p className="font-mono text-xs uppercase tracking-wider text-accent">
+                    <p className="text-overline uppercase text-accent-ink">
                         Direct answer
                     </p>
                     <p className="mt-2 text-base leading-relaxed text-primary">
@@ -145,7 +145,7 @@ export default function LearnArticle({ page }: LearnArticleProps) {
                         <ol className="mt-6 space-y-4">
                             {page.steps.map((step, index) => (
                                 <Card key={step.name} as="li" padding="md">
-                                    <p className="font-mono text-xs text-accent">
+                                    <p className="font-mono text-xs text-accent-ink">
                                         Step {String(index + 1).padStart(2, "0")}
                                     </p>
                                     <h3 className="mt-1 font-display text-base font-semibold text-primary">
@@ -173,8 +173,8 @@ export default function LearnArticle({ page }: LearnArticleProps) {
                         </h2>
                         <div className="mt-6 space-y-4">
                             {page.examples.map((example) => (
-                                <Card key={example.title} padding="md">
-                                    <h3 className="font-mono text-xs uppercase tracking-wider text-secondary">
+                                <Card key={example.title} padding="md" hoverable>
+                                    <h3 className="text-overline uppercase text-secondary">
                                         {example.title}
                                     </h3>
                                     <pre className="mt-3 overflow-x-auto rounded-lg border border-border-subtle bg-subtle p-4 font-mono text-xs leading-6 text-primary">
@@ -201,7 +201,7 @@ export default function LearnArticle({ page }: LearnArticleProps) {
                 </section>
 
                 <section
-                    className="mt-14 rounded-xl border border-border-subtle bg-surface p-6 sm:p-8"
+                    className="mt-14 rounded-card border border-border-subtle bg-surface p-6 sm:p-8"
                     aria-labelledby="tools-heading"
                 >
                     <h2
@@ -218,7 +218,7 @@ export default function LearnArticle({ page }: LearnArticleProps) {
                                 <li key={slug}>
                                     <Link
                                         href={`/${slug}`}
-                                        className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-canvas px-4 py-1.5 text-sm font-medium text-primary transition-colors hover:border-accent hover:text-accent"
+                                        className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-canvas px-4 py-1.5 text-sm font-medium text-primary transition-colors hover:border-accent hover:text-accent-ink"
                                     >
                                         <span>{tool.badge}</span>
                                         <span aria-hidden="true">↗</span>
@@ -258,7 +258,7 @@ export default function LearnArticle({ page }: LearnArticleProps) {
                                     <li key={slug}>
                                         <Link
                                             href={`/learn/${slug}`}
-                                            className="inline-flex items-center gap-1 text-sm font-medium text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                                            className="inline-flex items-center gap-1 text-sm font-medium text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent"
                                         >
                                             <span>{related.title}</span>
                                             <span aria-hidden="true">↗</span>

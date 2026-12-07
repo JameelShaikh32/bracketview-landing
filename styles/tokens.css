@@ -1,58 +1,189 @@
 /**
- * BracketView Design Tokens
- * Standalone token sheet shared between bracketview.in and app.bracketview.in.
- * Apply `.dark` on `<html>` to activate the dark palette.
+ * BracketView design tokens: the single source of truth.
+ *
+ * Structure follows ebrandz.in (ink / accent / accent-dark / cream / tints /
+ * muted / line + an "accessible" accent for small text), with the palette
+ * swapped:
+ *   - ebrandz red  -> BracketView orange (#ea580c light, #f97316 dark)
+ *   - ebrandz blue -> the dark grays rendered by app.bracketview.in
+ *       page #0f0d0e, panel #161b22, card #1c2128, raised #262c36,
+ *       border #30363d, text #e6edf3, muted #8b949e
+ *
+ * Tailwind reads these through `@theme inline` in src/app/globals.css.
+ * Apply `.dark` on <html> to activate the dark palette.
+ *
+ * Contrast (WCAG AA, computed with relative luminance):
+ *   light  canvas #f6f4ed  | text #151a21 (16:1)  secondary #434a54 (8:1)  muted #5b636d (5.6:1)
+ *          accent-ink #b23a0a on canvas (5.5:1, >=4.5 on every light surface) | on-accent #fff on accent-solid #c2410c (5.2:1)
+ *   dark   canvas #0f0d0e  | text #e6edf3 (16:1)  secondary #b1bac4 (9.9:1)  muted #8b949e (6.3:1)
+ *          accent-ink #f97316 on canvas (6.9:1) | on-accent #0f0d0e on accent-solid #f97316 (6.9:1)
+ * The brand orange itself (--accent-primary) is for fills, dots, glows and
+ * large text only; small text always uses --accent-ink.
  */
 
 :root {
-    /* Surfaces */
-    --bg-canvas: #faf9f7;
+    /* ---------- Raw scales ---------- */
+    --orange-50: #fff4ec;
+    --orange-100: #ffe6d3;
+    --orange-200: #fdcaa3;
+    --orange-300: #fdba74;
+    --orange-400: #fb923c;
+    --orange-500: #f97316;
+    --orange-600: #ea580c;
+    --orange-700: #c2410c;
+    --orange-800: #9a3412;
+    --orange-900: #7c2d12;
+
+    /* App grays (app.bracketview.in dark UI) */
+    --gray-950: #0f0d0e;
+    --gray-900: #161b22;
+    --gray-850: #1c2128;
+    --gray-800: #262c36;
+    --gray-700: #30363d;
+    --gray-600: #3d444d;
+    --gray-400: #8b949e;
+    --gray-300: #b1bac4;
+    --gray-100: #e6edf3;
+
+    /* ---------- Semantic: surfaces (light) ---------- */
+    --bg-canvas: #f6f4ed; /* ebrandz cream */
     --bg-surface: #ffffff;
-    --bg-subtle: #f3f1ed;
+    --bg-raised: #fbfaf6;
+    --bg-subtle: #ecebe3;
+    --bg-tint-orange: #fde9d9; /* replaces ebrandz lime/rose */
+    --bg-tint-gray: #e5e8ec; /* replaces ebrandz blue */
+    --bg-inverse: #161b22; /* dark sections on light pages (ebrandz night) */
+    --text-inverse: #e6edf3;
 
-    /* Typography */
-    --text-primary: #111214;
-    --text-secondary: #52565e;
-    --text-muted: #8a8f98;
+    /* ---------- Semantic: text ---------- */
+    --text-primary: #151a21; /* ebrandz ink */
+    --text-secondary: #434a54;
+    --text-muted: #5b636d;
 
-    /* Borders */
-    --border-subtle: #e5e2dc;
-    --border-strong: #d0ccc3;
+    /* ---------- Semantic: borders ---------- */
+    --border-subtle: #d9d7cc; /* ebrandz line */
+    --border-strong: #b9b7ab;
 
-    /* Brand Orange */
-    --accent-primary: #ea580c;
-    --accent-hover: #c2410c;
-    --accent-active: #9a3412;
-    --accent-soft: #fff3eb;
+    /* ---------- Semantic: accent ---------- */
+    --accent-primary: #ea580c; /* brand orange: fills, dots, glows */
+    --accent-ink: #b23a0a; /* small orange text (accessible, AA on canvas/surface/subtle/tint) */
+    --accent-solid: #c2410c; /* filled buttons, white text */
+    --accent-hover: #9a3412;
+    --accent-active: #7c2d12;
+    --accent-soft: #fff1e6;
     --accent-border: #fdba74;
+    --on-accent: #ffffff;
 
-    /* JSON Syntax */
+    /* ---------- JSON syntax ---------- */
     --syntax-key: #1e293b;
     --syntax-string: #0f766e;
-    --syntax-number: #ea580c;
-    --syntax-null: #8a8f98;
+    --syntax-number: #c2410c;
+    --syntax-null: #6b7280;
+
+    /* ---------- Gradients ---------- */
+    --grad-hero: radial-gradient(
+        60% 55% at 50% 0%,
+        rgb(234 88 12 / 0.1),
+        transparent 70%
+    );
+    --grad-sheen: linear-gradient(
+        135deg,
+        rgb(255 255 255 / 0.7),
+        rgb(255 255 255 / 0)
+    );
+
+    /* ---------- Shadows ---------- */
+    --sh-subtle: 0 1px 2px rgb(21 26 33 / 0.05);
+    --sh-lift: 0 14px 34px -16px rgb(21 26 33 / 0.22);
+    --sh-glow: 0 0 0 1px rgb(234 88 12 / 0.35),
+        0 16px 38px -18px rgb(234 88 12 / 0.45);
+
+    /* ---------- Typography (ebrandz home scale, fluid) ---------- */
+    --fs-hero: clamp(2.75rem, 1.3rem + 6.4vw, 7.125rem);
+    --fs-h2: clamp(2rem, 1.2rem + 3.2vw, 3.75rem);
+    /* Article / page titles: between h2 and h3 so long titles stay readable */
+    --fs-title: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+    --lh-title: 1.1;
+    --ls-title: -0.04em;
+    --fs-h3: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+    --fs-lead: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --fs-body: 1rem;
+    --fs-small: 0.875rem;
+    --fs-overline: clamp(0.75rem, 0.7rem + 0.15vw, 0.875rem);
+    --fs-button: 0.875rem;
+
+    --lh-hero: 0.96;
+    --lh-h2: 1.04;
+    --lh-h3: 1.3;
+    --lh-lead: 1.85;
+    --lh-body: 1.65;
+    --lh-button: 1.3;
+
+    --ls-hero: -0.06em;
+    --ls-h2: -0.045em;
+    --ls-h3: -0.02em;
+    --ls-overline: 0.16em;
+
+    /* ---------- Shape & layout ---------- */
+    --r-card: 1.25rem;
+    --r-inner: 0.75rem;
+    --r-pill: 9999px;
+    --section-y: clamp(4rem, 7vw, 6.625rem);
+    --gutter: clamp(1.25rem, 5vw, 6rem);
+    --container: 80rem;
+
+    /* ---------- Motion ---------- */
+    --dur-fast: 0.3s;
+    --dur-base: 0.5s;
+    --dur-slow: 0.8s;
+    --e-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --e-arrive: cubic-bezier(0.18, 0.85, 0.21, 1);
 }
 
 .dark {
-    --bg-canvas: #0f1115;
-    --bg-surface: #171a21;
-    --bg-subtle: #20242e;
+    --bg-canvas: #0f0d0e;
+    --bg-surface: #161b22;
+    --bg-raised: #1c2128;
+    --bg-subtle: #262c36;
+    --bg-tint-orange: #2a1a10;
+    --bg-tint-gray: #1c2128;
+    --bg-inverse: #161b22;
+    --text-inverse: #e6edf3;
 
-    --text-primary: #f4f5f7;
-    --text-secondary: #b4bac5;
-    --text-muted: #7b8290;
+    --text-primary: #e6edf3;
+    --text-secondary: #b1bac4;
+    --text-muted: #8b949e;
 
-    --border-subtle: #2a2f3b;
-    --border-strong: #3a4152;
+    --border-subtle: #30363d;
+    --border-strong: #3d444d;
 
     --accent-primary: #f97316;
+    --accent-ink: #f97316;
+    --accent-solid: #f97316;
     --accent-hover: #fb923c;
     --accent-active: #ea580c;
-    --accent-soft: rgba(249, 115, 22, 0.14);
-    --accent-border: rgba(251, 146, 60, 0.4);
+    --accent-soft: rgb(249 115 22 / 0.14);
+    --accent-border: rgb(251 146 60 / 0.4);
+    --on-accent: #0f0d0e;
 
     --syntax-key: #e2e8f0;
     --syntax-string: #2dd4bf;
     --syntax-number: #fb923c;
     --syntax-null: #64748b;
+
+    --grad-hero: radial-gradient(
+        60% 55% at 50% 0%,
+        rgb(249 115 22 / 0.16),
+        transparent 70%
+    );
+    --grad-sheen: linear-gradient(
+        135deg,
+        rgb(255 255 255 / 0.05),
+        rgb(255 255 255 / 0)
+    );
+
+    --sh-subtle: 0 1px 2px rgb(0 0 0 / 0.4);
+    --sh-lift: 0 16px 38px -16px rgb(0 0 0 / 0.7);
+    --sh-glow: 0 0 0 1px rgb(249 115 22 / 0.4),
+        0 16px 38px -18px rgb(249 115 22 / 0.35);
 }

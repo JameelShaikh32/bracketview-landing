@@ -15,7 +15,7 @@ export const metadata = createPageMetadata({
 
 export default function ContactPage() {
     return (
-        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+        <main className="page-container pb-24 pt-12 lg:pb-28 lg:pt-16">
             <section className="border-b border-border-subtle pb-12">
                 <SectionHeading
                     as="h1"
@@ -39,7 +39,7 @@ export default function ContactPage() {
                         </p>
                         <a
                             href={`mailto:${supportEmail}`}
-                            className="mt-2 inline-block font-mono text-sm font-medium text-accent underline decoration-accent-border underline-offset-4 hover:text-accent-hover"
+                            className="mt-2 inline-block font-mono text-sm font-medium text-accent-ink underline decoration-accent-border underline-offset-4 hover:text-accent-hover"
                         >
                             {supportEmail}
                         </a>
@@ -51,7 +51,7 @@ export default function ContactPage() {
                             <li>
                                 <Link
                                     href="/pricing"
-                                    className="text-secondary transition-colors hover:text-accent"
+                                    className="text-secondary transition-colors hover:text-accent-ink"
                                 >
                                     Pricing &amp; Pro limits ↗
                                 </Link>
@@ -59,7 +59,7 @@ export default function ContactPage() {
                             <li>
                                 <Link
                                     href="/refund-policy"
-                                    className="text-secondary transition-colors hover:text-accent"
+                                    className="text-secondary transition-colors hover:text-accent-ink"
                                 >
                                     Refund policy ↗
                                 </Link>
@@ -67,7 +67,7 @@ export default function ContactPage() {
                             <li>
                                 <Link
                                     href="/cancellation-policy"
-                                    className="text-secondary transition-colors hover:text-accent"
+                                    className="text-secondary transition-colors hover:text-accent-ink"
                                 >
                                     Cancellation policy ↗
                                 </Link>
@@ -75,7 +75,7 @@ export default function ContactPage() {
                             <li>
                                 <Link
                                     href="/privacy"
-                                    className="text-secondary transition-colors hover:text-accent"
+                                    className="text-secondary transition-colors hover:text-accent-ink"
                                 >
                                     Privacy policy ↗
                                 </Link>

@@ -6,8 +6,8 @@ import type { AnimatedIconHandle } from "@/components/icons/types";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 
-const LIGHT_THEME_COLOR = "#faf9f7";
-const DARK_THEME_COLOR = "#0f1115";
+const LIGHT_THEME_COLOR = "#f6f4ed";
+const DARK_THEME_COLOR = "#0f0d0e";
 const THEME_EVENT = "bv-theme-change";
 
 function applyTheme(isDark: boolean) {
@@ -99,7 +99,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
                     : "Toggle color theme"
             }
             aria-pressed={mounted ? isDark : undefined}
-            className={`inline-flex size-10 items-center justify-center rounded-full border border-border-subtle bg-surface text-secondary transition-colors duration-200 hover:border-accent-border hover:text-accent cursor-pointer ${className}`.trim()}
+            className={`inline-flex size-10 items-center justify-center rounded-full border border-border-subtle bg-surface text-secondary transition-colors duration-300 hover:border-accent-border hover:text-accent-ink cursor-pointer ${className}`.trim()}
         >
             <AnimatePresence mode="wait" initial={false}>
                 {mounted && isDark ? (

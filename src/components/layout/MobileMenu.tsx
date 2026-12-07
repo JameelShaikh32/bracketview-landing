@@ -47,7 +47,7 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
                     initial={{ opacity: 0, y: -12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                     className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-canvas lg:hidden"
                 >
                     <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
@@ -64,7 +64,7 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
                                 sizes="28px"
                                 className="size-7 shrink-0"
                             />
-                            <span className="font-display text-lg font-semibold tracking-tight">
+                            <span className="font-display text-lg font-semibold tracking-[-0.045em]">
                                 BracketView
                             </span>
                         </Link>
@@ -86,7 +86,7 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
                     <div className="flex-1 space-y-8 px-5 py-6">
                         {NAV_GROUPS.map((group) => (
                             <div key={group.id}>
-                                <p className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-secondary">
+                                <p className="mb-3 text-overline uppercase text-secondary">
                                     {group.label}
                                 </p>
                                 <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
@@ -95,7 +95,7 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
                                             <Link
                                                 href={item.href}
                                                 onClick={onClose}
-                                                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-subtle hover:text-accent"
+                                                className="flex items-center justify-between rounded-inner px-3 py-3 text-base font-medium text-primary transition-colors hover:bg-subtle hover:text-accent-ink"
                                             >
                                                 <span>{item.label}</span>
                                                 <span

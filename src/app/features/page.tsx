@@ -43,7 +43,7 @@ export default function FeaturesPage() {
     ];
 
     return (
-        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+        <main className="page-container pb-24 pt-12 lg:pb-28 lg:pt-16">
             <JsonLd data={schemas} />
 
             <section className="border-b border-border-subtle pb-12">
@@ -100,7 +100,7 @@ export default function FeaturesPage() {
                                     />
                                     <h2
                                         id={categoryId}
-                                        className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                                        className="mt-2 font-display text-title text-primary"
                                     >
                                         {category.title}
                                     </h2>
@@ -118,6 +118,7 @@ export default function FeaturesPage() {
                                                 key={feature.title}
                                                 as="article"
                                                 padding="lg"
+                                                hoverable
                                                 className="flex flex-col justify-between"
                                             >
                                                 <div>
@@ -134,7 +135,7 @@ export default function FeaturesPage() {
                                                             href={feature.href}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="inline-flex items-center gap-1 font-mono text-xs text-primary transition-colors hover:text-accent"
+                                                            className="inline-flex items-center gap-1 font-mono text-xs text-primary transition-colors hover:text-accent-ink"
                                                         >
                                                             <span>
                                                                 {feature.cta}
@@ -146,7 +147,7 @@ export default function FeaturesPage() {
                                                     ) : (
                                                         <Link
                                                             href={feature.href}
-                                                            className="inline-flex items-center gap-1 font-mono text-xs text-primary transition-colors hover:text-accent"
+                                                            className="inline-flex items-center gap-1 font-mono text-xs text-primary transition-colors hover:text-accent-ink"
                                                         >
                                                             <span>
                                                                 {feature.cta}

@@ -19,8 +19,8 @@ import "./globals.css";
 const anybody = Anybody({
     variable: "--font-anybody",
     subsets: ["latin"],
-    weight: ["400", "500", "600", "700"],
-    style: ["normal", "italic"],
+    weight: ["600", "700"],
+    style: ["normal"],
     display: "swap",
     adjustFontFallback: true,
 });
@@ -46,8 +46,8 @@ export const viewport: Viewport = {
     initialScale: 1,
     maximumScale: 5,
     themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#faf9f7" },
-        { media: "(prefers-color-scheme: dark)", color: "#0f1115" },
+        { media: "(prefers-color-scheme: light)", color: "#f6f4ed" },
+        { media: "(prefers-color-scheme: dark)", color: "#0f0d0e" },
     ],
 };
 
@@ -104,7 +104,7 @@ export const metadata: Metadata = {
     },
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m);}m.content=d?"#0f1115":"#faf9f7";}catch(e){}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m);}m.content=d?"#0f0d0e":"#f6f4ed";}catch(e){}})();`;
 
 export default function RootLayout({
     children,
@@ -119,7 +119,7 @@ export default function RootLayout({
         >
             <head>
                 <meta httpEquiv="x-dns-prefetch-control" content="on" />
-                <meta name="theme-color" content="#faf9f7" />
+                <meta name="theme-color" content="#f6f4ed" />
                 <link rel="preconnect" href="https://app.bracketview.in" />
                 <link
                     rel="dns-prefetch"
@@ -159,7 +159,7 @@ export default function RootLayout({
             <body className="flex min-h-full flex-col bg-canvas text-primary">
                 <a
                     href="#main-content"
-                    className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+                    className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent-solid focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-accent"
                 >
                     Skip to content
                 </a>

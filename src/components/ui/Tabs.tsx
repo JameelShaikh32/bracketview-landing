@@ -86,9 +86,9 @@ export default function Tabs({
                             tabIndex={isSelected ? 0 : -1}
                             onClick={() => setActiveId(item.id)}
                             onKeyDown={(e) => handleKeyDown(e, index)}
-                            className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                            className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-btn transition-colors duration-300 cursor-pointer ${
                                 isSelected
-                                    ? "border-transparent text-accent"
+                                    ? "border-transparent text-accent-ink"
                                     : "border-border-subtle bg-surface text-secondary hover:border-border-strong hover:text-primary"
                             }`}
                         >
@@ -107,10 +107,10 @@ export default function Tabs({
                             <span className="relative z-10">{item.label}</span>
                             {item.badge ? (
                                 <span
-                                    className={`relative z-10 rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
+                                    className={`relative z-10 inline-flex h-[18px] items-center rounded-full px-2 text-[10px] font-semibold uppercase leading-none tracking-[0.08em] transition-colors duration-300 ${
                                         isSelected
-                                            ? "bg-accent text-white"
-                                            : "bg-subtle text-secondary"
+                                            ? "border border-accent-border bg-surface text-accent-ink"
+                                            : "border border-transparent bg-subtle text-secondary"
                                     }`}
                                 >
                                     {item.badge}

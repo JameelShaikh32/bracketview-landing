@@ -8,6 +8,11 @@
     --color-canvas: var(--bg-canvas);
     --color-surface: var(--bg-surface);
     --color-subtle: var(--bg-subtle);
+    --color-raised: var(--bg-raised);
+    --color-tint-orange: var(--bg-tint-orange);
+    --color-tint-gray: var(--bg-tint-gray);
+    --color-inverse: var(--bg-inverse);
+    --color-inverse-text: var(--text-inverse);
 
     /* Typography */
     --color-primary: var(--text-primary);
@@ -24,6 +29,10 @@
     --color-accent-active: var(--accent-active);
     --color-accent-soft: var(--accent-soft);
     --color-accent-border: var(--accent-border);
+    /* accent-ink: small orange text; accent-solid + on-accent: filled buttons */
+    --color-accent-ink: var(--accent-ink);
+    --color-accent-solid: var(--accent-solid);
+    --color-on-accent: var(--on-accent);
 
     /* JSON Syntax */
     --color-syntax-key: var(--syntax-key);
@@ -35,6 +44,44 @@
     --font-display: var(--font-anybody), system-ui, -apple-system, sans-serif;
     --font-sans: var(--font-commissioner), system-ui, -apple-system, sans-serif;
     --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+    /* Fluid type scale (values live in styles/tokens.css) */
+    --text-hero: var(--fs-hero);
+    --text-hero--line-height: var(--lh-hero);
+    --text-hero--letter-spacing: var(--ls-hero);
+    --text-hero--font-weight: 700;
+    --text-title: var(--fs-title);
+    --text-title--line-height: var(--lh-title);
+    --text-title--letter-spacing: var(--ls-title);
+    --text-title--font-weight: 600;
+    --text-h2: var(--fs-h2);
+    --text-h2--line-height: var(--lh-h2);
+    --text-h2--letter-spacing: var(--ls-h2);
+    --text-h2--font-weight: 600;
+    --text-h3: var(--fs-h3);
+    --text-h3--line-height: var(--lh-h3);
+    --text-h3--letter-spacing: var(--ls-h3);
+    --text-h3--font-weight: 600;
+    --text-lead: var(--fs-lead);
+    --text-lead--line-height: var(--lh-lead);
+    --text-overline: var(--fs-overline);
+    --text-overline--line-height: 1.5;
+    --text-overline--letter-spacing: var(--ls-overline);
+    --text-overline--font-weight: 700;
+    --text-btn: var(--fs-button);
+    --text-btn--line-height: var(--lh-button);
+    --text-btn--font-weight: 600;
+
+    /* Shape, elevation */
+    --radius-card: var(--r-card);
+    --radius-inner: var(--r-inner);
+    --shadow-subtle: var(--sh-subtle);
+    --shadow-lift: var(--sh-lift);
+    --shadow-glow: var(--sh-glow);
+
+    /* Motion easings available as ease-out-soft / ease-arrive utilities */
+    --ease-out-soft: var(--e-out);
+    --ease-arrive: var(--e-arrive);
 }
 
 @layer base {
@@ -49,28 +96,128 @@
         background-color: var(--bg-canvas);
         color: var(--text-primary);
         font-family: var(--font-sans);
+        font-size: var(--fs-body);
+        line-height: var(--lh-body);
         overflow-x: clip;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
 
+    /* ebrandz heading defaults: tight leading, strong negative tracking */
     h1,
     h2,
     h3,
     h4 {
         font-family: var(--font-display);
-        letter-spacing: -0.025em;
+        line-height: var(--lh-h2);
+        letter-spacing: var(--ls-h2);
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
     }
 
     ::selection {
         background-color: var(--accent-soft);
-        color: var(--accent-primary);
+        color: var(--accent-ink);
     }
 
     :focus-visible {
         outline: 2px solid var(--accent-primary);
-        outline-offset: 2px;
+        outline-offset: 3px;
     }
+}
+
+/* ---------- Shared page rhythm ---------- */
+
+/* In the components layer so Tailwind utilities (e.g. max-w-4xl) can override */
+@layer components {
+    .page-container {
+        width: 100%;
+        max-width: var(--container);
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+    }
+
+    .section-y {
+        padding-block: var(--section-y);
+    }
+}
+
+/* ---------- CSS-only hover effects (no JS library) ---------- */
+
+/* Animated link underline: grows from the left on hover/focus */
+.link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    padding-bottom: 2px;
+    transition: background-size var(--dur-fast) var(--e-out),
+        color var(--dur-fast) var(--e-out);
+}
+
+.link-underline:hover,
+.link-underline:focus-visible {
+    background-size: 100% 1px;
+}
+
+/* Soft image zoom: wrap the image in `.img-zoom`, it scales inside the frame */
+.img-zoom {
+    overflow: hidden;
+}
+
+.img-zoom > img,
+.img-zoom > picture img,
+.img-zoom > svg {
+    transition: transform var(--dur-slow) var(--e-out);
+}
+
+.img-zoom:hover > img,
+.img-zoom:hover > picture img,
+.img-zoom:hover > svg {
+    transform: scale(1.04);
+}
+
+/* Orange fill sweep for outline buttons (hover/active lift lives in Motion) */
+.btn-sweep {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.btn-sweep::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent-solid);
+    transform: translateX(-101%);
+    transition: transform var(--dur-base) var(--e-arrive);
+}
+
+.btn-sweep:hover::before,
+.btn-sweep:focus-visible::before {
+    transform: translateX(0);
+}
+
+.btn-sweep:hover,
+.btn-sweep:focus-visible {
+    color: var(--on-accent);
+    border-color: var(--accent-solid);
+}
+
+/* Orange arrow nudge used inside links and buttons */
+.arrow-nudge {
+    display: inline-block;
+    transition: transform var(--dur-fast) var(--e-out);
+}
+
+a:hover > .arrow-nudge,
+button:hover > .arrow-nudge,
+.group:hover .arrow-nudge {
+    transform: translate(3px, -3px);
 }
 
 /* Marquee animation for trust strip */

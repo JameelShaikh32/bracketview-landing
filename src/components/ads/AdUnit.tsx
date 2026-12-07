@@ -52,12 +52,12 @@ export default function AdUnit({ slot, className = "" }: AdUnitProps) {
             className={`mx-auto w-full max-w-4xl ${className}`.trim()}
             aria-label="Advertisement"
         >
-            <div className="rounded-xl border border-border-subtle bg-subtle p-3">
+            <div className="rounded-card border border-border-subtle bg-subtle p-3">
                 <p className="mb-2 text-center font-mono text-[11px] uppercase tracking-wider text-secondary">
                     Sponsored ·{" "}
                     <Link
                         href="/privacy"
-                        className="underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent"
+                        className="underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent-ink"
                     >
                         The app workspace stays ad-free
                     </Link>

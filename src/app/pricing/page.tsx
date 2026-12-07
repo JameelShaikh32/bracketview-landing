@@ -53,7 +53,7 @@ const MATRIX_ROWS = [
 function MatrixCell({ value }: { value: boolean | string }) {
     if (value === true) {
         return (
-            <span className="font-mono text-xs font-medium text-accent">
+            <span className="font-mono text-xs font-medium text-accent-ink">
                 ✓ <span className="sr-only">Included</span>
             </span>
         );
@@ -72,7 +72,7 @@ export default function PricingPage() {
     const schemas = [buildProductSchema(), buildFaqPageSchema(pricingFaqs)];
 
     return (
-        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+        <main className="page-container pb-24 pt-12 lg:pb-28 lg:pt-16">
             <JsonLd data={schemas} />
 
             <section className="border-b border-border-subtle pb-12">
@@ -88,7 +88,7 @@ export default function PricingPage() {
                     <Card padding="md" className="flex items-start gap-3">
                         <LockIcon
                             size={18}
-                            className="mt-0.5 shrink-0 text-accent"
+                            className="mt-0.5 shrink-0 text-accent-ink"
                         />
                         <div>
                             <p className="font-display text-sm font-semibold text-primary">
@@ -103,7 +103,7 @@ export default function PricingPage() {
                     <Card padding="md" className="flex items-start gap-3">
                         <ShieldCheck
                             size={18}
-                            className="mt-0.5 shrink-0 text-accent"
+                            className="mt-0.5 shrink-0 text-accent-ink"
                         />
                         <div>
                             <p className="font-display text-sm font-semibold text-primary">
@@ -138,22 +138,22 @@ export default function PricingPage() {
                     <Eyebrow number="01" label="Feature comparison" />
                     <h2
                         id="pricing-matrix-heading"
-                        className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                        className="mt-2 font-display text-title text-primary"
                     >
-                        Free vs <span className="italic font-medium text-accent">Pro.</span>
+                        Free vs <span className="font-medium text-accent-ink">Pro.</span>
                     </h2>
 
-                    <div className="mt-8 overflow-x-auto rounded-xl border border-border-subtle bg-surface">
+                    <div className="mt-8 overflow-x-auto rounded-card border border-border-subtle bg-surface">
                         <table className="w-full min-w-120 border-collapse text-left text-sm">
                             <thead>
                                 <tr className="border-b border-border-subtle bg-subtle">
-                                    <th className="px-5 py-3.5 font-mono text-xs uppercase tracking-wider text-secondary">
+                                    <th className="px-5 py-3.5 text-overline uppercase text-secondary">
                                         Capability
                                     </th>
                                     <th className="px-5 py-3.5 font-display text-sm font-semibold text-primary">
                                         Free
                                     </th>
-                                    <th className="bg-accent-soft px-5 py-3.5 font-display text-sm font-semibold text-accent">
+                                    <th className="bg-accent-soft px-5 py-3.5 font-display text-sm font-semibold text-accent-ink">
                                         Pro
                                     </th>
                                 </tr>
@@ -192,7 +192,7 @@ export default function PricingPage() {
                     <Eyebrow number="02" label="Security & privacy" />
                     <h2
                         id="pricing-security-heading"
-                        className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                        className="mt-2 font-display text-title text-primary"
                     >
                         Built for sensitive API work
                     </h2>
@@ -206,10 +206,10 @@ export default function PricingPage() {
                         ].map((item) => (
                             <li
                                 key={item}
-                                className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface p-4 text-sm text-secondary"
+                                className="flex items-start gap-3 rounded-card border border-border-subtle bg-surface p-4 text-sm text-secondary"
                             >
                                 <Check
-                                    className="mt-0.5 size-4 shrink-0 text-accent"
+                                    className="mt-0.5 size-4 shrink-0 text-accent-ink"
                                     aria-hidden="true"
                                 />
                                 <span>{item}</span>
@@ -225,7 +225,7 @@ export default function PricingPage() {
                     <Eyebrow number="03" label="Pricing FAQ" />
                     <h2
                         id="pricing-faq-heading"
-                        className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                        className="mt-2 font-display text-title text-primary"
                     >
                         Common billing questions
                     </h2>

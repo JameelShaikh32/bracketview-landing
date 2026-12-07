@@ -39,7 +39,7 @@ const ABOUT_HIGHLIGHTS = [
 
 export default function AboutPage() {
     return (
-        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+        <main className="page-container pb-24 pt-12 lg:pb-28 lg:pt-16">
             <section className="border-b border-border-subtle pb-12">
                 <SectionHeading
                     as="h1"
@@ -81,7 +81,7 @@ export default function AboutPage() {
                                     href={APP_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="font-mono text-primary underline decoration-border-strong underline-offset-2 hover:text-accent"
+                                    className="font-mono text-primary underline decoration-border-strong underline-offset-2 hover:text-accent-ink"
                                 >
                                     app.bracketview.in
                                 </a>
@@ -104,7 +104,7 @@ export default function AboutPage() {
                 <Reveal>
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                         {ABOUT_HIGHLIGHTS.map((item) => (
-                            <Card key={item.title} padding="md">
+                            <Card key={item.title} padding="md" hoverable>
                                 <h3 className="font-display text-lg font-semibold text-primary">
                                     {item.title}
                                 </h3>
@@ -120,7 +120,7 @@ export default function AboutPage() {
                     <section
                         itemScope
                         itemType="https://schema.org/Person"
-                        className="rounded-xl border border-border-subtle bg-surface p-6 sm:p-10"
+                        className="rounded-card border border-border-subtle bg-surface p-6 sm:p-10"
                     >
                         <Eyebrow number="02" label="Founder" />
                         <h2 className="mt-2 font-display text-2xl font-semibold text-primary">
@@ -160,7 +160,7 @@ export default function AboutPage() {
                                     href="https://www.linkedin.com/in/dev-jameel"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="font-mono text-xs text-primary underline decoration-border-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                                    className="font-mono text-xs text-primary underline decoration-border-strong underline-offset-4 hover:text-accent-ink hover:decoration-accent"
                                 >
                                     LinkedIn ↗
                                 </a>
@@ -169,7 +169,7 @@ export default function AboutPage() {
                                     href="https://medium.com/@dev-jameel"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="font-mono text-xs text-primary underline decoration-border-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                                    className="font-mono text-xs text-primary underline decoration-border-strong underline-offset-4 hover:text-accent-ink hover:decoration-accent"
                                 >
                                     Medium ↗
                                 </a>
@@ -188,14 +188,14 @@ export default function AboutPage() {
                             Visit our{" "}
                             <Link
                                 href="/contact"
-                                className="text-primary underline decoration-border-strong underline-offset-2 hover:text-accent"
+                                className="text-primary underline decoration-border-strong underline-offset-2 hover:text-accent-ink"
                             >
                                 contact page
                             </Link>{" "}
                             or read the{" "}
                             <Link
                                 href="/privacy"
-                                className="text-primary underline decoration-border-strong underline-offset-2 hover:text-accent"
+                                className="text-primary underline decoration-border-strong underline-offset-2 hover:text-accent-ink"
                             >
                                 privacy policy
                             </Link>

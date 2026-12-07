@@ -2,7 +2,7 @@ import { featuredOnLinks } from "@/app/data/constant";
 import Image from "next/image";
 
 const imageClassName =
-    "h-7 w-auto max-w-[140px] object-contain grayscale opacity-65 transition duration-200 group-hover:grayscale-0 group-hover:opacity-100 sm:h-8";
+    "h-7 w-auto max-w-[140px] object-contain grayscale opacity-65 transition duration-300 group-hover:grayscale-0 group-hover:opacity-100 sm:h-8";
 
 function BadgeRow({ ariaHidden = false }: { ariaHidden?: boolean }) {
     return (
@@ -66,8 +66,8 @@ export default function Marquee() {
             aria-label="Featured on"
             className="border-y border-border-subtle bg-surface/60 py-7"
         >
-            <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-                <p className="mb-5 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-secondary">
+            <div className="page-container">
+                <p className="mb-5 text-center text-overline uppercase text-secondary">
                     Featured on
                 </p>
                 <div className="relative overflow-hidden mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">

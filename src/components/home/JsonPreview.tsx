@@ -25,7 +25,7 @@ function TreePanel() {
     return (
         <div className="space-y-1 font-mono text-xs leading-6 sm:text-[13px]">
             <div className="flex items-center gap-1.5">
-                <span className="text-accent" aria-hidden="true">▾</span>
+                <span className="text-accent-ink" aria-hidden="true">▾</span>
                 <span className="font-medium text-primary">root</span>
                 <span className="rounded bg-subtle px-1.5 py-0.5 text-[10px] text-secondary">
                     {"{5}"}
@@ -43,7 +43,7 @@ function TreePanel() {
                     <span className="text-syntax-string">&quot;browser-first&quot;</span>
                 </div>
                 <div>
-                    <span className="text-accent" aria-hidden="true">▾ </span>
+                    <span className="text-accent-ink" aria-hidden="true">▾ </span>
                     <span className="text-syntax-key">views</span>
                     <span className="ml-1.5 rounded bg-subtle px-1.5 py-0.5 text-[10px] text-secondary">
                         [5]
@@ -65,7 +65,7 @@ function TreePanel() {
                     <span className="text-syntax-number">9</span>
                 </div>
                 <div>
-                    <span className="text-accent" aria-hidden="true">▾ </span>
+                    <span className="text-accent-ink" aria-hidden="true">▾ </span>
                     <span className="text-syntax-key">metrics</span>
                     <span className="ml-1.5 rounded bg-subtle px-1.5 py-0.5 text-[10px] text-secondary">
                         {"{3}"}
@@ -100,7 +100,7 @@ function GraphPanel() {
                 {/* Root Node */}
                 <div className="rounded-lg border border-accent-border bg-accent-soft/50 p-3 font-mono text-xs">
                     <div className="mb-2 flex items-center justify-between border-b border-accent-border/60 pb-1.5">
-                        <span className="font-semibold text-accent">root</span>
+                        <span className="font-semibold text-accent-ink">root</span>
                         <span className="text-[10px] text-secondary">object</span>
                     </div>
                     <div className="space-y-1 text-[11px]">
@@ -185,7 +185,7 @@ function NodePanel() {
             <div className="rounded-lg border border-border-subtle bg-subtle p-3.5 font-mono text-xs">
                 <div className="flex items-center justify-between border-b border-border-subtle pb-2">
                     <span className="font-semibold text-primary">$</span>
-                    <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] text-accent">
+                    <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] text-accent-ink">
                         5 fields
                     </span>
                 </div>
@@ -208,7 +208,7 @@ function NodePanel() {
                     </div>
                     <div className="flex justify-between gap-2">
                         <dt className="text-syntax-key">metrics</dt>
-                        <dd className="text-accent">{"{3}"} →</dd>
+                        <dd className="text-accent-ink">{"{3}"} →</dd>
                     </div>
                 </dl>
             </div>
@@ -216,7 +216,7 @@ function NodePanel() {
             <div className="rounded-lg border border-accent-border bg-accent-soft/40 p-3.5 font-mono text-xs">
                 <div className="flex items-center justify-between border-b border-accent-border/60 pb-2">
                     <span className="font-semibold text-primary">$.metrics</span>
-                    <span className="rounded-full border border-accent-border bg-surface px-2 py-0.5 text-[10px] text-accent">
+                    <span className="rounded-full border border-accent-border bg-surface px-2 py-0.5 text-[10px] text-accent-ink">
                         3 fields
                     </span>
                 </div>
@@ -410,7 +410,7 @@ function JqPanel() {
     return (
         <div className="flex h-full flex-col justify-between gap-3 font-mono text-xs">
             <div className="flex items-center gap-2 rounded-lg border border-accent-border bg-accent-soft/50 px-3 py-2">
-                <span className="font-semibold text-accent">jq</span>
+                <span className="font-semibold text-accent-ink">jq</span>
                 <span className="text-primary">
                     .views | map(ascii_upcase)
                 </span>
@@ -542,7 +542,7 @@ export default function JsonPreview() {
                                 onKeyDown={(e) => handleKeyDown(e, index)}
                                 className={`relative rounded-md border px-2 py-1 transition-colors cursor-pointer ${
                                     isSelected
-                                        ? "border-transparent font-medium text-accent"
+                                        ? "border-transparent font-medium text-accent-ink"
                                         : "border-transparent text-secondary hover:text-primary"
                                 }`}
                             >
@@ -615,7 +615,7 @@ export default function JsonPreview() {
             {/* Status Bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle bg-subtle px-4 py-2 font-mono text-[11px] text-secondary">
                 <span>{activeTab.status}</span>
-                <span className="text-accent">Valid JSON</span>
+                <span className="text-accent-ink">Valid JSON</span>
             </div>
         </div>
     );

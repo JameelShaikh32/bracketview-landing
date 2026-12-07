@@ -1,9 +1,24 @@
 "use client";
 
-import { motion } from "motion/react";
-import type { ReactNode } from "react";
+/**
+ * Scroll reveals.
+ *
+ * Animation ownership:
+ *  - GSAP + ScrollTrigger: the entrance (fade + rise) of Reveal / StaggerGrid
+ *    wrappers. Runs only when prefers-reduced-motion is "no-preference";
+ *    otherwise content is simply visible.
+ *  - Motion: the optional hover lift of a StaggerItem, applied to an INNER
+ *    element so it never competes with GSAP's transform on the wrapper.
+ *
+ * The public API (Reveal, StaggerGrid, StaggerItem) is unchanged, so pages
+ * did not need to change when this moved from Motion to GSAP.
+ */
 
-const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+import { EASE_OUT, MOTION_OK, gsap, useGSAP } from "@/lib/gsap";
+import { motion } from "motion/react";
+import { useRef, type ReactNode } from "react";
+
+const RISE = 28;
 
 type RevealProps = {
     children: ReactNode;
@@ -16,20 +31,37 @@ export default function Reveal({
     className = "",
     delayMs = 0,
 }: RevealProps) {
+    const ref = useRef<HTMLDivElement>(null);
+
+    useGSAP(
+        () => {
+            const el = ref.current;
+            if (!el) return;
+            const mm = gsap.matchMedia();
+            mm.add(MOTION_OK, () => {
+                gsap.from(el, {
+                    autoAlpha: 0,
+                    y: RISE,
+                    duration: 0.8,
+                    delay: delayMs / 1000,
+                    ease: EASE_OUT,
+                    clearProps: "transform,opacity,visibility",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 90%",
+                        once: true,
+                    },
+                });
+            });
+            return () => mm.revert();
+        },
+        { scope: ref },
+    );
+
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{
-                duration: 0.52,
-                delay: delayMs / 1000,
-                ease: EDITORIAL_EASE,
-            }}
-            className={className}
-        >
+        <div ref={ref} data-gsap="reveal" className={className}>
             {children}
-        </motion.div>
+        </div>
     );
 }
 
@@ -40,23 +72,39 @@ export function StaggerGrid({
     children: ReactNode;
     className?: string;
 }) {
-    return (
-        <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.08 }}
-            variants={{
-                hidden: {},
-                visible: {
-                    transition: {
-                        staggerChildren: 0.06,
+    const ref = useRef<HTMLDivElement>(null);
+
+    useGSAP(
+        () => {
+            const el = ref.current;
+            if (!el) return;
+            const items = el.querySelectorAll("[data-gsap-item]");
+            if (!items.length) return;
+            const mm = gsap.matchMedia();
+            mm.add(MOTION_OK, () => {
+                gsap.from(items, {
+                    autoAlpha: 0,
+                    y: RISE,
+                    duration: 0.7,
+                    stagger: 0.08,
+                    ease: EASE_OUT,
+                    clearProps: "transform,opacity,visibility",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 88%",
+                        once: true,
                     },
-                },
-            }}
-            className={className}
-        >
+                });
+            });
+            return () => mm.revert();
+        },
+        { scope: ref },
+    );
+
+    return (
+        <div ref={ref} data-gsap="stagger" className={className}>
             {children}
-        </motion.div>
+        </div>
     );
 }
 
@@ -70,30 +118,18 @@ export function StaggerItem({
     hoverLift?: boolean;
 }) {
     return (
-        <motion.div
-            variants={{
-                hidden: { opacity: 0, y: 16 },
-                visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.45, ease: EDITORIAL_EASE },
-                },
-            }}
-            whileHover={
-                hoverLift
-                    ? {
-                          y: -3,
-                          transition: {
-                              type: "spring",
-                              stiffness: 420,
-                              damping: 28,
-                          },
-                      }
-                    : undefined
-            }
-            className={className}
-        >
-            {children}
-        </motion.div>
+        <div data-gsap-item className={className}>
+            {hoverLift ? (
+                <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 28 }}
+                    className="h-full"
+                >
+                    {children}
+                </motion.div>
+            ) : (
+                children
+            )}
+        </div>
     );
 }

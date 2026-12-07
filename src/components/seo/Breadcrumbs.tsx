@@ -41,7 +41,7 @@ export default function Breadcrumbs({
                             ) : (
                                 <Link
                                     href={item.path}
-                                    className="transition-colors hover:text-accent"
+                                    className="transition-colors hover:text-accent-ink"
                                 >
                                     {item.name}
                                 </Link>

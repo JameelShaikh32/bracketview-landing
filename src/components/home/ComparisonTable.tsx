@@ -10,7 +10,7 @@ function renderCellValue(value: string) {
     const normalized = value.trim().toLowerCase();
     if (normalized === "yes") {
         return (
-            <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-accent">
+            <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-accent-ink">
                 <span aria-hidden="true">✓</span>
                 <span className="sr-only">Yes</span>
             </span>
@@ -27,7 +27,7 @@ function renderCellValue(value: string) {
         const detail = value.slice(4);
         return (
             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-primary">
-                <span className="text-accent" aria-hidden="true">
+                <span className="text-accent-ink" aria-hidden="true">
                     ✓
                 </span>
                 <span>{detail}</span>
@@ -43,14 +43,14 @@ export default function ComparisonTable({
     caption = HOMEPAGE_LEARN_COMPARISON.caption,
 }: ComparisonTableProps) {
     return (
-        <div className="overflow-x-auto rounded-xl border border-border-subtle bg-surface">
+        <div className="overflow-x-auto rounded-card border border-border-subtle bg-surface">
             <table className="w-full min-w-160 border-collapse text-left text-sm">
                 {caption ? <caption className="sr-only">{caption}</caption> : null}
                 <thead>
                     <tr className="border-b border-border-subtle bg-subtle">
                         <th
                             scope="col"
-                            className="sticky left-0 z-10 border-r border-border-subtle bg-subtle px-4 py-3.5 font-mono text-xs font-medium uppercase tracking-wider text-secondary sm:px-5"
+                            className="sticky left-0 z-10 border-r border-border-subtle bg-subtle px-4 py-3.5 text-overline uppercase text-secondary sm:px-5"
                         >
                             Capability
                         </th>
@@ -60,7 +60,7 @@ export default function ComparisonTable({
                                 scope="col"
                                 className={`px-4 py-3.5 font-display text-sm font-semibold sm:px-5 ${
                                     idx === 0
-                                        ? "bg-accent-soft text-accent"
+                                        ? "bg-accent-soft text-accent-ink"
                                         : "text-primary"
                                 }`}
                             >

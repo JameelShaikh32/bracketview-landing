@@ -13,18 +13,18 @@ export default function LegalDocument({
     const updatedDate = lastUpdated ?? "2026-06-10";
 
     return (
-        <main className="mx-auto max-w-4xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+        <main className="page-container max-w-4xl pb-24 pt-12 lg:pb-28 lg:pt-16">
             <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-accent"
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-accent-ink"
             >
                 <span aria-hidden="true">←</span>
                 <span>Back to home</span>
             </Link>
 
-            <article className="mt-8 rounded-xl border border-border-subtle bg-surface p-6 sm:p-10 lg:p-12">
+            <article className="mt-8 rounded-card border border-border-subtle bg-surface p-6 sm:p-10 lg:p-12">
                 <Eyebrow label="Legal" />
-                <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
+                <h1 className="mt-3 font-display text-title text-primary">
                     {title}
                 </h1>
                 <p className="mt-4 text-base leading-relaxed text-secondary">
@@ -44,7 +44,7 @@ export default function LegalDocument({
                 <div className="mt-10 space-y-10 border-t border-border-subtle pt-10">
                     {sections.map((section, idx) => (
                         <section key={section.title}>
-                            <p className="font-mono text-xs text-accent">
+                            <p className="font-mono text-xs text-accent-ink">
                                 {String(idx + 1).padStart(2, "0")}
                             </p>
                             <h2 className="mt-1 font-display text-xl font-semibold text-primary">
@@ -72,7 +72,7 @@ export default function LegalDocument({
                         {contactLine}{" "}
                         <a
                             href={`mailto:${supportEmail}`}
-                            className="font-mono text-primary underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent"
+                            className="font-mono text-primary underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent-ink"
                         >
                             {supportEmail}
                         </a>

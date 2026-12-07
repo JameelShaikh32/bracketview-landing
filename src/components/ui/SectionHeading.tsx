@@ -13,6 +13,14 @@ type SectionHeadingProps = {
     className?: string;
 };
 
+// ebrandz hierarchy: hero (home h1 only) > h2 (section / inner-page h1) > h3 (card),
+// fluid via tokens.
+const headingSize = {
+    h1: "text-h2",
+    h2: "text-h2",
+    h3: "text-h3",
+} as const;
+
 export default function SectionHeading({
     eyebrowNumber,
     eyebrowLabel,
@@ -28,36 +36,28 @@ export default function SectionHeading({
     const HeadingTag = as;
     const alignClasses =
         align === "center" ? "mx-auto text-center items-center" : "text-left";
-    const headingSize =
-        as === "h1"
-            ? "text-[clamp(2.5rem,4.25vw,4.25rem)] leading-[1.03]"
-            : as === "h2"
-              ? "text-[clamp(2rem,3.35vw,2.875rem)] leading-[1.08]"
-              : "text-[1.25rem] sm:text-[1.3125rem] leading-[1.25]";
 
     return (
-        <div className={`flex flex-col gap-3 ${alignClasses} ${className}`.trim()}>
+        <div className={`flex flex-col gap-4 ${alignClasses} ${className}`.trim()}>
             {eyebrowLabel ? (
                 <Eyebrow number={eyebrowNumber} label={eyebrowLabel} />
             ) : null}
             <HeadingTag
                 id={id}
-                className={`font-display font-semibold tracking-[-0.03em] text-primary ${headingSize}`}
+                className={`font-display text-primary ${headingSize[as]}`}
             >
                 {title}
                 {accentWord ? (
                     <>
                         {" "}
-                        <span className="italic font-medium text-accent">
-                            {accentWord}
-                        </span>
+                        <span className="text-accent-ink">{accentWord}</span>
                     </>
                 ) : null}
                 {afterAccent ? <> {afterAccent}</> : null}
             </HeadingTag>
             {description ? (
                 <p
-                    className={`max-w-2xl text-[1.0625rem] leading-relaxed text-secondary sm:text-[1.125rem] ${
+                    className={`max-w-2xl text-lead text-secondary ${
                         align === "center" ? "mx-auto" : ""
                     }`}
                 >

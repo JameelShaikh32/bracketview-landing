@@ -58,7 +58,7 @@ export default function DownloadsPage() {
     );
 
     return (
-        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+        <main className="page-container pb-24 pt-12 lg:pb-28 lg:pt-16">
             <JsonLd data={schema} />
 
             <section className="border-b border-border-subtle pb-12">
@@ -106,14 +106,14 @@ export default function DownloadsPage() {
                 />
                 <h2
                     id="installers-heading"
-                    className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                    className="mt-2 font-display text-title text-primary"
                 >
                     Direct installers
                 </h2>
 
                 <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
                     {LATEST_RELEASE.platforms.map((platform) => (
-                        <Card key={platform.id} padding="lg">
+                        <Card key={platform.id} padding="lg" hoverable>
                             <h3 className="font-display text-xl font-semibold text-primary">
                                 {platform.heading}
                             </h3>
@@ -164,7 +164,7 @@ export default function DownloadsPage() {
                     <Eyebrow number="02" label="Offline capabilities" />
                     <h2
                         id="desktop-included-heading"
-                        className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                        className="mt-2 font-display text-title text-primary"
                     >
                         What runs locally on desktop
                     </h2>
@@ -172,10 +172,10 @@ export default function DownloadsPage() {
                         {DESKTOP_FEATURES.map((item) => (
                             <li
                                 key={item}
-                                className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface p-4 text-sm text-secondary"
+                                className="flex items-start gap-3 rounded-card border border-border-subtle bg-surface p-4 text-sm text-secondary"
                             >
                                 <Check
-                                    className="mt-0.5 size-4 shrink-0 text-accent"
+                                    className="mt-0.5 size-4 shrink-0 text-accent-ink"
                                     aria-hidden="true"
                                 />
                                 <span>{item}</span>

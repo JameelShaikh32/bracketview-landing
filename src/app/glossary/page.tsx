@@ -29,7 +29,7 @@ export default function GlossaryPage() {
     ];
 
     return (
-        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+        <main className="page-container pb-24 pt-12 lg:pb-28 lg:pt-16">
             <JsonLd data={schemas} />
 
             <section className="border-b border-border-subtle pb-10">
@@ -66,7 +66,7 @@ export default function GlossaryPage() {
                             className="scroll-mt-24"
                         >
                             <div id={term.slug}>
-                                <p className="font-mono text-xs text-accent">
+                                <p className="font-mono text-xs text-accent-ink">
                                     {String(idx + 1).padStart(2, "0")}
                                 </p>
                                 <h2 className="mt-1 font-display text-xl font-semibold text-primary sm:text-2xl">
@@ -79,7 +79,7 @@ export default function GlossaryPage() {
                                     {term.relatedLink ? (
                                         <Link
                                             href={term.relatedLink.href}
-                                            className="font-mono text-xs text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                                            className="font-mono text-xs text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent"
                                         >
                                             {term.relatedLink.label} ↗
                                         </Link>
@@ -87,7 +87,7 @@ export default function GlossaryPage() {
                                     {term.relatedBlogLink ? (
                                         <Link
                                             href={term.relatedBlogLink.href}
-                                            className="font-mono text-xs text-secondary underline decoration-border-subtle underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                                            className="font-mono text-xs text-secondary underline decoration-border-subtle underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent"
                                         >
                                             {term.relatedBlogLink.label} ↗
                                         </Link>

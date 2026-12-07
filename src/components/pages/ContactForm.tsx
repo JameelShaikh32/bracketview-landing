@@ -69,8 +69,8 @@ export default function ContactForm() {
 
     if (formState === "success") {
         return (
-            <div className="flex min-h-95 flex-col items-center justify-center rounded-xl border border-border-subtle bg-surface p-8 text-center sm:p-12">
-                <div className="inline-flex size-12 items-center justify-center rounded-full border border-accent-border bg-accent-soft text-accent">
+            <div className="flex min-h-95 flex-col items-center justify-center rounded-card border border-border-subtle bg-surface p-8 text-center sm:p-12">
+                <div className="inline-flex size-12 items-center justify-center rounded-full border border-accent-border bg-accent-soft text-accent-ink">
                     <CheckCircle2 className="size-6" aria-hidden="true" />
                 </div>
                 <h2 className="mt-5 font-display text-2xl font-semibold text-primary">
@@ -99,7 +99,7 @@ export default function ContactForm() {
     return (
         <form
             onSubmit={handleSubmit}
-            className="rounded-xl border border-border-subtle bg-surface p-6 sm:p-8"
+            className="rounded-card border border-border-subtle bg-surface p-6 sm:p-8"
         >
             <h2 className="font-display text-2xl font-semibold text-primary">
                 Send us a message
@@ -113,7 +113,7 @@ export default function ContactForm() {
                 <div>
                     <label
                         htmlFor="contact-name"
-                        className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-secondary"
+                        className="mb-1.5 block text-overline uppercase text-secondary"
                     >
                         Full name
                     </label>
@@ -132,7 +132,7 @@ export default function ContactForm() {
                 <div>
                     <label
                         htmlFor="contact-email"
-                        className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-secondary"
+                        className="mb-1.5 block text-overline uppercase text-secondary"
                     >
                         Email address
                     </label>
@@ -151,7 +151,7 @@ export default function ContactForm() {
                 <div className="sm:col-span-2">
                     <label
                         htmlFor="contact-subject"
-                        className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-secondary"
+                        className="mb-1.5 block text-overline uppercase text-secondary"
                     >
                         Subject
                     </label>
@@ -177,7 +177,7 @@ export default function ContactForm() {
                 <div className="sm:col-span-2">
                     <label
                         htmlFor="contact-message"
-                        className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-secondary"
+                        className="mb-1.5 block text-overline uppercase text-secondary"
                     >
                         Message
                     </label>
@@ -208,7 +208,7 @@ export default function ContactForm() {
             {formState === "error" && errorMessage ? (
                 <p
                     role="alert"
-                    className="mt-4 rounded-lg border border-accent-border bg-accent-soft px-4 py-3 text-sm text-accent"
+                    className="mt-4 rounded-lg border border-accent-border bg-accent-soft px-4 py-3 text-sm text-accent-ink"
                 >
                     {errorMessage}
                 </p>
@@ -219,7 +219,7 @@ export default function ContactForm() {
                     Prefer email? Write to{" "}
                     <a
                         href={`mailto:${supportEmail}`}
-                        className="font-mono text-primary underline decoration-border-strong underline-offset-2 hover:text-accent"
+                        className="font-mono text-primary underline decoration-border-strong underline-offset-2 hover:text-accent-ink"
                     >
                         {supportEmail}
                     </a>

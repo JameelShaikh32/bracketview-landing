@@ -6,9 +6,9 @@ export default function NotFound() {
     return (
         <main className="mx-auto flex max-w-3xl flex-col items-start px-4 py-28 sm:px-6 lg:px-8">
             <Eyebrow number="404" label="Page not found" />
-            <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-primary sm:text-5xl">
+            <h1 className="mt-4 font-display text-h2 text-primary">
                 That path doesn&apos;t{" "}
-                <span className="italic font-medium text-accent">exist.</span>
+                <span className="font-medium text-accent-ink">exist.</span>
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-secondary">
                 The page you requested may have moved or never existed. Head

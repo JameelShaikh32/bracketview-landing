@@ -23,7 +23,7 @@ export default function PricingCard({
         <motion.article
             whileHover={{ y: -4 }}
             transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className={`flex h-full flex-col rounded-xl border p-6 transition-colors duration-200 sm:p-7 ${
+            className={`flex h-full flex-col rounded-card border p-6 transition-colors duration-200 sm:p-7 ${
                 highlighted
                     ? "border-accent-border bg-accent-soft"
                     : "border-border-subtle bg-surface hover:border-border-strong"
@@ -34,7 +34,7 @@ export default function PricingCard({
                     {name}
                 </h3>
                 {saveTag ? (
-                    <span className="rounded-full border border-accent-border bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
+                    <span className="rounded-full border border-accent-border bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-accent-ink">
                         {saveTag}
                     </span>
                 ) : null}
@@ -87,7 +87,7 @@ export default function PricingCard({
                         className="flex items-start gap-2.5 text-sm text-secondary"
                     >
                         <Check
-                            className="mt-0.5 size-4 shrink-0 text-accent"
+                            className="mt-0.5 size-4 shrink-0 text-accent-ink"
                             aria-hidden="true"
                         />
                         <span className="leading-relaxed">{feature}</span>

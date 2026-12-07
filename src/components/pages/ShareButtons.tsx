@@ -26,17 +26,17 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
 
     return (
         <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-border-subtle pt-6">
-            <span className="font-mono text-xs uppercase tracking-wider text-secondary">
+            <span className="text-overline uppercase text-secondary">
                 Share
             </span>
             <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-canvas px-3.5 py-1.5 text-xs font-medium text-primary transition-colors hover:border-accent hover:text-accent cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-canvas px-3.5 py-1.5 text-xs font-medium text-primary transition-colors hover:border-accent hover:text-accent-ink cursor-pointer"
             >
                 {copied ? (
                     <>
-                        <Check className="size-3.5 text-accent" aria-hidden="true" />
+                        <Check className="size-3.5 text-accent-ink" aria-hidden="true" />
                         Copied
                     </>
                 ) : (
@@ -50,7 +50,7 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
                 href={`https://x.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-canvas px-3.5 py-1.5 text-xs font-medium text-primary transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-canvas px-3.5 py-1.5 text-xs font-medium text-primary transition-colors hover:border-accent hover:text-accent-ink"
             >
                 X <span aria-hidden="true">↗</span>
             </a>
@@ -58,7 +58,7 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-canvas px-3.5 py-1.5 text-xs font-medium text-primary transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-1 rounded-full border border-border-subtle bg-canvas px-3.5 py-1.5 text-xs font-medium text-primary transition-colors hover:border-accent hover:text-accent-ink"
             >
                 LinkedIn <span aria-hidden="true">↗</span>
             </a>

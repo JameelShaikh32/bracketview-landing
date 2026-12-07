@@ -46,7 +46,7 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
         .slice(0, 6);
 
     return (
-        <main className="mx-auto max-w-7xl px-4 pb-24 pt-10 sm:px-6 lg:px-8">
+        <main className="page-container pb-24 pt-10 lg:pb-28 lg:pt-16">
             <JsonLd data={schemas} />
 
             <Breadcrumbs items={breadcrumbItems} className="mb-8" />
@@ -54,10 +54,10 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
             {/* Hero */}
             <section className="border-b border-border-subtle pb-12">
                 <Eyebrow label={page.badge} />
-                <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-primary sm:text-5xl">
+                <h1 className="mt-4 max-w-4xl font-display text-h2 text-primary">
                     {page.h1}
                 </h1>
-                <p className="mt-5 max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
+                <p className="mt-5 max-w-2xl text-lead text-secondary">
                     {page.metaDescription}
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -83,7 +83,7 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
 
             {/* Overview + Video */}
             <Reveal className="mt-12">
-                <section className="grid grid-cols-1 gap-8 rounded-xl border border-border-subtle bg-surface p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+                <section className="grid grid-cols-1 gap-8 rounded-card border border-border-subtle bg-surface p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
                     <div className="lg:col-span-6">
                         <Eyebrow number="01" label="Overview" />
                         <p className="mt-4 text-base leading-relaxed text-secondary">
@@ -109,7 +109,7 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
 
                     <div className="lg:col-span-6">
                         {page.demoVideo?.src ? (
-                            <div className="overflow-hidden rounded-xl border border-border-subtle bg-subtle">
+                            <div className="overflow-hidden rounded-card border border-border-subtle bg-subtle">
                                 <video
                                     src={page.demoVideo.src}
                                     poster={page.demoVideo.poster}
@@ -124,15 +124,15 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
                                 />
                             </div>
                         ) : (
-                            <div className="rounded-xl border border-border-subtle bg-subtle p-6 font-mono text-xs leading-6 text-secondary">
-                                <p className="text-accent">
+                            <div className="rounded-card border border-border-subtle bg-subtle p-6 font-mono text-xs leading-6 text-secondary">
+                                <p className="text-accent-ink">
                                     {"// "}
                                     {page.badge}
                                 </p>
                                 <p className="mt-2 text-primary">
                                     Open directly in the ad-free BracketView
                                     workspace at{" "}
-                                    <span className="text-accent">
+                                    <span className="text-accent-ink">
                                         app.bracketview.in
                                     </span>
                                     .
@@ -150,10 +150,10 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
                         <Eyebrow number="02" label="Use cases" />
                         <h2
                             id={`${page.slug}-usecases`}
-                            className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                            className="mt-2 font-display text-title text-primary"
                         >
                             When teams reach for{" "}
-                            <span className="italic font-medium text-accent">
+                            <span className="font-medium text-accent-ink">
                                 {page.badge}.
                             </span>
                         </h2>
@@ -184,14 +184,14 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
                         <Eyebrow label="Examples" />
                         <h2
                             id={`${page.slug}-examples`}
-                            className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                            className="mt-2 font-display text-title text-primary"
                         >
                             Code examples
                         </h2>
                         <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
                             {page.codeExamples.map((example) => (
-                                <Card key={example.title} padding="md">
-                                    <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-secondary">
+                                <Card key={example.title} padding="md" hoverable>
+                                    <h3 className="text-overline uppercase text-secondary">
                                         {example.title}
                                     </h3>
                                     <pre className="mt-3 overflow-x-auto rounded-lg border border-border-subtle bg-subtle p-4 font-mono text-xs leading-6 text-primary">
@@ -210,7 +210,7 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
                     <Eyebrow label="Capabilities" />
                     <h2
                         id={`${page.slug}-features`}
-                        className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                        className="mt-2 font-display text-title text-primary"
                     >
                         Key features
                     </h2>
@@ -218,10 +218,10 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
                         {page.features.map((feature) => (
                             <li
                                 key={feature}
-                                className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface p-4"
+                                className="flex items-start gap-3 rounded-card border border-border-subtle bg-surface p-4"
                             >
                                 <Check
-                                    className="mt-0.5 size-4 shrink-0 text-accent"
+                                    className="mt-0.5 size-4 shrink-0 text-accent-ink"
                                     aria-hidden="true"
                                 />
                                 <span className="text-sm leading-relaxed text-secondary">
@@ -239,7 +239,7 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
                     <Eyebrow label="How to" />
                     <h2
                         id={`${page.slug}-howto`}
-                        className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                        className="mt-2 font-display text-title text-primary"
                     >
                         {page.howToName}
                     </h2>
@@ -250,9 +250,9 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
                         {page.howToSteps.map((step) => (
                             <li
                                 key={step.position}
-                                className="rounded-xl border border-border-subtle bg-surface p-6"
+                                className="rounded-card border border-border-subtle bg-surface p-6"
                             >
-                                <span className="font-mono text-xs font-medium text-accent">
+                                <span className="font-mono text-xs font-medium text-accent-ink">
                                     {String(step.position).padStart(2, "0")}
                                 </span>
                                 <h3 className="mt-2 font-display text-base font-semibold text-primary">
@@ -276,7 +276,7 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
                     <Eyebrow label="FAQ" />
                     <h2
                         id={`${page.slug}-faq`}
-                        className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                        className="mt-2 font-display text-title text-primary"
                     >
                         Frequently asked questions
                     </h2>
@@ -301,7 +301,7 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
                         you use them. Review our{" "}
                         <Link
                             href="/privacy"
-                            className="text-primary underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent"
+                            className="text-primary underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent-ink"
                         >
                             privacy policy
                         </Link>{" "}
@@ -330,14 +330,14 @@ export default function ToolLandingPage({ page }: ToolLandingPageProps) {
                         <Link
                             key={tool.slug}
                             href={`/${tool.slug}`}
-                            className="group flex items-center justify-between rounded-xl border border-border-subtle bg-surface px-5 py-4 transition-colors hover:border-accent-border hover:bg-accent-soft/40"
+                            className="group flex items-center justify-between rounded-card border border-border-subtle bg-surface px-5 py-4 transition-[border-color,box-shadow,background-color] duration-300 hover:border-accent-border hover:bg-accent-soft/40 hover:shadow-glow"
                         >
-                            <span className="font-display text-sm font-semibold text-primary group-hover:text-accent">
+                            <span className="font-display text-sm font-semibold text-primary group-hover:text-accent-ink">
                                 {tool.badge}
                             </span>
                             <span
                                 aria-hidden="true"
-                                className="font-mono text-xs text-muted group-hover:text-accent"
+                                className="font-mono text-xs text-muted group-hover:text-accent-ink"
                             >
                                 ↗
                             </span>

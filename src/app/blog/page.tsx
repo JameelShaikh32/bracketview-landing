@@ -36,7 +36,7 @@ export default function BlogPage() {
     ];
 
     return (
-        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+        <main className="page-container pb-24 pt-12 lg:pb-28 lg:pt-16">
             <JsonLd data={schemas} />
 
             <section className="border-b border-border-subtle pb-12">
@@ -66,7 +66,7 @@ export default function BlogPage() {
                 {blogPosts.map((post) => (
                     <article
                         key={post.slug}
-                        className="group flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 transition-colors hover:border-accent-border"
+                        className="group flex flex-col justify-between rounded-card border border-border-subtle bg-surface p-6 transition-colors hover:border-accent-border"
                     >
                         <div>
                             <div className="flex flex-wrap gap-1.5">
@@ -79,7 +79,7 @@ export default function BlogPage() {
                                     </span>
                                 ))}
                             </div>
-                            <h2 className="mt-4 font-display text-lg font-semibold leading-snug text-primary transition-colors group-hover:text-accent">
+                            <h2 className="mt-4 font-display text-lg font-semibold leading-snug text-primary transition-colors group-hover:text-accent-ink">
                                 <Link href={`/blog/${post.slug}`}>
                                     {post.title}
                                 </Link>

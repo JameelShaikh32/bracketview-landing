@@ -43,9 +43,9 @@ export default function Accordion({
                                 onClick={() =>
                                     setOpenIndex(isOpen ? null : index)
                                 }
-                                className="group flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-accent cursor-pointer"
+                                className="group flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-accent-ink cursor-pointer"
                             >
-                                <span className="font-display text-base font-medium text-primary transition-colors group-hover:text-accent sm:text-lg">
+                                <span className="font-display text-lg font-semibold tracking-[-0.02em] text-primary transition-colors group-hover:text-accent-ink sm:text-xl">
                                     {item.question}
                                 </span>
                                 <motion.span
@@ -58,8 +58,8 @@ export default function Accordion({
                                     }}
                                     className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-border-subtle text-secondary transition-colors ${
                                         isOpen
-                                            ? "border-accent-border bg-accent-soft text-accent"
-                                            : "bg-surface group-hover:border-accent-border group-hover:text-accent"
+                                            ? "border-accent-border bg-accent-soft text-accent-ink"
+                                            : "bg-surface group-hover:border-accent-border group-hover:text-accent-ink"
                                     }`}
                                 >
                                     <Plus className="size-3.5" />
@@ -76,12 +76,12 @@ export default function Accordion({
                                     animate={{ height: "auto", opacity: 1 }}
                                     exit={{ height: 0, opacity: 0 }}
                                     transition={{
-                                        duration: 0.25,
+                                        duration: 0.4,
                                         ease: [0.22, 1, 0.36, 1],
                                     }}
                                     className="overflow-hidden"
                                 >
-                                    <p className="pb-5 pr-10 text-sm leading-relaxed text-secondary sm:text-base">
+                                    <p className="pb-5 pr-10 text-base leading-[1.75] text-secondary">
                                         {item.answer}
                                     </p>
                                 </motion.div>

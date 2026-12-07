@@ -17,7 +17,7 @@ const showcaseTabs: TabItem[] = [
                         types, and counts side by side. Ideal for API responses
                         with deep hierarchies where raw brackets slow you down.
                     </p>
-                    <p className="mt-4 font-mono text-xs text-accent">
+                    <p className="mt-4 font-mono text-xs text-accent-ink">
                         Included in Free · Dual mode supported
                     </p>
                 </div>
@@ -99,7 +99,7 @@ const showcaseTabs: TabItem[] = [
                         columns without exporting to CSV first. Spot missing
                         fields, compare values, and drill into nested cells.
                     </p>
-                    <p className="mt-4 font-mono text-xs text-accent">
+                    <p className="mt-4 font-mono text-xs text-accent-ink">
                         Included in Free · Works on nested arrays
                     </p>
                 </div>
@@ -186,7 +186,7 @@ const showcaseTabs: TabItem[] = [
                         the tree toolbar, and copy exact JSONPath expressions
                         for any nested node in one click.
                     </p>
-                    <p className="mt-4 font-mono text-xs text-accent">
+                    <p className="mt-4 font-mono text-xs text-accent-ink">
                         Search · Path copy · Expand / collapse all
                     </p>
                 </div>
@@ -194,7 +194,7 @@ const showcaseTabs: TabItem[] = [
                     <div className="rounded-xl border border-border-subtle bg-surface p-4 font-mono text-xs leading-6">
                         <div className="mb-3 flex items-center justify-between border-b border-border-subtle pb-2 text-secondary">
                             <span>Search: &quot;token&quot;</span>
-                            <span className="text-accent">2 matches</span>
+                            <span className="text-accent-ink">2 matches</span>
                         </div>
                         <div className="space-y-1">
                             <div>
@@ -245,7 +245,7 @@ const showcaseTabs: TabItem[] = [
                         truncated log payloads — only when you explicitly choose
                         to run AI repair.
                     </p>
-                    <p className="mt-4 font-mono text-xs text-accent">
+                    <p className="mt-4 font-mono text-xs text-accent-ink">
                         Opt-in only · 15 free actions/mo · Unlimited on Pro
                     </p>
                 </div>
@@ -260,7 +260,7 @@ const showcaseTabs: TabItem[] = [
                             </pre>
                         </div>
                         <div className="rounded-xl border border-accent-border bg-accent-soft p-4 font-mono text-xs leading-6">
-                            <p className="mb-2 text-[11px] uppercase tracking-wider text-accent">
+                            <p className="mb-2 text-[11px] uppercase tracking-wider text-accent-ink">
                                 Valid output
                             </p>
                             <pre className="m-0 overflow-x-auto text-primary">

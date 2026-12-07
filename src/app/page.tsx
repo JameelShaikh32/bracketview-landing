@@ -5,6 +5,8 @@ import CoreBenefitsGrid from "@/components/home/CoreBenefitsGrid";
 import FiveViewsShowcase from "@/components/home/FiveViewsShowcase";
 import HomepageViewTracker from "@/components/home/HomepageViewTracker";
 import JsonPreview from "@/components/home/JsonPreview";
+import HeroIntro from "@/components/motion/HeroIntro";
+import Parallax from "@/components/motion/Parallax";
 import PricingCard from "@/components/home/PricingCard";
 import JsonLd from "@/components/seo/JsonLd";
 import Accordion from "@/components/ui/Accordion";
@@ -131,55 +133,85 @@ export default function HomePage() {
             <HomepageViewTracker />
             <JsonLd data={schemas} />
 
-            {/* 2. Hero */}
-            <section className="mx-auto max-w-7xl px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:px-10 lg:pb-24 lg:pt-24">
-                <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-                    <div className="lg:col-span-6">
+            {/* 2. Hero — GSAP: HeroIntro (load sequence) + Parallax (scrub); Motion: Button hover/tap */}
+            <section className="relative isolate overflow-hidden">
+                <Parallax
+                    amount={10}
+                    className="pointer-events-none absolute -right-24 top-10 -z-10 h-[28rem] w-[28rem] rounded-full bg-accent/15 blur-3xl"
+                >
+                    <span aria-hidden="true" className="block h-full w-full" />
+                </Parallax>
+                <HeroIntro className="page-container pb-16 pt-14 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-24">
+                    <div data-hero="eyebrow">
                         <Eyebrow label="JSON workspace" />
-                        <h1 className="mt-4 font-display text-[clamp(2.5rem,4.25vw,4.25rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-primary">
-                            Understand APIs.{" "}
-                            <span className="italic font-medium text-accent">
+                    </div>
+                    <h1 className="mt-5 max-w-5xl font-display text-hero text-primary">
+                        <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+                            <span data-hero-line className="block">
+                                Understand APIs.
+                            </span>
+                        </span>
+                        <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+                            <span
+                                data-hero-line
+                                className="block text-accent-ink"
+                            >
                                 Instantly.
                             </span>
-                        </h1>
-                        <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-secondary sm:text-[1.1875rem]">
-                            Paste. Format. Done. A privacy-first JSON workspace
-                            with five views and nine UI languages — right in
-                            your browser, or as a Windows and Linux app.
-                        </p>
+                        </span>
+                    </h1>
 
-                        <div className="mt-8 flex flex-wrap items-center gap-3">
-                            <Button
-                                href={APP_URL}
-                                external
-                                variant="primary"
-                                size="lg"
-                                arrow
+                    <div className="mt-10 grid grid-cols-1 items-center gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+                        <div className="lg:col-span-5">
+                            <p
+                                data-hero="lead"
+                                className="max-w-xl text-lead text-secondary"
                             >
-                                Open the workspace
-                            </Button>
-                            <Button
-                                href="/downloads"
-                                variant="secondary"
-                                size="lg"
-                                arrow
+                                Paste. Format. Done. A privacy-first JSON
+                                workspace with five views and nine UI languages
+                                — right in your browser, or as a Windows and
+                                Linux app.
+                            </p>
+
+                            <div className="mt-8 flex flex-wrap items-center gap-3">
+                                <div data-hero="cta">
+                                    <Button
+                                        href={APP_URL}
+                                        external
+                                        variant="primary"
+                                        size="lg"
+                                        arrow
+                                    >
+                                        Open the workspace
+                                    </Button>
+                                </div>
+                                <div data-hero="cta">
+                                    <Button
+                                        href="/downloads"
+                                        variant="secondary"
+                                        size="lg"
+                                        arrow
+                                    >
+                                        Download
+                                    </Button>
+                                </div>
+                            </div>
+
+                            <p
+                                data-hero="meta"
+                                className="mt-6 font-mono text-xs text-secondary"
                             >
-                                Download
-                            </Button>
+                                No install · Core tools run locally · Ad-free
+                                app workspace
+                            </p>
                         </div>
 
-                        <p className="mt-6 font-mono text-xs text-secondary">
-                            No install · Core tools run locally · Ad-free app
-                            workspace
-                        </p>
+                        <div data-hero="preview" className="lg:col-span-7">
+                            <JsonPreview />
+                        </div>
                     </div>
-
-                    <div className="lg:col-span-6">
-                        <JsonPreview />
-                    </div>
-                </div>
+                </HeroIntro>
             </section>
-
             {/* 3. Trust Strip */}
             <Marquee />
 
@@ -199,12 +231,12 @@ export default function HomePage() {
                                 title="One workspace, built for"
                                 accentWord="clarity."
                             />
-                            <p className="mt-4 font-mono text-xs uppercase tracking-wider text-secondary">
+                            <p className="mt-4 text-overline uppercase text-secondary">
                                 Privacy-first · Local by default · Zero clutter
                             </p>
                         </div>
                         <div className="lg:col-span-7">
-                            <p className="text-base leading-relaxed text-secondary sm:text-lg">
+                            <p className="text-lead text-secondary">
                                 BracketView is a privacy-first JSON workspace:
                                 view, format, validate, query (JSONPath + jq),
                                 diff, schema, and types in the browser. See JSON
@@ -225,14 +257,14 @@ export default function HomePage() {
                                     href={APP_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-sm font-medium text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                                    className="inline-flex items-center gap-1 text-sm font-medium text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent"
                                 >
                                     Open the workspace{" "}
                                     <span aria-hidden="true">↗</span>
                                 </Link>
                                 <Link
                                     href="/downloads"
-                                    className="inline-flex items-center gap-1 text-sm font-medium text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                                    className="inline-flex items-center gap-1 text-sm font-medium text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent"
                                 >
                                     Desktop app ({DESKTOP_VERSION}){" "}
                                     <span aria-hidden="true">↗</span>
@@ -247,9 +279,9 @@ export default function HomePage() {
             <section
                 id="five-views"
                 aria-labelledby="five-views-heading"
-                className="border-y border-border-subtle bg-surface/50 py-20 lg:py-24"
+                className="border-y border-border-subtle bg-surface/50 section-y"
             >
-                <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+                <div className="page-container">
                     <Reveal>
                         <SectionHeading
                             id="five-views-heading"
@@ -289,9 +321,9 @@ export default function HomePage() {
             <section
                 id="how-it-works"
                 aria-labelledby="how-it-works-heading"
-                className="border-y border-border-subtle bg-surface/50 py-20 lg:py-24"
+                className="border-y border-border-subtle bg-surface/50 section-y"
             >
-                <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+                <div className="page-container">
                     <Reveal>
                         <SectionHeading
                             id="how-it-works-heading"
@@ -309,8 +341,8 @@ export default function HomePage() {
                                 hoverLift
                                 className="h-full"
                             >
-                                <div className="h-full rounded-xl border border-border-subtle bg-surface p-6 transition-colors hover:border-accent-border">
-                                    <span className="font-mono text-xs font-medium text-accent">
+                                <div className="h-full rounded-card border border-border-subtle bg-surface p-6 transition-colors hover:border-accent-border">
+                                    <span className="font-mono text-xs font-medium text-accent-ink">
                                         {step.step}
                                     </span>
                                     <h3 className="mt-3 font-display text-xl font-semibold text-primary">
@@ -348,15 +380,15 @@ export default function HomePage() {
                         <StaggerItem key={tool.href} hoverLift className="h-full">
                             <Link
                                 href={tool.href}
-                                className="group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-surface p-5 transition-colors hover:border-accent-border hover:bg-accent-soft/40"
+                                className="group flex h-full flex-col justify-between rounded-card border border-border-subtle bg-surface p-5 transition-[border-color,box-shadow,background-color] duration-300 hover:border-accent-border hover:bg-accent-soft/40 hover:shadow-glow"
                             >
                                 <div className="flex items-start justify-between gap-3">
-                                    <h3 className="font-display text-base font-semibold text-primary transition-colors group-hover:text-accent">
+                                    <h3 className="font-display text-base font-semibold text-primary transition-colors group-hover:text-accent-ink">
                                         {tool.title}
                                     </h3>
                                     <span
                                         aria-hidden="true"
-                                        className="font-mono text-sm text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                                        className="font-mono text-sm text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-ink"
                                     >
                                         ↗
                                     </span>
@@ -374,9 +406,9 @@ export default function HomePage() {
             <section
                 id="privacy"
                 aria-labelledby="privacy-heading"
-                className="border-y border-border-subtle bg-surface/50 py-20 lg:py-24"
+                className="border-y border-border-subtle bg-surface/50 section-y"
             >
-                <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+                <div className="page-container">
                     <Reveal>
                         <SectionHeading
                             id="privacy-heading"
@@ -389,7 +421,7 @@ export default function HomePage() {
 
                         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
                             <Card padding="lg" variant="surface">
-                                <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
+                                <p className="text-overline uppercase text-accent-ink">
                                     In your browser
                                 </p>
                                 <p className="mt-4 font-mono text-sm leading-7 text-primary sm:text-base">
@@ -403,7 +435,7 @@ export default function HomePage() {
                             </Card>
 
                             <Card padding="lg" variant="subtle">
-                                <p className="font-mono text-xs uppercase tracking-[0.14em] text-secondary">
+                                <p className="text-overline uppercase text-secondary">
                                     Only when you choose
                                 </p>
                                 <p className="mt-4 font-mono text-sm leading-7 text-primary sm:text-base">
@@ -414,7 +446,7 @@ export default function HomePage() {
                                     server or AI provider. Read our{" "}
                                     <Link
                                         href="/privacy"
-                                        className="text-primary underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent"
+                                        className="text-primary underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent-ink"
                                     >
                                         privacy policy
                                     </Link>{" "}
@@ -464,7 +496,7 @@ export default function HomePage() {
                                             <Link
                                                 key={link.href}
                                                 href={link.href}
-                                                className="inline-flex items-center gap-1 font-mono text-xs text-primary transition-colors hover:text-accent"
+                                                className="inline-flex items-center gap-1 font-mono text-xs text-primary transition-colors hover:text-accent-ink"
                                             >
                                                 <span>{link.label}</span>
                                                 <span aria-hidden="true">↗</span>
@@ -485,16 +517,16 @@ export default function HomePage() {
                 className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8"
             >
                 <Reveal>
-                    <div className="rounded-xl border border-border-subtle bg-surface p-6 sm:p-10">
+                    <div className="rounded-card border border-border-subtle bg-surface p-6 sm:p-10">
                         <div className="flex flex-col gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-end sm:justify-between">
                             <div>
                                 <Eyebrow label={`What's new · ${DESKTOP_VERSION}`} />
                                 <h2
                                     id="whats-new-heading"
-                                    className="mt-2 font-display text-2xl font-semibold text-primary sm:text-3xl"
+                                    className="mt-2 font-display text-title text-primary"
                                 >
                                     Latest release{" "}
-                                    <span className="italic font-medium text-accent">
+                                    <span className="font-medium text-accent-ink">
                                         highlights.
                                     </span>
                                 </h2>
@@ -529,9 +561,9 @@ export default function HomePage() {
             <section
                 id="comparison"
                 aria-labelledby="comparison-heading"
-                className="border-y border-border-subtle bg-surface/50 py-20 lg:py-24"
+                className="border-y border-border-subtle bg-surface/50 section-y"
             >
-                <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+                <div className="page-container">
                     <Reveal>
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                             <SectionHeading
@@ -543,7 +575,7 @@ export default function HomePage() {
                             />
                             <Link
                                 href="/learn/best-json-viewer"
-                                className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                                className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent"
                             >
                                 Read the full guide{" "}
                                 <span aria-hidden="true">↗</span>
@@ -586,7 +618,7 @@ export default function HomePage() {
                         </p>
                         <Link
                             href="/pricing"
-                            className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                            className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent"
                         >
                             Compare Free and Pro{" "}
                             <span aria-hidden="true">↗</span>
@@ -599,9 +631,9 @@ export default function HomePage() {
             <section
                 id="faq"
                 aria-labelledby="faq-heading"
-                className="border-t border-border-subtle bg-surface/50 py-20 lg:py-24"
+                className="border-t border-border-subtle bg-surface/50 section-y"
             >
-                <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+                <div className="page-container">
                     <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
                         <Reveal className="lg:sticky lg:top-24 lg:col-span-5">
                             <SectionHeading
@@ -634,16 +666,16 @@ export default function HomePage() {
             </section>
 
             {/* 15. Closing CTA */}
-            <section className="border-t border-border-subtle py-20 lg:py-28">
+            <section className="border-t border-border-subtle section-y">
                 <div className="mx-auto max-w-7xl px-5 text-center sm:px-8 lg:px-10">
                     <Reveal>
-                        <h2 className="font-display text-[clamp(2.125rem,3.6vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-primary">
+                        <h2 className="font-display text-h2 text-primary">
                             Start working with JSON{" "}
-                            <span className="italic font-medium text-accent">
+                            <span className="font-medium text-accent-ink">
                                 faster.
                             </span>
                         </h2>
-                        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-secondary sm:text-lg">
+                        <p className="mx-auto mt-5 max-w-xl text-lead text-secondary">
                             Open the browser workspace with zero setup, or grab
                             the desktop app for offline 200 MB files.
                         </p>

@@ -41,9 +41,9 @@ export default function SiteHeader() {
         <>
             <header
                 ref={headerRef}
-                className="sticky top-0 z-40 w-full border-b border-border-subtle bg-canvas/90 backdrop-blur-md"
+                className="sticky top-0 z-40 w-full border-b border-border-subtle bg-canvas/95 backdrop-blur-md"
             >
-                <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+                <div className="page-container flex h-[72px] items-center justify-between gap-4 lg:h-22">
                     <Link
                         href="/"
                         className="inline-flex shrink-0 items-center gap-2.5 text-primary transition-opacity hover:opacity-85"
@@ -58,14 +58,14 @@ export default function SiteHeader() {
                             priority
                             className="size-7 shrink-0"
                         />
-                        <span className="font-display text-[clamp(1.25rem,1.5vw,1.5rem)] font-semibold tracking-tight mt-1">
+                        <span className="font-display text-[clamp(1.25rem,1.5vw,1.5rem)] font-semibold tracking-[-0.045em] mt-1">
                             BracketView
                         </span>
                     </Link>
 
                     <nav
                         aria-label="Main navigation"
-                        className="hidden items-center gap-1 rounded-full border border-border-subtle bg-surface px-2 py-1 lg:flex"
+                        className="hidden items-center gap-7 lg:flex"
                     >
                         {NAV_GROUPS.map((group) => {
                             const isOpen = openGroup === group.id;
@@ -82,10 +82,10 @@ export default function SiteHeader() {
                                                 isOpen ? null : group.id,
                                             )
                                         }
-                                        className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                                        className={`inline-flex items-center gap-1.5 py-5 text-[0.875rem] font-medium transition-colors duration-300 cursor-pointer ${
                                             isOpen
-                                                ? "bg-subtle text-accent"
-                                                : "text-secondary hover:text-primary"
+                                                ? "text-accent-ink"
+                                                : "text-primary hover:text-accent-ink"
                                         }`}
                                     >
                                         <span>{group.label}</span>
@@ -117,10 +117,10 @@ export default function SiteHeader() {
                                                     scale: 0.98,
                                                 }}
                                                 transition={{
-                                                    duration: 0.16,
+                                                    duration: 0.3,
                                                     ease: [0.22, 1, 0.36, 1],
                                                 }}
-                                                className={`absolute left-1/2 top-full mt-3 -translate-x-1/2 rounded-xl border border-border-subtle bg-surface p-2 ${
+                                                className={`absolute left-1/2 top-full -mt-1 -translate-x-1/2 rounded-card border border-border-subtle bg-surface p-2 shadow-lift ${
                                                     isTools
                                                         ? "grid w-105 grid-cols-2 gap-1"
                                                         : "flex w-72 flex-col gap-0.5"
@@ -135,11 +135,11 @@ export default function SiteHeader() {
                                                         }
                                                         className="group flex flex-col rounded-lg px-3 py-2 transition-colors hover:bg-subtle"
                                                     >
-                                                        <span className="flex items-center justify-between text-sm font-medium text-primary group-hover:text-accent">
+                                                        <span className="flex items-center justify-between text-sm font-medium text-primary group-hover:text-accent-ink">
                                                             <span>{item.label}</span>
                                                             <span
                                                                 aria-hidden="true"
-                                                                className="text-xs text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                                                                className="text-xs text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-ink"
                                                             >
                                                                 ↗
                                                             </span>
@@ -161,25 +161,28 @@ export default function SiteHeader() {
                         <Link
                             href="/downloads"
                             onClick={() => setOpenGroup(null)}
-                            className="rounded-full px-3.5 py-1.5 text-sm font-medium text-secondary transition-colors hover:text-primary"
+                            className="group inline-flex items-center py-5 text-[0.875rem] font-medium text-primary transition-colors hover:text-accent-ink"
                         >
-                            Download
+                            {/* Underline lives on the inner span so its padding can't shift the link vertically */}
+                            <span className="link-underline">Download</span>
                         </Link>
                     </nav>
 
                     <div className="flex shrink-0 items-center gap-2.5">
                         <ThemeToggle />
 
-                        <Button
-                            href={APP_URL}
-                            external
-                            variant="primary"
-                            size="sm"
-                            arrow
-                            className="hidden sm:inline-flex"
-                        >
-                            Open the workspace
-                        </Button>
+                        {/* Wrapper hides the CTA: Button's own `inline-flex` would override `hidden`. */}
+                        <div className="hidden md:block">
+                            <Button
+                                href={APP_URL}
+                                external
+                                variant="primary"
+                                size="sm"
+                                arrow
+                            >
+                                Open the workspace
+                            </Button>
+                        </div>
 
                         <button
                             type="button"

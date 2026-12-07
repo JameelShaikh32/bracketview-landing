@@ -13,7 +13,7 @@ export const metadata = createPageMetadata({
 
 export default function LearnHubPage() {
     return (
-        <main className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 lg:px-8">
+        <main className="page-container pb-24 pt-12 lg:pb-28 lg:pt-16">
             <section className="border-b border-border-subtle pb-12">
                 <SectionHeading
                     as="h1"
@@ -55,16 +55,16 @@ export default function LearnHubPage() {
                                     <li key={page.slug}>
                                         <Link
                                             href={`/learn/${page.slug}`}
-                                            className="group flex h-full flex-col justify-between rounded-xl border border-border-subtle bg-surface p-5 transition-colors hover:border-accent-border hover:bg-accent-soft/40"
+                                            className="group flex h-full flex-col justify-between rounded-card border border-border-subtle bg-surface p-5 transition-[border-color,box-shadow,background-color] duration-300 hover:border-accent-border hover:bg-accent-soft/40 hover:shadow-glow"
                                         >
                                             <div>
                                                 <div className="flex items-start justify-between gap-3">
-                                                    <p className="font-display text-base font-semibold text-primary group-hover:text-accent">
+                                                    <p className="font-display text-base font-semibold text-primary group-hover:text-accent-ink">
                                                         {page.title}
                                                     </p>
                                                     <span
                                                         aria-hidden="true"
-                                                        className="font-mono text-xs text-muted group-hover:text-accent"
+                                                        className="font-mono text-xs text-muted group-hover:text-accent-ink"
                                                     >
                                                         ↗
                                                     </span>

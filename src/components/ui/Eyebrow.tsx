@@ -4,6 +4,7 @@ type EyebrowProps = {
     className?: string;
 };
 
+/** ebrandz overline: small uppercase label, orange dot, optional "01 /" number. */
 export default function Eyebrow({
     number,
     label,
@@ -11,16 +12,21 @@ export default function Eyebrow({
 }: EyebrowProps) {
     return (
         <p
-            className={`font-mono text-xs uppercase tracking-[0.14em] text-secondary ${className}`.trim()}
+            className={`flex items-center text-overline uppercase text-secondary ${className}`.trim()}
         >
             {number ? (
                 <>
-                    <span className="text-accent">{number}</span>
-                    <span className="mx-1.5 text-muted" aria-hidden="true">
+                    <span className="text-accent-ink">{number}</span>
+                    <span className="mx-2 text-muted" aria-hidden="true">
                         /
                     </span>
                 </>
-            ) : null}
+            ) : (
+                <span
+                    aria-hidden="true"
+                    className="mr-2.5 inline-block size-[7px] rounded-full bg-accent"
+                />
+            )}
             <span>{label}</span>
         </p>
     );

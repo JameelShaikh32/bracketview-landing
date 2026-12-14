@@ -13,7 +13,7 @@ export default function LegalDocument({
     const updatedDate = lastUpdated ?? "2026-06-10";
 
     return (
-        <main className="page-container max-w-4xl pb-24 pt-12 lg:pb-28 lg:pt-16">
+        <main className="page-container max-w-6xl pb-24 pt-12 lg:pb-28 lg:pt-16">
             <Link
                 href="/"
                 className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-accent-ink"

@@ -41,33 +41,33 @@ export default function LearnArticle({ page }: LearnArticleProps) {
         buildBreadcrumbListSchema(breadcrumbItems),
         ...(page.steps
             ? [
-                  buildHowToSchema(
-                      page.title,
-                      page.answerFirst,
-                      page.steps.map((step, index) => ({
-                          position: index + 1,
-                          name: step.name,
-                          text: step.text,
-                      })),
-                  ),
-              ]
+                buildHowToSchema(
+                    page.title,
+                    page.answerFirst,
+                    page.steps.map((step, index) => ({
+                        position: index + 1,
+                        name: step.name,
+                        text: step.text,
+                    })),
+                ),
+            ]
             : []),
         ...(page.listedTools?.length
             ? [
-                  buildItemListSchema(
-                      page.title,
-                      page.listedTools.map((tool) => ({
-                          name: tool.name,
-                          description: tool.description,
-                          url: tool.url,
-                      })),
-                  ),
-              ]
+                buildItemListSchema(
+                    page.title,
+                    page.listedTools.map((tool) => ({
+                        name: tool.name,
+                        description: tool.description,
+                        url: tool.url,
+                    })),
+                ),
+            ]
             : []),
     ];
 
     return (
-        <main className="page-container max-w-5xl pb-24 pt-10 lg:pb-28 lg:pt-16">
+        <main className="page-container max-w-6xl pb-24 pt-10 lg:pb-28 lg:pt-16">
             <JsonLd data={schemas} />
             <Breadcrumbs items={breadcrumbItems} className="mb-8" />
 
@@ -94,10 +94,7 @@ export default function LearnArticle({ page }: LearnArticleProps) {
                                 .replace(/[^a-z0-9]+/g, "-")
                                 .replace(/^-|-$/g, "")}`;
                             return (
-                                <section
-                                    key={section.heading}
-                                    aria-labelledby={headingId}
-                                >
+                                <section key={section.heading} aria-labelledby={headingId}>
                                     <h2
                                         id={headingId}
                                         className="font-display text-2xl font-semibold text-primary"
@@ -114,10 +111,7 @@ export default function LearnArticle({ page }: LearnArticleProps) {
                 ) : null}
 
                 {page.comparison ? (
-                    <section
-                        className="mt-14"
-                        aria-labelledby="comparison-heading"
-                    >
+                    <section className="mt-14" aria-labelledby="comparison-heading">
                         <h2
                             id="comparison-heading"
                             className="font-display text-2xl font-semibold text-primary"
@@ -161,10 +155,7 @@ export default function LearnArticle({ page }: LearnArticleProps) {
                 ) : null}
 
                 {page.examples?.length ? (
-                    <section
-                        className="mt-14"
-                        aria-labelledby="examples-heading"
-                    >
+                    <section className="mt-14" aria-labelledby="examples-heading">
                         <h2
                             id="examples-heading"
                             className="font-display text-2xl font-semibold text-primary"
@@ -193,11 +184,7 @@ export default function LearnArticle({ page }: LearnArticleProps) {
                     >
                         FAQ
                     </h2>
-                    <Accordion
-                        items={page.faqs}
-                        defaultOpenIndex={0}
-                        className="mt-6"
-                    />
+                    <Accordion items={page.faqs} defaultOpenIndex={0} className="mt-6" />
                 </section>
 
                 <section

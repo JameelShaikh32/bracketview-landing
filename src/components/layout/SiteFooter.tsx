@@ -119,7 +119,7 @@ export default function SiteFooter() {
                                 sizes="28px"
                                 className="size-7 shrink-0"
                             />
-                            <span className="font-display text-2xl text-black font-semibold tracking-[-0.045em] mt-1">
+                            <span className="font-display text-2xl text-black dark:text-white font-semibold tracking-[-0.045em] mt-1">
                                 BracketView
                             </span>
                         </Link>
